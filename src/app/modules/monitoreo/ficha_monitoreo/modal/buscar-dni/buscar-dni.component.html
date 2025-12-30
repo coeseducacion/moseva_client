@@ -1,0 +1,99 @@
+<h2 mat-dialog-title>Nombres del director de la IE {{data.codmodulo}}</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px; height: 400px;">
+    <div class="container mt-2">
+        <div class="row">
+            <mat-grid-list cols="4" rowHeight="100px">
+                <mat-grid-tile>DNI:</mat-grid-tile>
+                <mat-grid-tile colspan="3">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>DNI</mat-label>
+                        <input type="text" matInput placeholder="DNI" [(ngModel)]="DirDNI" (keypress)="onKeyPress($event)" (keyup)="onKeyUpTop($event)" (paste)="onPaste($event)"  maxlength="8" required>
+                        <mat-icon matSuffix>account_box</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile>APELLIDO PATERNO:</mat-grid-tile>
+                <mat-grid-tile colspan="3">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Apellido Paterno</mat-label>
+                        <input type="text" matInput placeholder="Apellido Paterno" [disabled]="blockText" (input)="onKeyNamePress($event)"  [(ngModel)]="apell_pat" required>
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile>APELLIDO MATERNO:</mat-grid-tile>
+                <mat-grid-tile colspan="3">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Apellido Materno</mat-label>
+                        <input type="text" matInput placeholder="Apellido Materno" [disabled]="blockText" (input)="onKeyNamePress($event)"  [(ngModel)]="apell_mat" required>
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile>NOMBRES:</mat-grid-tile>
+                <mat-grid-tile colspan="3">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Nombres</mat-label>
+                        <input type="text" matInput placeholder="Nombres" [disabled]="blockText" (input)="onKeyNameSpacePress($event)"  [(ngModel)]="nomb_comp" required>
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+            </mat-grid-list>
+        </div>
+        <!-- <div class="row">
+            <div class="col-lg-3 col-sm-3">
+                <mat-form-field class="w-100">
+                    <mat-label>DNI</mat-label>
+                    <input matInput [(ngModel)]="DirDNI" placeholder="30" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" maxlength="8" (keyup.enter)="busquedaNombre()" required>
+                </mat-form-field>
+            </div>
+            <div class="col-sm-1">
+                <button mat-mini-fab color="warn" (click)="busquedaNombre()">
+                    <mat-icon>search</mat-icon>
+                </button>
+            </div>
+        </div> -->
+    </div>
+    <!-- <div class="container">
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="dataSourceSearch" class="mat-elevation-z8" matSort>
+                <ng-container matColumnDef="opcionedit">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">
+                        <mat-checkbox (click)="$event.stopPropagation()" color="warn">
+                        </mat-checkbox>
+                    </td>
+                </ng-container>
+    
+                <ng-container matColumnDef="nombres">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Nombres </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.nombres }} </td>
+                </ng-container>
+    
+                <ng-container matColumnDef="paterno">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Apellido Paterno </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.apellido_paterno }} </td>
+                </ng-container>
+    
+                <ng-container matColumnDef="materno">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Apellido Materno </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.apellido_materno }} </td>
+                </ng-container>
+    
+                <tr mat-header-row *matHeaderRowDef="displayedColumnSearch"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumnSearch;"></tr>
+    
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="4">No hay data</td>
+                </tr>
+    
+            </table>
+        </div>
+    </div> -->
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button (click)="insertDatosDirector($event)" class="w-100 h-100" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Agregar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button [mat-dialog-close]="[]" class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

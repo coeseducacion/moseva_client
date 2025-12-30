@@ -1,0 +1,64 @@
+<mat-card class="mb-2" style="width:100%;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/simulacro-ie/{{formularioId}}">Identificación</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-sm-2">
+            <mat-form-field appearance="fill" style="color: black;">
+                <mat-label style="color: black;">Periodo</mat-label>
+                <mat-select style="color: black;" [(ngModel)]="selectedPriorizacion" (selectionChange)="cargarDetail(selectedPriorizacion)">
+                    <mat-option [value]="item.cpriorizacion" style="color: black !important; background: white;" *ngFor="let item of listPriorizacion">{{item.titulo}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" [disabled]="selectedPriorizacion === 0" (click)="cargarDetail(selectedPriorizacion)">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+        <div class="col-lg-1 col-md-1 col-sm-12 col-12">
+            <button mat-fab matTooltip="Descargar Priorización Excel" *ngIf="selectedPriorizacion !== 0" style="background: green; color: white;" (click)="downloadExcelIE()">
+                <mat-icon>feed</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div *ngFor="let item of listReporte; let y = index">
+            <mat-accordion class="example-headers-align" multi>
+                <mat-expansion-panel [expanded]="step == y" (opened)="setStep(y)">
+                    <mat-expansion-panel-header style="background: cadetblue;">
+                        <mat-panel-title style="color: white;">
+                            <mat-icon>library_add</mat-icon>
+                            {{item.dre}}
+                        </mat-panel-title>
+                        <mat-panel-description style="color: white;">
+                            <section class="reporte-bar-section" style="width: 90%; margin-right: 3px;">
+                                <mat-progress-bar
+                                    class="reporte-bar-margin"
+                                    mode="determinate"
+                                    [value]="porcentUgel(item.ugelBE)"
+                                    [ngClass]="getBarClass(porcentUgel(item.ugelBE))">
+                                </mat-progress-bar>
+                            </section>
+                            <p [class]="getColorClass(porcentUgel(item.ugelBE))">{{porcentUgel(item.ugelBE)}} %</p>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <mat-grid-list cols="2" rowHeight="40px">
+                        <mat-grid-tile style="background: #f5073e; color: white;">UGEL</mat-grid-tile>
+                        <mat-grid-tile style="background: #f5073e; color: white;">CANTIDAD LL.EE.</mat-grid-tile>
+                        <div *ngFor="let ugel of item.ugelBE">
+                            <mat-grid-tile>{{ugel.ugel}}</mat-grid-tile>
+                            <mat-grid-tile>{{ugel.cantidad}}</mat-grid-tile>
+                        </div>
+                    </mat-grid-list>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+</div>

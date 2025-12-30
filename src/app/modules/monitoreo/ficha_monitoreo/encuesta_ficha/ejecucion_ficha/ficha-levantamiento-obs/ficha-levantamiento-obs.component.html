@@ -1,0 +1,239 @@
+<mat-card class="breadcrumb-card">
+    <mat-card-content class="breadcrumb-content">
+        <mat-icon class="breadcrumb-icon">home</mat-icon>
+        <div class="breadcrumb-text">
+            <a class="breadcrumb-link" href="#/ficha-levantamiento-documentos/{{formularioId}}">Documentos</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading"></mat-spinner>
+<div class="content-section" *ngIf="!loading">
+    <div class="filter-section">
+        <div class="filter-row">
+            <div class="filter-col">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Ficha</mat-label>
+                    <mat-select [(ngModel)]="selectFicha" (selectionChange)="listarUgelDocumentos()" style="color: black;">
+                        <mat-option *ngFor="let item of listFichas" [value]="item" style="color: black !important; background: white;">
+                            {{item.titulo}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="filter-col filter-action">
+                <button mat-raised-button color="primary" (click)="listarUgelDocumentos()" class="search-button">
+                    <mat-icon>search</mat-icon>
+                    <span class="button-text">Buscar</span>
+                </button>
+            </div>
+        </div>        
+    </div>
+</div>
+<div class="content-section" *ngIf="!loading">
+    <!-- Búsqueda -->
+    <div class="search-section">
+        <div class="search-container">
+            <i class="material-icons search-icon">search</i>
+            <input 
+                type="text" 
+                (keyup)="applyFilter($event)" 
+                placeholder="Buscar por UGEL..." 
+                autocomplete="off" 
+                #input
+                class="search-input">
+            <div class="search-info">
+                {{dataSource?.filteredData?.length || 0}} resultados encontrados
+            </div>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" multiTemplateDataRows>
+                <ng-container matColumnDef="codlocal">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">COD LOCAL</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.codlocal }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="codmodular">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">COD MODULAR</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.codmodular }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="director">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">DIRECTOR</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.director }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="nombreie">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">NOMBRE IE</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.nombre_ie }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="ugel">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">UGEL</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.ugel }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="opcionedit">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">DETALLE</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">
+                        <button mat-mini-fab color="primary" style="background: #0056AC;" (click)="viewDetail(row)">
+                            <mat-icon>
+                                {{ expandedElement === row ? 'remove' : 'add' }}
+                            </mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="expandedDetail">
+                    <td mat-cell *matCellDef="let row" class="action-cell" [attr.colspan]="displayedColumns.length">
+                        <div *ngIf="expandedElement === row" style="padding: 10px; background: #f5f5f5;">
+                            
+                            <div style="display: flex">
+                                <!-- Tabla anidada 2-->
+                                <table mat-table [dataSource]="row.detail" class="mat-elevation-z1" style="width: 100%; background: white;">
+                                    <ng-container matColumnDef="opcion">
+                                        <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell-sub">VERIFICAR</th>
+                                        <td mat-cell *matCellDef="let element" class="cell-align-center">
+                                            <button class="risk-badge" [ngClass]="getRiskClass(element.estado)" (click)="updateStateDocument(element, row)" mat-flat-button>
+                                                <mat-icon *ngIf="element.estado !== 3">edit_square</mat-icon>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="historico">
+                                        <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell-sub"> Historial </th>
+                                        <td mat-cell *matCellDef="let element" class="cell-align-center">
+                                            <button class="semaforo" mat-mini-fab matTooltip="Historial" (click)="viewComment(element)" style="background: #5D2EE5;">
+                                            </button>
+                                        </td>
+                                    </ng-container>
+                                    
+                                    <!-- Columna Pregunta -->
+                                    <ng-container matColumnDef="pregunta">
+                                        <th mat-header-cell *matHeaderCellDef class="header-cell-sub">Pregunta</th>
+                                        <td mat-cell *matCellDef="let element" class="cell-align-center">{{ element.pregunta }}</td>
+                                    </ng-container>
+
+                                    <!-- Columna Archivo -->
+                                    <ng-container matColumnDef="archivo">
+                                        <th mat-header-cell *matHeaderCellDef class="header-cell-sub">Archivo</th>
+                                        <td mat-cell *matCellDef="let element" class="cell-align-center">
+                                            <div *ngIf="element.archivo && element.archivo.trim() !== ''">
+                                                <button mat-mini-fab 
+                                                        color="primary"
+                                                        style="background: #5D2EE5;"
+                                                        [matMenuTriggerFor]="archivoMenu"
+                                                        (click)="$event.stopPropagation()">
+                                                    <mat-icon>file_present</mat-icon>
+                                                </button>
+                                                
+                                                <mat-menu #archivoMenu="matMenu">
+                                                    <div *ngIf="getArchivos(element.archivo).length === 0" class="menu-no-files">
+                                                        No hay archivos válidos
+                                                    </div>
+                                                    <div *ngFor="let url of getArchivos(element.archivo); let i = index">
+                                                        <button mat-menu-item class="mat-menu-item" (click)="verUrl(url)">
+                                                            <mat-icon>insert_drive_file</mat-icon>
+                                                            <span>Archivo {{ i + 1 }}</span>
+                                                        </button>
+                                                    </div>
+                                                </mat-menu>
+                                                
+                                                <span *ngIf="getArchivos(element.archivo).length > 0" class="badge-count">
+                                                    {{ getArchivos(element.archivo).length }}
+                                                </span>
+                                            </div>
+                                            
+                                            <!-- Botón para archivo extra -->
+                                            <div *ngIf="element.archivo_extra && element.archivo_extra.trim() !== ''" style="margin-left: 8px; display: inline-block;">
+                                                <button mat-mini-fab
+                                                        color="primary"
+                                                        style="background: #5D2EE5;"
+                                                        [matMenuTriggerFor]="archivoExtraMenu"
+                                                        (click)="$event.stopPropagation()">
+                                                    <mat-icon>attach_file</mat-icon>
+                                                </button>
+                                                
+                                                <mat-menu #archivoExtraMenu="matMenu">
+                                                    <div *ngIf="getArchivos(element.archivo_extra).length === 0" class="menu-no-files">
+                                                        No hay archivos válidos
+                                                    </div>
+                                                    <div *ngFor="let url of getArchivos(element.archivo_extra); let i = index">
+                                                        <button mat-menu-item class="mat-menu-item" (click)="verUrl(url)">
+                                                            <mat-icon>insert_drive_file</mat-icon>
+                                                            <span>Archivo {{ i + 1 }}</span>
+                                                        </button>
+                                                    </div>
+                                                </mat-menu>
+                                                
+                                                <span *ngIf="getArchivos(element.archivo_extra).length > 0" class="badge-count">
+                                                    {{ getArchivos(element.archivo_extra).length }}
+                                                </span>
+                                            </div>
+                                            
+                                            <!-- Si no hay archivos -->
+                                            <div *ngIf="(!element.archivo || element.archivo.trim() === '') && (!element.archivo_extra || element.archivo_extra.trim() === '')" 
+                                                class="no-files-text">
+                                                Sin archivos
+                                            </div>
+                                        </td>
+                                    </ng-container>
+
+                                    <!-- Columna Estado -->
+                                    <ng-container matColumnDef="estado">
+                                        <th mat-header-cell *matHeaderCellDef class="header-cell-sub">Estado</th>
+                                        <td mat-cell *matCellDef="let element" class="cell-align-center">
+                                            <span class="risk-badge" [ngClass]="getRiskClass(element.estado)">
+                                                {{ element.estado === 0 || element.estado === 1 || element.estado === 4 ? 'Pendiente' : (element.estado === 2 || element.estado === 5) ? 'Observado' : (element.estado === 3 || element.estado === 6) ? 'Validado' : '' }}
+                                            </span>
+                                        </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="verificado_por">
+                                        <th mat-header-cell *matHeaderCellDef class="header-cell-sub">Verificado Por</th>
+                                        <td mat-cell *matCellDef="let element" class="cell-align-center">
+                                            <div *ngIf="element.estado > 3; else noVerificado">
+                                                <div class="verificado-info">
+                                                    <mat-icon class="verificado-icon" matTooltip="Verificado">verified</mat-icon>
+                                                    <div class="verificado-details">
+                                                        <span class="verificado-nombre">{{ getVerificadoPor(element) }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <ng-template #noVerificado>
+                                                <span class="no-verificado-text">Falta verificar Region</span>
+                                            </ng-template>
+                                        </td>
+                                    </ng-container>
+
+                                    <tr mat-header-row *matHeaderRowDef="displayedDetailColumns"></tr>
+                                    <tr mat-row *matRowDef="let element; columns: displayedDetailColumns;"></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <!-- Header row -->
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+                <!-- Data rows -->
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <!-- Fila expandida -->
+                <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
+
+                <!-- Empty state -->
+                <tr class="empty-row" *matNoDataRow>
+                    <td colspan="5" class="empty-state">
+                        <i class="material-icons empty-icon">search_off</i>
+                        <div class="empty-text">No se encontraron resultados {{input.value !== "" ? " para " + '"' + input.value + '"' : ''}}</div>
+                        <div class="empty-subtext" *ngIf="input.value !== ''">Intente con otros términos de búsqueda</div>
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+</div>

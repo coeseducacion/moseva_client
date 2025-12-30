@@ -1,0 +1,38 @@
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<mat-card style="margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/lista-ficha-monitoreo/{{formularioId}}">Registro Ficha</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container">
+    <div style="margin-bottom: 5px;">
+        <mat-chip style="margin-right: 5px;">
+            <mat-chip-list>Cerrado</mat-chip-list>
+        </mat-chip>
+        <mat-chip style="margin-right: 5px; background: rgba(243,156,18,0.88);">
+            <mat-chip-list>Visualizar</mat-chip-list>
+        </mat-chip>
+        <mat-chip style="background: rgba(38,185,154,0.88);">
+            <mat-chip-list>Abierto</mat-chip-list>
+        </mat-chip>
+    </div>
+    <div class="row">
+        <div *ngFor="let item of listEncuesta" class="col-lg-4 col-sm-12;">
+            <mat-card class="example-card" [style.background]="item.estado == 1 ? 'rgba(38,185,154,0.88)': 'rgba(97,97,97,0.88)'">
+                <mat-card-header>
+                    <mat-card-subtitle>Lista de Cotejo {{ item.periodo }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>{{ item.titulo }}</p>
+                    <mat-divider></mat-divider>
+                </mat-card-content>
+                <mat-card-actions>
+                    <button mat-button color="primary" (click)="openListInstituciones($event, item.cencuesta, item.estado)">Ingresar</button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+</div>

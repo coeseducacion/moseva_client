@@ -1,0 +1,23 @@
+:host {
+    width: 100%;
+}
+
+.example-card {
+    max-width: 400px !important;
+}
+
+.mat-mdc-chip-set {
+    max-width: 200px;
+}
+
+.spinner {
+    /* centrar vertical y horizontalmente */
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    margin: -25px 0 0 -25px;
+}
+
+a:link {
+    text-decoration: none;
+}

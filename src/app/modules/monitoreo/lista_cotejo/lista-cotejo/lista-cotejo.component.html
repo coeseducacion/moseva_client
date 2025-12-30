@@ -1,0 +1,170 @@
+<mat-card class="mb-2" style="width:100%;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/lista-encuesta/{{formularioId}}">Lista de Cotejo</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">view_kanban</mat-icon>
+        <div>
+            <a href="#/lista-encuesta/{{formularioId}}/lista-cotejo/{{encuestaId}}">Registro Lista Cotejo</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<div class="container">
+    <div class="row">
+        <div style="margin-bottom: 5px;">
+            <button style="float: right;" mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+            <button style="float: right;margin-right: 5px;background: crimson;" (click)="pdfExport()">
+                <mat-icon>picture_as_pdf</mat-icon>
+              </button>
+        </div>
+    </div>
+</div>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<form [formGroup]="cotejoFormGroup">
+    <div *ngFor="let item of listPregunta" class="container">
+        <div class="row" *ngIf="item.tipo === 1">
+            <div class="col-lg-12 col-md-12 col-sm-12">{{item.pregunta}}</div>
+        </div>
+        <div class="row" *ngIf="item.tipo === 2">
+            <div class="col-lg-3 col-md-3 col-sm-3" style="background: rgba(231,152,78,0.5); padding: 15px;color: darkslateblue; font-weight: bold;">{{item.numero}}</div>
+            <div class="col-lg-9 col-md-9 col-sm-9" style="background: rgba(143,214,180,0.4); padding: 15px; color: darkslateblue; font-weight: bold">{{item.pregunta}}</div>
+            <div class="col-lg-12 col-md-12 col-sm-12" *ngIf="item.condicion != ''" style="background: lightcoral; color: white;">{{item.condicion}}</div>
+        </div>
+        <mat-card *ngIf="item.tipo == 3">
+            <mat-card-content>
+                <div class="row">
+                    <mat-grid-list style="min-height: 45px;" rowHeight="45px" cols="4">
+                        <mat-grid-tile colspan="4">{{item.numero + "-" + item.pregunta}}</mat-grid-tile>
+                    </mat-grid-list>
+                    <div *ngFor="let respt of listRespuesta | filterCotejo : item.cpregunta : listRespuesta; let i = index">
+                        <mat-grid-list style="min-height: 45px;" rowHeight="45px" cols="4">
+                            <mat-grid-tile class="bgalter" [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'radio'">
+                                <mat-radio-group [name]="'radio_'+respt.cpregunta" [formControlName]="respt.cpregunta.toString()+'_radio'" (change)="changeOption($event, respt.cpregunta)" [required]="respt.flag_campo_obligatorio ? true : false">
+                                    <mat-label class="error-msg" *ngIf="cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').errors">{{ respt.flag_campo_obligatorio ? '* ' : '' }}</mat-label>
+                                    <mat-radio-button [value]="respt.calternativa" [checked]="respt.calternativa === respt.calternativa_respuesta"><label style="color: white;">{{respt.alternativa_descripcion}}</label></mat-radio-button>
+                                </mat-radio-group>
+                            </mat-grid-tile>
+                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'checkbox'">
+                                <section>
+                                    <mat-checkbox color="warn" [value]="respt.calternativa" [checked]="respt.calternativa === respt.calternativa_respuesta" [formControlName]="respt.calternativa.toString()"></mat-checkbox>
+                                </section>
+                            </mat-grid-tile>
+                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'text'">
+                                <mat-form-field appearance="fill" *ngIf="respt.calternativa_dependencia == -1" class="w-100">
+                                    <mat-label>{{respt.alternativa_descripcion}}</mat-label>
+                                    <input matInput [placeholder]="respt.placeholder" *ngIf="respt.flag_solo_entero" (keypress)="onKeyPress($event)" (paste)="onPaste($event)" [formControlName]="respt.calternativa.toString()+'_text'" (keyup)="addFileCampaing($event, respt.calternativa)"
+                                        [required]="respt.flag_campo_obligatorio ? true : false">
+                                    <input matInput [placeholder]="respt.placeholder" *ngIf="!respt.flag_solo_entero" [formControlName]="respt.calternativa.toString()+'_text'" (keyup)="addFileCampaing($event, respt.calternativa)" [required]="respt.flag_campo_obligatorio ? true : false">
+                                </mat-form-field>
+                                <mat-form-field appearance="fill" *ngIf="respt.calternativa_dependencia !== -1" class="w-100">
+                                    <mat-label>{{respt.alternativa_descripcion}}</mat-label>
+                                    <input matInput [placeholder]="respt.placeholder" *ngIf="respt.flag_solo_entero" (keypress)="onKeyPress($event)" (paste)="onPaste($event)" [formControlName]="respt.calternativa.toString()+'_text'" [required]="respt.flag_campo_obligatorio ? true : false">
+                                    <input matInput [placeholder]="respt.placeholder" *ngIf="!respt.flag_solo_entero" [formControlName]="respt.calternativa.toString()+'_text'" [required]="respt.flag_campo_obligatorio ? true : false">
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'date'">
+                                <mat-form-field style="width: 85px;">
+                                    <input matInput [matDatepicker]="ii" (click)="ii?.open()" [formControlName]="respt.calternativa.toString()+'_date'" readonly="true" placeholder="Selec. Año" style="color: black;" [required]="respt.flag_campo_obligatorio ? true : false">
+                                    <mat-datepicker-toggle matSuffix [for]="ii" style="color:#bd081c"></mat-datepicker-toggle>
+                                    <mat-datepicker touchUi #ii style="color:#bd081c"></mat-datepicker>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'file'">
+                                <button mat-raised-button color="warn" style="background:#17a2b8" (click)="iii.click()">
+                                    <mat-icon>open_in_new</mat-icon>
+                                    {{respt.alternativa_descripcion}}
+                                </button>
+                                <button mat-mini-fab *ngIf="cotejoFormGroup.get(respt.calternativa.toString()+'_files').value !== ''" (click)="onFileRemove(respt.calternativa, false)">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                                <input hidden (change)="onFileSelected($event,respt.alternativa_descripcion,respt.calternativa, false)" type="file" #iii>
+                            </mat-grid-tile>
+                            <div *ngIf="respt.flag_alt_extra">
+                                <mat-grid-tile class="bgalter" [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'radio' && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa">
+                                    <mat-radio-group [name]="'radio_extra_'+respt.cpregunta" [formControlName]="respt.cpregunta.toString()+'_radio_extra'" [required]="respt.flag_campo_obligatorio && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa ? true : false">
+                                        <mat-label class="error-msg" *ngIf="cotejoFormGroup.get(respt.cpregunta.toString()+'_radio_extra').errors">{{ respt.flag_campo_obligatorio && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa ? '* ' : '' }}</mat-label>
+                                        <mat-radio-button [value]="respt.calternativa" [checked]="respt.calternativa === respt.calternativa_respuesta"><label style="color: white;">{{respt.alternativa_descripcion}}</label></mat-radio-button>
+                                    </mat-radio-group>
+                                </mat-grid-tile>
+                                <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'checkbox' && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa">
+                                    <section>
+                                        <mat-checkbox color="warn" [value]="respt.calternativa" [checked]="respt.calternativa === respt.calternativa_respuesta" [formControlName]="respt.calternativa.toString()+'_extras'"></mat-checkbox>
+                                    </section>
+                                </mat-grid-tile>
+                                <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'text' && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label class="error-msg" *ngIf="cotejoFormGroup.get(respt.calternativa.toString()+'_extras').errors">{{ respt.flag_campo_obligatorio && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa ? '* ' : '' }}</mat-label>
+                                        <mat-label>{{respt.alternativa_descripcion}}</mat-label>
+                                        <input matInput [placeholder]="respt.placeholder" [formControlName]="respt.calternativa.toString()+'_extras'" [required]="respt.flag_campo_obligatorio && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa ? true : false">
+                                    </mat-form-field>
+                                </mat-grid-tile>
+                                <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'date' && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa">
+                                    <mat-form-field style="width: 85px;">
+                                        <mat-label class="error-msg" *ngIf="cotejoFormGroup.get(respt.calternativa.toString()+'_date_extra').errors">{{ respt.flag_campo_obligatorio && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa ? '* ' : '' }}</mat-label>
+                                        <input matInput [matDatepicker]="ii" (click)="ii?.open()" [formControlName]="respt.calternativa.toString()+'_date_extra'" readonly="true" placeholder="Selec. Año" style="color: black;" [required]="respt.flag_campo_obligatorio && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa ? true : false">
+                                        <mat-datepicker-toggle matSuffix [for]="ii" style="color:#bd081c"></mat-datepicker-toggle>
+                                        <mat-datepicker touchUi #ii style="color:#bd081c"></mat-datepicker>
+                                    </mat-form-field>
+                                </mat-grid-tile>
+                                <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'file' && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa">
+                                    <mat-label class="error-msg" *ngIf="cotejoFormGroup.get(respt.calternativa.toString()+'_file_extra').errors">{{ respt.flag_campo_obligatorio && cotejoFormGroup.get(respt.cpregunta.toString()+'_radio').value == respt.calternativa ? '* ' : '' }}</mat-label>
+                                    <button mat-raised-button color="warn" style="background:#17a2b8" (click)="iii.click()">
+                                        <mat-icon>open_in_new</mat-icon>
+                                        {{respt.alt_extra_descripcion}}
+                                    </button>
+                                    <a mat-flat-button color="warn" *ngIf="cotejoFormGroup.get(respt.calternativa.toString()+'_file_extra').value !== '' && respt.alt_extra_descripcion.toUpperCase() =='PDF'" style="background: crimson;margin-left: 5px;" [href]="'/'+respt.respuesta_extra"
+                                        target="_blank">
+                                        <mat-icon>picture_as_pdf</mat-icon>
+                                    </a>
+                                    <a mat-flat-button color="warn" *ngIf="cotejoFormGroup.get(respt.calternativa.toString()+'_file_extra').value !== '' && respt.alt_extra_descripcion.toUpperCase() =='EXCEL'" style="background: darkgreen;margin-left: 5px;" [href]="'/'+respt.respuesta_extra"
+                                        target="_blank">
+                                        <mat-icon>grid_on</mat-icon>
+                                    </a>
+                                    <button mat-mini-fab color="warn" *ngIf="cotejoFormGroup.get(respt.calternativa.toString()+'_file_extra').value !== ''" style="margin-left: 5px;" (click)="onFileRemove(respt.calternativa, true)">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                    <input hidden (change)="onFileSelected($event, respt.alt_extra_descripcion,respt.calternativa, true)" type="file" #iii>
+                                </mat-grid-tile>
+                            </div>
+                            <div *ngIf="respt.calternativa_dependencia == -1">
+                                <form [formGroup]="campaignForm">
+                                    <mat-grid-tile colspan="4" *ngFor="let f of arrayCampania;let i = index">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>Denominación de campaña comunicacional</mat-label>
+                                            <input matInput placeholder="Denominación" (keyup)="addNameCampaign($event, i)" [formControlName]="'campaign'+(i+1)">
+                                        </mat-form-field>
+                                    </mat-grid-tile>
+                                </form>
+                            </div>
+                        </mat-grid-list>
+                        <form [formGroup]="campaignEstrategia" *ngIf="validateForm(respt)">
+                            <mat-grid-list style="min-height: 45px;" rowHeight="45px" [cols]="1++cantCampanias">
+                                <mat-grid-tile [colspan]="1++cantCampanias">Identifique las estrategias a desarrollar según su campaña comunicacional</mat-grid-tile>
+                                <mat-grid-tile></mat-grid-tile>
+                                <mat-grid-tile style="background: darkslateblue; color: white;" *ngFor="let f of arrayCampania;">
+                                    {{f.denominacion}}
+                                </mat-grid-tile>
+                                <div *ngFor="let item of arrayEstrategias">
+                                    <mat-grid-tile>{{item.descripcion}}</mat-grid-tile>
+                                    <mat-grid-tile *ngFor="let f of arrayCampania;let i = index">
+                                        <section>
+                                            <mat-checkbox [value]="item.codigo" [formControlName]="'estrateg_'+item.codigo.toString()+'_'+f.indexPosition.toString()" color="warn"></mat-checkbox>
+                                        </section>
+                                    </mat-grid-tile>
+                                </div>
+                            </mat-grid-list>
+                        </form>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</form>
+<div class="button-flotante">
+    <button mat-fab color="warn" (click)="saveListaCotejo()">
+        <mat-icon>save_as</mat-icon>
+    </button>
+</div>

@@ -1,0 +1,167 @@
+/* Variables de color locales para este componente */
+:host {
+    --c-open: #00bfa5;   /* Verde Teal vibrante */
+    --c-closed: #546e7a; /* Gris azulado profesional */
+    --c-bg: #f5f7fb;     /* Fondo gris muy claro/azulado */
+    --c-text: #2c3e50;
+    
+    display: block;
+    background-color: var(--c-bg);
+    min-height: 100vh;
+    padding: 20px;
+    --primary-color: #bd081c; /* Rojo institucional */
+  --accent-color: #ff8a65;  /* Naranja para estados o alertas */
+  --background-color: #f5f5f5; /* Fondo general de la página */
+  --card-background-color: #ffffff; /* Fondo de tarjetas y filtros */
+  --text-color-dark: #212121;
+  --text-color-light: #757575;
+  --border-color: #e0e0e0;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: var(--card-background-color);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
+  color: var(--text-color-light);
+}
+.breadcrumb mat-icon {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+.main-spinner-container {
+    /* Altura mínima para que el spinner no quede pegado al techo */
+    min-height: 300px; 
+    
+    /* Configuración Flexbox para centrar el spinner */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Si el fondo es diferente al color de fondo principal, usa este */
+    /* background-color: white; */ 
+    border-radius: 8px;
+    margin: 20px 0; /* Espaciado con respecto a otros elementos */
+}
+/* 1. Header y Navegación */
+.header-nav {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--c-text);
+    margin-bottom: 20px;
+}
+.header-nav mat-icon { margin-right: 8px; color: #7f8c8d; }
+.header-nav a { text-decoration: none; color: inherit; transition: color 0.3s; }
+.header-nav a:hover { color: #1976d2; }
+
+/* 2. Leyenda Moderna (Puntos en vez de chips gigantes) */
+.status-legend {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #666;
+}
+.legend-item { display: flex; align-items: center; }
+.dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; display: inline-block; }
+.dot.open { background-color: var(--c-open); box-shadow: 0 0 5px var(--c-open); }
+.dot.closed { background-color: var(--c-closed); }
+
+/* 3. Tarjeta Moderna */
+.modern-card {
+    background: white;
+    border-radius: 12px !important; /* Bordes redondeados */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important; /* Sombra sutil y elegante */
+    padding: 20px !important;
+    position: relative;
+    overflow: hidden; /* Necesario para la barra lateral */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none !important;
+}
+
+.modern-card:hover {
+    transform: translateY(-3px); /* Pequeña elevación al pasar el mouse */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+/* Barra lateral de color (Solución al borde negro gigante) */
+.modern-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 6px; /* Grosor elegante */
+    z-index: 1;
+}
+.card-open::before { background-color: var(--c-open); }
+.card-closed::before { background-color: var(--c-closed); }
+
+/* Títulos de tarjeta */
+mat-card-title { font-size: 18px !important; font-weight: 700 !important; color: var(--c-text); margin-bottom: 4px !important; }
+mat-card-subtitle { font-size: 13px !important; color: #7f8c8d; text-transform: uppercase; letter-spacing: 1px; }
+
+/* 4. Contenido Central */
+.content-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 0 !important;
+}
+
+/* Wrapper del Spinner para superponer el texto */
+.spinner-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* Colorear el spinner según el estado */
+.card-open .custom-spinner ::ng-deep circle { stroke: var(--c-open) !important; }
+.card-closed .custom-spinner ::ng-deep circle { stroke: var(--c-closed) !important; }
+/* Fondo del track del spinner (gris claro) */
+.custom-spinner { background: #eceff1; border-radius: 50%; }
+
+/* Texto del porcentaje */
+.percentage-text {
+    position: absolute;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--c-text);
+}
+
+/* Métricas debajo del spinner */
+.metrics { text-align: center; color: #666; }
+.metrics strong { display: block; font-size: 18px; color: var(--c-text); }
+.metrics span { font-size: 12px; }
+
+/* 5. Acciones (Botón) */
+mat-card-actions {
+    display: flex !important;
+    justify-content: center !important; /* Centrar botón */
+    padding: 0 !important;
+    margin-top: 10px !important;
+}
+
+/* Estilo del botón según estado */
+.card-open button { background-color: var(--c-open) !important; color: white !important; }
+.card-closed button { background-color: var(--c-closed) !important; color: white !important; }
+
+button {
+    padding: 0 30px !important;
+    border-radius: 20px !important; /* Botón redondeado */
+    font-weight: 600 !important;
+    letter-spacing: 1px;
+}

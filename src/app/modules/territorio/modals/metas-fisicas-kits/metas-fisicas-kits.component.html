@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>{{data.codlocal+ ' - '+ data.nombreie}}</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+    <div *ngFor="let acta of listActaDetail; let i = index">
+        <mat-accordion class="example-headers-align" *ngIf="!loading" multi>
+            <mat-expansion-panel (opened)="setStep(i)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        <mat-icon>library_add</mat-icon>
+                        {{acta.director}}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-grid-list cols="4" rowHeight="60px" style="margin-top: 10px;">
+                    <mat-grid-tile style="background: #bd081c; color: #fff;">NRO</mat-grid-tile>
+                    <mat-grid-tile style="background: #bd081c; color: #fff;">NOMBRE KIT</mat-grid-tile>
+                    <mat-grid-tile style="background: #bd081c; color: #fff;">USO</mat-grid-tile>
+                    <mat-grid-tile style="background: #bd081c; color: #fff;">CANTIDAD RECIBIDA <br/> EN LL.EE</mat-grid-tile>
+                </mat-grid-list>
+                <mat-grid-list cols="4" rowHeight="80px" style="margin-top: 10px;">
+                    <div *ngFor="let item of listTableDispositivosDetalle | filterPreviewActa : acta.cacta_dispositivo; let y = index">
+                        <mat-grid-tile>{{y+1}}</mat-grid-tile>
+                        <mat-grid-tile>{{item.dispositivo}}</mat-grid-tile>
+                        <mat-grid-tile>
+                            <section class="example-section">
+                                <mat-checkbox disabled="true" [checked]="item.cantidad != 0"></mat-checkbox>
+                            </section>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <div class="container">
+                                <div class="row">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Cantidad</mat-label>
+                                        <input matInput disabled="true" [value]="item.cantidad">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </mat-grid-tile>
+                    </div>
+                </mat-grid-list>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cerrar</button>
+    </div>
+</mat-dialog-actions>

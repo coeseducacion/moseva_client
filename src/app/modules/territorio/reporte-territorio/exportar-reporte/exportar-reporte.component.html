@@ -1,0 +1,100 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/periodo-reporte/{{formularioId}}">GRD IGED</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <mat-accordion class="example-headers-align" multi>
+            <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        I.
+                    </mat-panel-title>
+                    <mat-panel-description style="color: white;">
+                        RESUMEN EJECUTIVO
+                        <mat-icon>account_circle</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Resumen</mat-label>
+                    <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="5" [(ngModel)]="resumen_ejecutivo"></textarea>
+                </mat-form-field>
+            </mat-expansion-panel>
+            <!-- <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        III.
+                    </mat-panel-title>
+                    <mat-panel-description style="color: white;">
+                        ORGANIZACIÓN
+                        <mat-icon>account_circle</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Resumen</mat-label>
+                    <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="5" [(ngModel)]="organizacion" placeholder="comentar brevemente en caso tenga 'en proceso' o 'sin inicio' la RD que aprueba la conformación de la COGIREDE"></textarea>
+                </mat-form-field>
+            </mat-expansion-panel>
+            <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        IV.
+                    </mat-panel-title>
+                    <mat-panel-description style="color: white;">
+                        FORMACIÓN Y CAPACITACIÓN
+                        <mat-icon>account_circle</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Resumen</mat-label>
+                    <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="5" [(ngModel)]="formacion" placeholder="comentar brevemente en caso tenga  'en proceso' o 'sin inicio' sobre la RD que apruebe dicho plan"></textarea>
+                </mat-form-field>
+            </mat-expansion-panel>
+            <mat-expansion-panel [expanded]="step === 4" (opened)="setStep(4)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        V.
+                    </mat-panel-title>
+                    <mat-panel-description style="color: white;">
+                        SEGURIDAD FÍSICO FUNCIONAL
+                        <mat-icon>account_circle</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Resumen</mat-label>
+                    <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="5" [(ngModel)]="seguridad" placeholder="comentar brevemente en caso tenga 'en proceso' o 'sin inicio' la RD que aprueba la conformación de la COGIREDE"></textarea>
+                </mat-form-field>
+            </mat-expansion-panel> -->
+            <mat-expansion-panel [expanded]="step === 5" (opened)="setStep(5)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        V.
+                    </mat-panel-title>
+                    <mat-panel-description style="color: white;">
+                        OBSERVACIONES
+                        <mat-icon>account_circle</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Observaciones</mat-label>
+                    <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="5" [(ngModel)]="observacion" placeholder="comentar brevemente en caso tenga 'en proceso' o 'sin inicio' la RD que aprueba la conformación de la COGIREDE"></textarea>
+                </mat-form-field>
+            </mat-expansion-panel>
+        </mat-accordion>
+        <div style="text-align: right;">
+            <button mat-fab color="warn" (click)="exportReporte()">
+                <mat-icon>picture_as_pdf</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,347 @@
+/* CSS mejorado */
+:host {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Grid de actividades */
+.activity-container {
+  margin-bottom: 16px;
+}
+
+.activity-grid, .activity-data-grid {
+  margin: 0 !important;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.grid-header {
+  background: #d32f2f !important;
+  color: white !important;
+  font-weight: 500;
+  font-size: 12px;
+  text-align: center;
+}
+
+.grid-header.accent {
+  background: #3f51b5 !important;
+}
+
+.grid-cell {
+  background: #fafafa;
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 11px;
+  padding: 4px 6px !important;
+  overflow: hidden;
+}
+
+.programming-cell, .preview-cell, .current-cell {
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.programming-cell {
+  background: #fff8e1;
+}
+
+.annual-cell {
+  background: rgba(63, 81, 181, 0.1);
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.percentage-cell {
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 500;
+}
+
+/* Contenedores internos */
+.programming-container, .preview-container, .current-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+}
+
+.programming-value, .preview-value, .current-value, .annual-value {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.programming-action {
+  margin-top: 8px;
+}
+
+.text-right-align {
+  text-align: right;
+}
+
+/* Clases para porcentajes */
+.percentage-high {
+  background: #c8e6c9;
+}
+
+.percentage-medium {
+  background: #ffecb3;
+}
+
+.percentage-low {
+  background: #ffcdd2;
+}
+
+/* Planes */
+.plan-container {
+  margin-top: 16px;
+}
+
+.plan-accordion {
+  width: 100%;
+}
+
+.plan-panel {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+.plan-header {
+  background: #7b1fa2 !important;
+}
+
+.plan-title {
+  color: white !important;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.plan-icon {
+  margin-right: 8px;
+  color: white;
+}
+
+.plan-grid-header {
+  background: #d32f2f !important;
+  color: white !important;
+  font-weight: 500;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Utilidades */
+.text-center {
+  text-align: center;
+}
+
+/* Spinner */
+.spinner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+/* ===== VERSIÓN MOBILE ===== */
+.mobile-activities {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.mobile-activity-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border-left: 4px solid #3f51b5;
+}
+
+.mobile-card-header {
+  padding: 12px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.mobile-meta {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c7873;
+  line-height: 1.3;
+}
+
+.mobile-producto {
+  margin: 0 0 2px 0;
+  font-size: 13px;
+  color: #495057;
+  line-height: 1.3;
+}
+
+.mobile-actividad {
+  margin: 0;
+  font-size: 12px;
+  color: #6c757d;
+  line-height: 1.3;
+}
+
+.mobile-card-content {
+  padding: 12px;
+}
+
+.mobile-data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.mobile-data-row:last-child {
+  border-bottom: none;
+}
+
+.mobile-data-row.highlight {
+  background: rgba(63, 81, 181, 0.05);
+  margin: 0 -12px;
+  padding: 8px 12px;
+}
+
+.mobile-data-row.percentage {
+  font-weight: 600;
+  margin: 8px -12px -12px -12px;
+  padding: 12px;
+  border-radius: 0 0 4px 4px;
+}
+
+.mobile-label {
+  font-size: 13px;
+  color: #495057;
+  flex: 1;
+}
+
+.mobile-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #212529;
+  text-align: right;
+  flex: 1;
+}
+
+.mobile-button {
+  margin: 8px 0;
+}
+
+.mobile-preview-section {
+  margin: 12px 0;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.mobile-section-title {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.mobile-preview-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mobile-preview-item {
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.mobile-preview-label {
+  color: #6c757d;
+}
+
+.mobile-preview-value {
+  font-weight: 500;
+  color: #212529;
+}
+
+/* Planes mobile */
+.mobile-plans {
+  margin-top: 16px;
+}
+
+.mobile-plan-section {
+  margin-bottom: 12px;
+}
+
+.mobile-plan-accordion {
+  width: 100%;
+}
+
+.mobile-plan-panel {
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+}
+
+.mobile-plan-header {
+  background: #7b1fa2 !important;
+  min-height: 56px !important;
+}
+
+.mobile-plan-title {
+  color: white !important;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-plan-icon {
+  margin-right: 8px;
+  color: white;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-plan-text {
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.mobile-plan-item {
+  margin-bottom: 12px;
+}
+
+.mobile-plan-card {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 3px solid #7b1fa2;
+}
+
+.mobile-plan-field {
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.mobile-plan-field:last-child {
+  margin-bottom: 0;
+}
+
+.mobile-plan-field strong {
+  color: #495057;
+}
+
+.mobile-plan-action {
+  margin-top: 8px;
+}
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,96 @@
+<app-loading-modal></app-loading-modal>
+
+<mat-drawer-container class="app-container" autosize>
+  
+  <!-- SIDENAV (Menú Lateral) -->
+  <mat-drawer #drawer class="main-sidenav" mode="side" [opened]="openSidenav">
+    <div class="sidenav-header">
+      <img src="../../../../assets/images/logo_odenaged.png" alt="Logo ODENAGED"/>
+    </div>
+
+    <mat-list class="menu-title-list">
+      <mat-list-item class="menu-title">Menú</mat-list-item>
+      <mat-divider></mat-divider>
+    </mat-list>
+
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+        <!-- NODO HOJA (SIN HIJOS) -->
+        <mat-tree-node *matTreeNodeDef="let node" [ngStyle]="{'background': selectedForm(node) === true ? 'brown' : 'none'}" matTreeNodePadding>
+            <!-- Usamos un <button> para la acción y lo estilizamos como un enlace -->
+            <button class="tree-node-link" (click)="FormGetMenu(node.url)">
+            <mat-icon class="node-icon">{{ node.icono }}</mat-icon>
+            <span class="node-text">{{ node.name }}</span>
+            </button>
+        </mat-tree-node>
+
+        <!-- NODO EXPANDIBLE (CON HIJOS) -->
+        <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+            <div class="tree-node-expandable" matTreeNodeToggle>
+            <mat-icon class="node-icon">{{ node.icono }}</mat-icon>
+            <span class="node-text">{{ node.name }}</span>
+            <button mat-icon-button class="tree-toggle-button" [attr.aria-label]="'Toggle ' + node.name">
+                <mat-icon>
+                {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+            </button>
+            </div>
+            <div [class.tree-children-invisible]="!treeControl.isExpanded(node)" role="group">
+            <ng-container matTreeNodeOutlet></ng-container>
+            </div>
+        </mat-nested-tree-node>
+        </mat-tree>
+  </mat-drawer>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <mat-drawer-content class="main-content">
+    <mat-toolbar color="primary" class="main-toolbar">
+      <mat-toolbar-row>
+        <button mat-icon-button (click)="drawer.toggle()" *ngIf="openSidenav" matTooltip="Alternar Menú">
+          <mat-icon>menu</mat-icon>
+        </button>
+        
+        <div class="toolbar-logo-title">
+          <img src="../../../../assets/images/pp068_icon.png" alt="Logo PP068"/>
+          <span>ODENAGED</span>
+        </div>
+
+        <span class="toolbar-spacer"></span>
+
+        <div class="user-profile-section">
+          <mat-icon>account_circle</mat-icon>
+          <span>{{ getDatosUser() }}</span>
+          <button mat-icon-button [matMenuTriggerFor]="userMenu" matTooltip="Opciones">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #userMenu="matMenu">
+            <button mat-menu-item (click)="datosGenerales()">
+              <mat-icon>person_pin</mat-icon>
+              <span>Datos Generales</span>
+            </button>
+            <button mat-menu-item (click)="cambiarPassword()">
+              <mat-icon>vpn_key</mat-icon>
+              <span>Cambiar Contraseña</span>
+            </button>
+            <button mat-menu-item (click)="Home()">
+              <mat-icon>home</mat-icon>
+              <span>Inicio</span>
+            </button>
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="Logout()">
+              <mat-icon>logout</mat-icon>
+              <span>Salir</span>
+            </button>
+          </mat-menu>
+        </div>
+      </mat-toolbar-row>
+    </mat-toolbar>
+
+    <!-- Envolvemos router-outlet para darle padding y estilo -->
+    <div class="content-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+
+    <app-toast></app-toast>
+  </mat-drawer-content>
+
+</mat-drawer-container>

@@ -1,0 +1,136 @@
+<mat-card class="mb-2" style="width:100%;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="/#/ficha-avance/{{formularioId}}">Reporte Ficha</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-sm-5">
+            <mat-form-field class="w-100">
+                <mat-select style="color: black;" [(ngModel)]="selectFicha">
+                    <mat-option [value]="item.cficha" style="color: black !important; background: white;" *ngFor="let item of listFichas">{{item.titulo}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-2" *ngIf="consultar === 1 && (perfilMacro === selectPerfil || perfilAdmin === selectPerfil || perfilMonitor === selectPerfil || perfilMonitorOdeg === selectPerfil)">
+            <mat-form-field class="w-100">
+                <mat-select style="color: black;" [(ngModel)]="selectDre">
+                    <mat-option value="0" style="color: black !important; background: white;">--Todos--</mat-option>
+                    <mat-option [value]="item.codigo" style="color: black !important; background: white;" *ngFor="let item of dreList">{{item.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="cargarData(true)">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+        <!-- <button mat-mini-fab color="warn" (click)="downloadFile()">dow
+            <mat-icon>search</mat-icon>
+        </button> -->
+    </div>
+    <div class="row">
+        <mat-accordion multi>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Locales Educativos</mat-panel-title>
+                    <mat-panel-description>
+                        Total Locales Educativos
+                        <mat-icon>move_up</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <h2>Total de Locales Educativos por UGEL </h2>
+                <mat-grid-list cols="5" rowHeight="40px">
+                    <mat-grid-tile *ngFor="let item of listOne; let i = index" [style.background]="i === 0 ? 'lightblue' : i === 1 ? 'lightgreen' : i === 2 ? 'lightpink' : '#DDBDF1'" colspan="1" rowspan="3">
+                        <mat-grid-tile-header>
+                            {{item.cantidad}} Locales Educativos
+                            <div class="icon-rigth">
+                                <mat-icon>home</mat-icon>
+                            </div>
+                        </mat-grid-tile-header>
+                        {{item.descripcion}}
+                        <!-- <mat-grid-tile-footer>Locales Educativos</mat-grid-tile-footer> -->
+                    </mat-grid-tile>
+                </mat-grid-list>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+    <!-- <div class="row">
+        <mat-accordion multi>
+            <mat-expansion-panel expanded="true">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Respuesta por UGEL</mat-panel-title>
+                    <mat-panel-description>
+                        N° fichas respondidas
+                        <mat-icon>rebase_edit</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <canvas id="Culminadas">{{ culminadaschart }}</canvas>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div> -->
+    <div class="row">
+        <div class="col-sm-6">
+            <mat-accordion multi>
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>Estado</mat-panel-title>
+                        <mat-panel-description>
+                            Estado de fichas
+                            <mat-icon>move_up</mat-icon>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <canvas id="EstadoTotalFicha">{{ estadototalfichachart }}</canvas>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+        <div class="col-sm-6">
+            <mat-accordion multi>
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>Porcentaje</mat-panel-title>
+                        <mat-panel-description>
+                            Ficha por estados
+                            <mat-icon>move_up</mat-icon>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <canvas id="EstadoPorcentajeFicha">{{ estadoporcfichachart }}</canvas>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-6">
+            <mat-accordion multi>
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>Detalle por UGEL</mat-panel-title>
+                        <mat-panel-description>
+                            Avance
+                            <mat-icon>move_up</mat-icon>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <canvas id="EstadoFicha" height="100vh" width="80vw">{{ estadofichachart }}</canvas>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+        <div class="col-sm-6">
+            <mat-accordion multi>
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>Detalle por UGEL</mat-panel-title>
+                        <mat-panel-description>
+                            Porcentaje
+                            <mat-icon>move_up</mat-icon>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <canvas id="EstadoFichaPorcentaje" height="100vh" width="80vw">{{ estadodreporcfichachart }}</canvas>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+</div>

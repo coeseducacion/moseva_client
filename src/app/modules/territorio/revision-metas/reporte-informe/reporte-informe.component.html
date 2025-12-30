@@ -1,0 +1,28 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{cformulario}}">Dashboard</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-sm-2">
+            <mat-form-field appearance="fill" style="color: black;" *ngIf="!periodoSelect">
+                <mat-label style="color: black;">Periodo</mat-label>
+                <mat-select [(value)]="selectedAnio" name="food" style="color: black;">
+                    <mat-option *ngFor="let anio of anios" [value]="anio.periodo" style="color: black !important; background: white;">
+                        {{anio.periodo}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;" *ngIf="!periodoSelect">
+            <button mat-mini-fab color="warn" (click)="cargarData()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>

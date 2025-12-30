@@ -1,0 +1,11 @@
+mat-dialog-container {
+    background: brown;
+}
+
+mat-dialog-content {
+    background: white;
+}
+
+mat-dialog-content {
+    color: black;
+}

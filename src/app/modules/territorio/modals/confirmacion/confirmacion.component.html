@@ -1,0 +1,18 @@
+<h1 mat-dialog-title>
+    {{data.title}}
+</h1>
+<mat-dialog-content class="bodydialog">
+    <div class="container">
+        <div class="row" style="color: black;margin-top: 5px;">
+            {{data.message}}
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" [mat-dialog-close]="true" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Si</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>No</button>
+    </div>
+</mat-dialog-actions>

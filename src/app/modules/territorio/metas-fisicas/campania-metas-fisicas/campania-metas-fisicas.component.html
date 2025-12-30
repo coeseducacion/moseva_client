@@ -1,0 +1,143 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}/campania-metas-fisicas/{{cmap}}">Campañas Comunicacionales</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container main-content" *ngIf="!loading">
+  <div class="row">
+            <div class="mb-2 w-100" style="text-align: right !important;">
+                <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+            </div>
+        </div>
+
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>Registro de Campañas Ejecutadas</mat-card-title>
+      <mat-card-subtitle>Complete la información de las campañas realizadas</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="firstFormGroup">
+        <!-- Sección de cantidad de campañas -->
+        <div class="campaign-count-section">
+          <mat-label class="section-label">N° de campañas ejecutadas</mat-label>
+          <mat-form-field appearance="outline" class="count-input">
+            <mat-label>Cantidad</mat-label>
+            <input matInput 
+                   type="text" 
+                   min="0"
+                   class="text-center" 
+                   (keyup)="addfiles()" 
+                   [(ngModel)]="cantCampanias" 
+                   [ngModelOptions]="{standalone: true}" 
+                   required>
+            <mat-hint>Ingrese el número total de campañas</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <!-- Tabla de campañas -->
+        <div class="table-container">
+          <mat-grid-list cols="7" rowHeight="70px" gutterSize="8px">
+            <!-- Encabezados de la tabla -->
+            <mat-grid-tile class="table-header number-col">N°</mat-grid-tile>
+            <mat-grid-tile class="table-header">DENOMINACIÓN DE LA CAMPAÑA EJECUTADA</mat-grid-tile>
+            <mat-grid-tile class="table-header">PERIODO INICIO</mat-grid-tile>
+            <mat-grid-tile class="table-header">PERIODO FIN</mat-grid-tile>
+            <mat-grid-tile class="table-header">DIFUSIÓN</mat-grid-tile>
+            <mat-grid-tile class="table-header">MEDIOS DE COMUNICACIÓN UTILIZADOS</mat-grid-tile>
+            <mat-grid-tile class="table-header">COMENTARIOS</mat-grid-tile>
+            
+            <!-- Filas de campañas -->
+            <div *ngFor="let item of arrayCampania; let i = index" class="campaign-row">
+              <mat-grid-tile class="row-number">{{i + 1}}</mat-grid-tile>
+              
+              <mat-grid-tile>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Denominación</mat-label>
+                  <input matInput 
+                         [formControlName]="item.metaavancecampaniaid+'_'+(i + 1)+'_denomin'" 
+                         placeholder="Nombre de la campaña">
+                </mat-form-field>
+              </mat-grid-tile>
+              
+              <mat-grid-tile>
+                <div class="period-container">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Inicio</mat-label>
+                    <input matInput 
+                           [formControlName]="item.metaavancecampaniaid+'_'+(i + 1)+'_periodoi'" 
+                           placeholder="MM-AAAA">
+                  </mat-form-field>
+                </div>
+              </mat-grid-tile>
+
+              <mat-grid-tile>
+                <div class="period-container">
+                  <mat-form-field appearance="outline" class="period-field">
+                    <mat-label>Fin</mat-label>
+                    <input matInput 
+                           [formControlName]="item.metaavancecampaniaid+'_'+(i + 1)+'_fin'" 
+                           placeholder="MM-AAAA">
+                  </mat-form-field>
+                </div>
+              </mat-grid-tile>
+              
+              <mat-grid-tile>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Difusión</mat-label>
+                  <mat-select [formControlName]="item.metaavancecampaniaid+'_'+(i + 1)+'_difu'" 
+                              (valueChange)="changeDifusion($event)" 
+                              multiple>
+                    <mat-option [value]="item.codigo" *ngFor="let item of listDifus">
+                      {{item.descripcion}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              
+              <mat-grid-tile>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Medios</mat-label>
+                  <mat-select [formControlName]="item.metaavancecampaniaid+'_'+(i + 1)+'_medio'" 
+                              multiple>
+                    <mat-optgroup [label]="grupo.descripcion" *ngFor="let grupo of listDifusDescripcion">
+                      <mat-option [value]="medio.codigo" *ngFor="let medio of getMediosPorGrupo(grupo.codigo)">
+                        {{medio.descripcion}}
+                      </mat-option>
+                    </mat-optgroup>
+                  </mat-select>
+                </mat-form-field>
+              </mat-grid-tile>
+              
+              <mat-grid-tile>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Comentarios (Opcional)</mat-label>
+                  <input matInput 
+                         [formControlName]="item.metaavancecampaniaid+'_'+(i + 1)+'_comentario'" 
+                         placeholder="Observaciones adicionales">
+                </mat-form-field>
+              </mat-grid-tile>
+            </div>
+          </mat-grid-list>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Botón flotante para guardar -->
+  <div class="floating-action-container">
+    <button mat-fab color="primary" class="save-button" aria-label="Guardar" (click)="SaveRespuestas()">
+      <mat-icon>save</mat-icon>
+    </button>
+    <span class="button-tooltip">Guardar cambios</span>
+  </div>
+</div>

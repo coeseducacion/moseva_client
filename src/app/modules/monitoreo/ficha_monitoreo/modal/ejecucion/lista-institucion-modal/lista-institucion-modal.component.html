@@ -1,0 +1,19 @@
+<h1 mat-dialog-title>Enviar Ficha</h1>
+<div mat-dialog-content class="mat-typography">
+    <mat-grid-list cols="1" rowHeight="50px">
+        <mat-grid-tile>
+            <mat-form-field class="w-100" appearance="fill">
+                <mat-label>Correo Director</mat-label>
+                <input matInput autocomplete="off" style="color: black;" [(ngModel)]="result.correo">
+            </mat-form-field>
+        </mat-grid-tile>
+    </mat-grid-list>
+</div>
+<div mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" (click)="sendEncuesta(true)" style="background: #0B737D;" cdkFocusInitial>Si</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" (click)="sendEncuesta(false)" style="background: #A01D1E;">No</button>
+    </div>
+</div>

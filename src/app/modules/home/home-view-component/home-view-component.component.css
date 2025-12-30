@@ -1,0 +1,729 @@
+/* --- Variables para un tema coherente --- */
+:host {
+  --sidenav-bg: #343a40; /* Gris oscuro */
+  --sidenav-text-color: #f8f9fa; /* Blanco apagado */
+  --sidenav-header-bg: #c2185b; /* El color rosa/fucsia del logo */
+  --active-link-bg: #bd081c; /* El color rojo para el enlace activo */
+  --active-link-text: #ffffff;
+  --content-bg: #f4f7fa; /* Gris claro para el fondo del contenido */
+  --toolbar-height: 64px;
+  --background-button: #EF5350;
+}
+
+/* --- Estructura Principal --- */
+.app-container {
+  height: 100vh;
+}
+
+/* --- Menú Lateral (Sidenav) --- */
+.main-sidenav {
+  background-color: var(--sidenav-bg);
+  color: var(--sidenav-text-color);
+  box-shadow: 3px 0 6px rgba(0,0,0,0.2);
+}
+
+.sidenav-header {
+  height: var(--toolbar-height);
+  background: var(--sidenav-header-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.sidenav-header img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.menu-title-list {
+  background-color: transparent;
+}
+.menu-title {
+  color: #adb5bd;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  pointer-events: none; /* No es clickeable */
+}
+
+/* --- Árbol de Navegación (mat-tree) --- */
+.mat-tree {
+  background: transparent;
+}
+
+/* Estilo común para todos los nodos */
+.node-icon {
+  margin-right: 12px;
+}
+.node-text {
+  /* Permite que el texto se ajuste si es muy largo */
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* Nodos Hoja (Enlaces) */
+.tree-node-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  text-decoration: none;
+  color: var(--sidenav-text-color);
+  transition: background-color 0.2s ease-out;
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: inherit; /* Hereda la fuente del resto de la app */
+  font-size: inherit; /* Hereda el tamaño de fuente */
+  width: 100%; /* Ocupa todo el ancho */
+  cursor: pointer;
+}
+.tree-node-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Estilo para el enlace activo (la magia de routerLinkActive) */
+.tree-node-link.active-link {
+  background-color: var(--active-link-bg, #bd081c); /* Usa la variable o un color por defecto */
+  color: var(--active-link-text, #ffffff);
+  font-weight: 500;
+}
+
+/* Nodos Expandibles */
+.tree-node-expandable {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  width: 100%;
+  cursor: pointer;
+  color: var(--sidenav-text-color);
+}
+.tree-node-expandable .node-text {
+  flex-grow: 1; /* Empuja el botón de toggle a la derecha */
+}
+
+/* Contenedor de los hijos de un nodo expandible */
+.tree-children-invisible {
+  display: none;
+}
+[role="group"] {
+  background-color: rgba(0, 0, 0, 0.2); /* Fondo ligeramente más oscuro para los sub-menús */
+  padding-left: 16px; /* Indentación */
+}
+
+
+/* --- Contenido Principal --- */
+.main-content {
+  background-color: var(--content-bg);
+}
+
+.main-toolbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+.toolbar-logo-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.toolbar-logo-title img {
+  height: 40px;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.user-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Wrapper para el contenido de las rutas */
+.content-wrapper {
+  padding: 24px;
+}
+
+:host ::ng-deep .header-style {
+    background: #ECEFF1 !important;
+}
+
+/* ===== BÚSQUEDA ===== */
+:host ::ng-deep .search-section {
+    margin-bottom: 24px;
+}
+
+:host ::ng-deep .search-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+:host ::ng-deep .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    z-index: 1;
+}
+
+:host ::ng-deep .search-input {
+    width: 100%;
+    padding: 14px 20px 14px 48px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+:host ::ng-deep .search-input:focus {
+    outline: none;
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+}
+
+:host ::ng-deep .search-input::placeholder {
+    color: #9e9e9e;
+}
+
+:host ::ng-deep .search-info {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 0.85rem;
+    background: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* ===== TABLA ===== */
+:host ::ng-deep .table-wrapper {
+    position: relative;
+    min-height: 400px;
+}
+
+:host ::ng-deep .table-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+:host ::ng-deep table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1600px;
+    background: white !important;
+}
+
+/* Header */
+:host ::ng-deep .header-cell {
+    background: #1363D0;
+    color: white;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 12px;
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+:host ::ng-deep .header-cell-sub {
+    background: #E8F2F7;
+    color: black;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 12px;
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+:host ::ng-deep .header-icon {
+    font-size: 16px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+:host ::ng-deep .risk-header {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+}
+
+:host ::ng-deep .selection-header {
+    text-align: center;
+    width: 60px;
+    min-width: 60px;
+    background: linear-gradient(135deg, #4caf50, #388e3c);
+}
+
+/* Celdas */
+:host ::ng-deep td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+    color: #424242;
+    vertical-align: middle;
+}
+
+:host ::ng-deep tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+:host ::ng-deep tr:hover {
+    background-color: #f0f7ff;
+}
+
+/* Tipos de celdas especiales */
+:host ::ng-deep .cell-align-center {
+    text-align: center;
+}
+
+:host ::ng-deep .cell-code {
+    font-family: 'Courier New', monospace;
+    font-weight: 500;
+    color: #1a237e;
+}
+
+:host ::ng-deep .cell-name {
+    min-width: 300px;
+    max-width: 400px;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+:host ::ng-deep .cell-risk {
+    text-align: center;
+    min-width: 120px;
+}
+
+:host ::ng-deep .cell-boolean {
+    text-align: center;
+    min-width: 100px;
+}
+
+:host ::ng-deep .cell-ugel {
+    min-width: 200px;
+    max-width: 300px;
+    white-space: normal;
+}
+
+:host ::ng-deep .table-container {
+  overflow-x: auto; /* Habilita el desplazamiento horizontal */
+  border-radius: 8px; /* Mantiene los bordes redondeados que ya tenías */
+}
+
+/* Empty state */
+:host ::ng-deep .empty-row {
+    height: 300px;
+}
+
+:host ::ng-deep .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+:host ::ng-deep .empty-icon {
+    font-size: 64px;
+    color: #e0e0e0;
+    margin-bottom: 16px;
+}
+
+:host ::ng-deep .empty-text {
+    font-size: 1.1rem;
+    color: #757575;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+:host ::ng-deep .empty-subtext {
+    font-size: 0.9rem;
+    color: #9e9e9e;
+}
+
+:host ::ng-deep .spinner {
+  margin: 48px auto;
+  display: block;
+}
+
+/* Fila de la tabla con efecto hover */
+:host ::ng-deep .mat-row:hover {
+  background-color: #f0f0f0;
+}
+
+:host ::ng-deep .action-cell {
+    white-space: nowrap; /* Evita que los botones se rompan en varias líneas */
+}
+:host ::ng-deep .action-cell button {
+    margin-right: 5px;
+    /* Ajustes específicos de color para los botones mini-fab */
+}
+:host ::ng-deep .back-button-area {
+    text-align: right;
+}
+:host ::ng-deep .back-button {
+    background-color: var(--background-button) !important; /* Usar rojo para el botón de "Atrás" */
+    color: white !important;
+    font-weight: 600;
+}
+
+.custom-dialog-backdrop {
+  backdrop-filter: blur(5px);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* 
+  Contenedor principal del diálogo
+  Aquí definimos el nuevo color de fondo y la forma.
+*/
+.custom-save-dialog-container {
+  ::ng-deep .mat-dialog-container {
+    background: #282c3f; /* <-- Un azul/índigo oscuro que combina perfectamente */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+}
+:host ::ng-deep .filter-section {
+  background: white;
+  padding: 16px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 16px;
+}
+
+:host ::ng-deep .full-width {
+  width: 100%;
+}
+
+:host ::ng-deep .report-container {
+  padding: 16px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* Breadcrumb */
+:host ::ng-deep .breadcrumb-card {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+:host ::ng-deep .breadcrumb-card:hover {
+    transform: translateY(-2px);
+}
+
+:host ::ng-deep .breadcrumb-content {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    font-size: 16px;
+}
+
+:host ::ng-deep .breadcrumb-icon {
+    margin-right: 12px;
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+}
+
+:host ::ng-deep .breadcrumb-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding: 4px 0;
+}
+
+:host ::ng-deep .breadcrumb-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+:host ::ng-deep .breadcrumb-link:hover::after {
+    width: 100%;
+}
+
+/* Spinner */
+:host ::ng-deep .spinner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+
+/* Filtros */
+:host ::ng-deep .filter-section {
+  background: white;
+  padding: 16px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 16px;
+}
+
+:host ::ng-deep .filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+:host ::ng-deep .filter-col {
+  flex: 1;
+  min-width: 200px;
+}
+
+:host ::ng-deep .filter-action {
+  text-align: right;
+  min-width: auto;
+}
+
+:host ::ng-deep .search-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sección de leyenda */
+:host ::ng-deep .legend-section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+:host ::ng-deep .legend-title {
+    margin: 0 0 16px 0;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+:host ::ng-deep .legend-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+:host ::ng-deep .legend-chip {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+:host ::ng-deep .legend-chip:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+:host ::ng-deep .chip-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+:host ::ng-deep .legend-closed {
+    background: rgba(97, 97, 97, 0.1);
+    color: #616161;
+}
+
+:host ::ng-deep .legend-closed .chip-color.closed {
+    background: rgba(97, 97, 97, 0.88);
+}
+
+:host ::ng-deep .legend-open {
+    background: rgba(38, 185, 154, 0.1);
+    color: #26b99a;
+}
+
+:host ::ng-deep .legend-open .chip-color.open {
+    background: rgba(38, 185, 154, 0.7);
+}
+
+:host ::ng-deep .legend-export {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+}
+
+:host ::ng-deep .legend-export .chip-color.export {
+    background: rgba(243, 156, 18, 0.88);
+}
+
+/* Contenido principal */
+:host ::ng-deep .content-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+:host ::ng-deep .report-item {
+  width: 100%;
+}
+
+/* Acordeones */
+:host ::ng-deep .report-accordion {
+  width: 100%;
+}
+
+:host ::ng-deep .expansion-panel {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+  margin-bottom: 8px;
+}
+
+:host ::ng-deep .panel-header {
+  background: #2c7873 !important;
+  border-radius: 4px 4px 0 0 !important;
+}
+
+:host ::ng-deep .panel-title {
+  color: white !important;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+:host ::ng-deep .panel-icon {
+  margin-right: 8px;
+  color: white;
+}
+/* Responsividad */
+@media (min-width: 480px) {
+  .breadcrumb-content {
+    font-size: 15px;
+  }
+  
+  .panel-text {
+    font-size: 15px;
+  }
+  
+  .mobile-meta {
+    font-size: 15px;
+  }
+  
+  .mobile-producto {
+    font-size: 14px;
+  }
+  
+  .mobile-actividad {
+    font-size: 13px;
+  }
+  
+  .mobile-label,
+  .mobile-value {
+    font-size: 14px;
+  }
+}
+@media (min-width: 640px) {
+  .filter-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .filter-col {
+    width: calc(50% - 8px);
+  }
+  
+  .mobile-preview-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 769px) {
+  .report-container {
+    padding: 20px;
+  }
+  
+  .filter-row {
+    flex-direction: row;
+    gap: 16px;
+  }
+  
+  .filter-col {
+    width: auto;
+    flex: 1;
+    min-width: 160px;
+  }
+  
+  .filter-action {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  
+  .button-text {
+    display: inline;
+  }
+  
+  .mobile-activities {
+    display: none;
+  }
+  
+  .desktop-activities {
+    display: block;
+  }
+  
+  .grid-header {
+    font-size: 12px;
+  }
+  
+  .grid-cell {
+    font-size: 12px;
+    padding: 8px !important;
+  }
+}
+@media (min-width: 1024px) {
+  .grid-header {
+    font-size: 13px;
+  }
+  
+  .grid-cell {
+    font-size: 13px;
+  }
+  
+  .mobile-text {
+    font-size: 11px !important;
+  }
+}
+
+/* Utilidades de texto */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}

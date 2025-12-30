@@ -1,0 +1,33 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}/campania-metas-fisicas/{{codactividad}}">Programación</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-3 col-sm-1"></div>
+        <div class="col-lg-3 col-md-3 col-sm-12 ripple-container mat-elevation-z4" matRipple matRippleColor="red" (click)="programacion()">
+            <img class="img-center" src="../../../../assets/images/img_proyeccion.jpg">
+            <div style="color: red; background: gainsboro;">PROGRAMACION</div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-6 ripple-container mat-elevation-z4" matRipple matRippleColor="green" (click)="ejecucion()">
+            <img class="img-center-two" src="../../../../assets/images/ejecucion.png">
+            <div style="color: green; background: gainsboro">EJECUCIÓN</div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-1"></div>
+    </div>
+</div>

@@ -1,0 +1,270 @@
+/* Estilos CSS mejorados */
+:host {
+    width: 100%;
+    height: 100%;
+    display: block;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+/* Spinner */
+.spinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Contenedor principal */
+.container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Grid de fichas */
+.fichas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    padding: 20px 0;
+}
+
+.ficha-card-wrapper {
+    height: 100%;
+}
+
+.ficha-card {
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+    border: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.ficha-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.ficha-card.open {
+    background: linear-gradient(135deg, rgba(38, 185, 154, 0.1) 0%, rgba(38, 185, 154, 0.05) 100%);
+    border-left: 4px solid #26b99a;
+}
+
+.ficha-card.closed {
+    background: linear-gradient(135deg, rgba(97, 97, 97, 0.1) 0%, rgba(97, 97, 97, 0.05) 100%);
+    border-left: 4px solid #616161;
+}
+
+.ficha-card.export {
+    background: linear-gradient(135deg, rgba(243, 156, 18, 0.1) 0%, rgba(243, 156, 18, 0.05) 100%);
+    border-left: 4px solid #f39c12;
+}
+
+/* Cabecera */
+.ficha-header {
+    padding: 24px 24px 16px;
+}
+
+.periodo-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ficha-subtitle {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Contenido */
+.ficha-content {
+    padding: 0 24px 24px;
+}
+
+.stats-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.progress-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.progress-circle {
+    width: 100px !important;
+    height: 100px !important;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.info-container {
+    flex: 1;
+    margin-left: 24px;
+}
+
+.logo-container {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.count-container {
+    text-align: center;
+}
+
+.count-number {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+    line-height: 1;
+}
+
+.count-label {
+    color: #666;
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.count-subtitle {
+    color: #888;
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+/* Divisor */
+.ficha-divider {
+    margin: 0 24px;
+    opacity: 0.3;
+}
+
+/* Acciones */
+.ficha-actions {
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.action-button {
+    min-width: 120px;
+    border-radius: 8px;
+    padding: 8px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.action-button mat-icon {
+    margin-right: 8px;
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+}
+
+.action-button:hover:not(.disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.action-button.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Footer */
+.ficha-footer {
+    padding: 16px 24px;
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.progress-bar {
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.progress-label {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+    
+    .fichas-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .legend-chips {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .info-container {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+    
+    .progress-container {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .breadcrumb-content {
+        font-size: 14px;
+        padding: 12px 16px;
+    }
+    
+    .ficha-card {
+        margin: 0;
+    }
+    
+    .count-number {
+        font-size: 28px;
+    }
+}

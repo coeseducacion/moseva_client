@@ -1,0 +1,28 @@
+mat-dialog-container {
+    background: brown;
+}
+
+mat-dialog-content {
+    background: white;
+}
+
+mat-dialog-content {
+    color: black;
+}
+
+mat-grid-tile> ::ng-deep figure {
+    justify-content: left !important;
+    /* justify-content: flex-start !important; */
+}
+
+.mat-radio-button~.mat-radio-button {
+    margin-left: 16px;
+}
+
+.linkStyle {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}

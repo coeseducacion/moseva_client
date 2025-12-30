@@ -1,0 +1,139 @@
+:host {
+    width: 100%;
+    height: 100%;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a {
+    color: black;
+}
+
+table {
+    width: 100%;
+    background: white !important;
+}
+
+td,
+th {
+    min-width: 50px;
+}
+
+td {
+    color: black;
+}
+
+td.mall-cell:first {
+    padding-left: 0px !important;
+}
+
+th.mat-header-cell,
+td.mat-cell,
+td.mat-footer-cell {
+    padding: 0px 24px;
+    border-bottom: 1px silver solid;
+}
+
+.ripple-container {
+    cursor: pointer;
+    text-align: center;
+    width: 300px;
+    height: 300px;
+    line-height: 300px;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.img-center {
+    display: block;
+    width: 60%;
+    margin: auto;
+}
+
+.img-center-two {
+    display: block;
+    width: 37%;
+    margin: auto;
+}
+
+.example-headers-align .mat-expansion-panel-header-description {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.porc-ficha {
+    margin: 0 10px;
+}
+
+.porc-fondo circle {
+    stroke: whitesmoke !important;
+}
+
+.divPorc {
+    position: relative;
+    top: -58px;
+    left: 38px;
+}
+
+.blockfile {
+    background: gray;
+}
+
+.button-flotante {
+    font-size: 16px;
+    /* Cambiar el tamaño de la tipografia */
+    text-transform: uppercase;
+    /* Texto en mayusculas */
+    font-weight: bold;
+    /* Fuente en negrita o bold */
+    color: #ffffff;
+    /* Color del texto */
+    border-radius: 5px;
+    /* Borde del boton */
+    letter-spacing: 2px;
+    /* Color de fondo */
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    transition: all 300ms ease 0ms;
+    z-index: 99;
+}
+
+.nivelTopUpper {
+    background: rgba(103, 244, 138, 0.4);
+}
+
+.nivelUpper {
+    background: rgba(96, 145, 233, 0.2);
+}
+
+.nivelMidle {
+    background: rgba(240, 217, 47, 0.3);
+}
+
+.nivelLower {
+    background: rgba(250, 128, 114, 0.3);
+}
+
+.nivelTopLower {
+    background: rgba(151, 12, 12, 0.4);
+}
+
+.card-resumen {
+    max-width: 400px;
+    margin-bottom: 8px;
+}
+
+.img-mat-card>img {
+    width: 100px;
+    height: 100px;
+}
+.servidor-block {
+    color: floralwhite;
+    font-weight: bold;
+}

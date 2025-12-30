@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>PROGRAMAR PLANO</h2>
+<mat-spinner class="spinner" *ngIf="loadingm" diameter="150" style="z-index: 999;"></mat-spinner>
+<mat-dialog-content *ngIf="!loadingm" class="mat-typography" style="width: 1000px;">
+    <div class="container">
+        <div class="row" style="color: black;margin-top: 5px; margin-bottom: 5px;">
+              <mat-grid-list cols="2" rowHeight="60px">
+                <mat-grid-tile style="background: #83dfc5;">Entrega de Plano de Seguridad:</mat-grid-tile>
+                <mat-grid-tile>
+                    <section>
+                        <p>{{cantidad_plano}}</p>
+                    </section>
+                </mat-grid-tile>
+              </mat-grid-list>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cerrar</button>
+    </div>
+</mat-dialog-actions>

@@ -1,0 +1,12 @@
+<h1 mat-dialog-title>Finalizar Ficha</h1>
+<div mat-dialog-content>
+    ¿Está seguro de dar por finalizada la Ficha? Esta acción inhabilita la opción de editar los datos mas adelante. Se enviará un mensaje al director; correo que indicó en el cuadro de Datos Generales
+</div>
+<div mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" [mat-dialog-close]="true" style="background: #0B737D;" cdkFocusInitial>Si</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" style="background: #A01D1E;" mat-dialog-close>No</button>
+    </div>
+</div>

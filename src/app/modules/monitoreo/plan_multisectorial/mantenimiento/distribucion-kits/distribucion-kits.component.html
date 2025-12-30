@@ -1,0 +1,200 @@
+<mat-card style="margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="/distribucion-kits/{{cformulario}}">Distribución Kits</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-1">
+            <mat-form-field class="w-100">
+                <input matInput [matDatepicker]="picker" [formControl]="date" (focus)="picker?.open()" placeholder="Año" style="color: black;">
+                <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c"></mat-datepicker-toggle>
+                <mat-datepicker touchUi #picker startView="multi-year" (yearSelected)="onYearSelected($event, picker)" style="color:#bd081c"></mat-datepicker>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+            <mat-form-field>
+                <mat-select name="estado" [formControl]="estadokits" (selectionChange)="cleantable()" style="color: black;">
+                    <mat-option value="1" style="color: black !important; background: white;">Salida a UGEL</mat-option>
+                    <mat-option value="2" style="color: black !important; background: white;">Recibido en UGEL</mat-option>
+                    <mat-option value="3" style="color: black !important; background: white;">Recibido con Acta</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+            <mat-form-field>
+                <mat-select name="tipokit" [formControl]="tipokits" style="color: black;">
+                    <mat-option value="1" style="color: black !important; background: white;">Kits PMHF</mat-option>
+                    <mat-option value="2" style="color: black !important; background: white;">Kits Individuales</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+            <mat-form-field>
+                <mat-select name="dre" [formControl]="dreform" style="color: black;">
+                    <mat-option value="0" style="color: black !important; background: white;">--Todos--</mat-option>
+                    <mat-option [value]="item.codigo" style="color: black !important; background: white;" *ngFor="let item of dre">{{item.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+            <mat-form-field>
+                <mat-select name="ugel" [formControl]="ugelform" style="color: black;">
+                    <mat-option value="0" style="color: black !important; background: white;">--Todos--</mat-option>
+                    <mat-option [value]="item.codigo" style="color: black !important; background: white;" *ngFor="let item of ugel">{{item.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+            <div *ngIf="estadokits.value === '3'">
+                <mat-form-field>
+                    <mat-select name="estadoc" [formControl]="estadoform" style="color: black;">
+                        <mat-option value="0" style="color: black !important; background: white;">--Todos--</mat-option>
+                        <mat-option value="1" style="color: black !important; background: white;">Sin Subir</mat-option>
+                        <mat-option value="2" style="color: black !important; background: white;">Subidos</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="cargarData(true)">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="col-sm-1" style="text-align: right;">
+            <button mat-raised-button color="primary" (click)="salidaKits()" *ngIf="estadokits.value === '1'"><mat-icon>logout</mat-icon>Dar Salida</button>
+            <button mat-raised-button color="primary" (click)="salidaKits()" *ngIf="estadokits.value === '2'"><mat-icon>logout</mat-icon>Recepcionado</button>
+        </div>
+        <mat-spinner class="spinner" *ngIf="!loading" diameter="150" style="z-index: 999;margin-top: 100px;"></mat-spinner>
+        <div class="table-container mat-elevation-z8" *ngIf="loading && estadokits.value !== '3'">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+                <ng-container matColumnDef="opcionedit">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">
+                        <mat-checkbox (change)="$event ? toggleAllRows() : null" [checked]="selection.hasValue() && isAllSelected()" [indeterminate]="selection.hasValue() && !isAllSelected()" color="warn">
+                        </mat-checkbox>
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">
+                        <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)" color="warn">
+                        </mat-checkbox>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="numero">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Nro </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.numero}}</td>
+                </ng-container>
+                <ng-container matColumnDef="dre">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style">Dre</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.dre}}</td>
+                </ng-container>
+                <ng-container matColumnDef="ugel">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style">Ugel</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.ugel}}</td>
+                </ng-container>
+                <ng-container matColumnDef="codmodular">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style">Codigo Modular</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.cmodulo}}</td>
+                </ng-container>
+                <ng-container matColumnDef="institucion">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style">Institucion Educativa</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.nombreie}}</td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <!-- Row shown when there is no matching data. -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="6">No hay data</td>
+                </tr>
+            </table>
+            <mat-paginator [length]="totalSize" (page)="handlePage($event)" [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 50]" aria-label="Seleccione pagina" showFirstLastButtons></mat-paginator>
+        </div>
+        <div class="table-container mat-elevation-z8" *ngIf="loading && estadokits.value === '3'">
+            <table mat-table [dataSource]="dataRevisionActas" class="mat-elevation-z8" matSort>
+                <ng-container matColumnDef="opcionedit">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">Opciones</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">
+                        <button mat-mini-fab style="background: #17a2b8;" (click)="editarObservacion(row)">
+                            <mat-icon>chat</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="cambios">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Camb. </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">
+                        <button class="semaforo" matTooltip="Mirar Historial" matTooltipPosition="above" mat-mini-fab [style]="{'background': (row.estado == 2) ? '#1ABB9C !important' : (row.estado_cambio == 1) ? '#E74C3C !important' : '#1ABB9C !important'}">
+                        </button>
+                    </td>
+                </ng-container>
+                <!-- <ng-container matColumnDef="nro">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Nro </th>
+                    <td mat-cell *matCellDef="let row">{{row.numero}}</td>
+                </ng-container> -->
+                <ng-container matColumnDef="cantidadkits">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Cantidad Kits </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.cantidad_kits}}</td>
+                </ng-container>
+                <ng-container matColumnDef="fecharecepcion">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Fecha Recepcion </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.fecha_recepcion | date : 'dd/MM/yyyy'}}</td>
+                </ng-container>
+                <ng-container matColumnDef="dre">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Dre </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.dre}}</td>
+                </ng-container>
+                <ng-container matColumnDef="ugel">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Ugel </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.ugel}}</td>
+                </ng-container>
+                <ng-container matColumnDef="codlocal">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Codigo Local </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.codlocal}}</td>
+                </ng-container>
+                <ng-container matColumnDef="codmodular">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Codigo Modular </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.cmodulo}}</td>
+                </ng-container>
+                <ng-container matColumnDef="institucion">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Institución </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.nombreie}}</td>
+                </ng-container>
+                <ng-container matColumnDef="provincia">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Provincia </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.provincia}}</td>
+                </ng-container>
+                <ng-container matColumnDef="distrito">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Distrito </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.distrito}}</td>
+                </ng-container>
+                <ng-container matColumnDef="centrop">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Centro Poblado </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.centro_poblado}}</td>
+                </ng-container>
+                <ng-container matColumnDef="nivel">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Nivel </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">{{row.nivel}}</td>
+                </ng-container>
+                <ng-container matColumnDef="archivo">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-style"> Archivo </th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">
+                        <button mat-mini-fab [style]="{'background': (row.url_archivo != '') ? '#17a2b8' : 'gray'}">
+                            <a [href]="sanitize(row.url_archivo)" class="linkStyle" target="_blank"></a>
+                            <mat-icon>file_open</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedRevisionColumns;sticky:true"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedRevisionColumns;"></tr>
+
+                <!-- Row shown when there is no matching data. -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="15">No hay data</td>
+                </tr>
+            </table>
+            <mat-paginator [length]="totalSize" (page)="handlePage($event)" [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 50]" aria-label="Seleccione pagina" showFirstLastButtons></mat-paginator>
+        </div>
+</div>

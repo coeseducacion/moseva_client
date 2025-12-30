@@ -1,0 +1,106 @@
+:host {
+    width: 100%;
+}
+
+.form-field {
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    background: white !important;
+}
+
+td,
+th {
+    min-width: 50px;
+}
+
+td {
+    color: black;
+}
+
+td.mall-cell:first {
+    padding-left: 0px !important;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a {
+    color: black;
+}
+
+.mat-form-field-flex {
+    background-color: #f5f5f5 !important;
+}
+
+.mat-input-element {
+    color: black;
+}
+
+th.mat-header-cell,
+td.mat-cell,
+td.mat-footer-cell {
+    padding: 0px 24px;
+    border-bottom: 1px silver solid;
+}
+
+.linkDrop {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    left: 10%;
+}
+
+.button-flotante {
+    font-size: 16px;
+    /* Cambiar el tamaño de la tipografia */
+    text-transform: uppercase;
+    /* Texto en mayusculas */
+    font-weight: bold;
+    /* Fuente en negrita o bold */
+    color: #ffffff;
+    /* Color del texto */
+    border-radius: 5px;
+    /* Borde del boton */
+    letter-spacing: 2px;
+    /* Color de fondo */
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    transition: all 300ms ease 0ms;
+    z-index: 99;
+}
+
+.mat-column-filler {
+    padding: 0 8px;
+    font-size: 10px;
+    text-align: center;
+}
+
+.img-mat-card>img {
+    width: 100px;
+    height: 100px;
+}
+
+.btn-link-onedrive {
+    display: flex;
+    justify-content: center;
+    width: 120px;
+}
+
+.btn-link-onedrive>a {
+    background: blueviolet;
+}
+
+.card-resumen {
+    max-width: 400px;
+    margin-bottom: 8px;
+}
+
+.subtitle-bold {
+    color: #424242;
+    font-weight: bold;
+}

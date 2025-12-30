@@ -1,0 +1,139 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas/{{cformulario}}">Usuarios Sistema</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas/{{cformulario}}/metas-mant/{{usuarioId}}">Mantenimiento</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <button style="float: right; margin-left: 5px;" mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+    <div class="row">
+        <form [formGroup]="firstFormGroup">
+            <mat-grid-list cols="3" rowHeight="50px">
+                <mat-grid-tile style="background: lightblue;">Usuario</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>ej: usuarioadmin</mat-label>
+                        <input matInput formControlName="user">
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Contraseña</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <button mat-mini-fab matTooltip="Copiar contraseña" color="warn" *ngIf="firstFormGroup.get('password')?.value !== ''" (click)="copyPassword()" matTooltipPosition="above" [cdkCopyToClipboard]="firstFormGroup.get('password')?.value">
+                        <mat-icon>content_copy</mat-icon>
+                    </button>
+                    <mat-form-field appearance="fill">
+                        <mat-label>contraseña</mat-label>
+                        <input type="password" matInput formControlName="password">
+                        <mat-icon matSuffix>key</mat-icon>
+                    </mat-form-field>
+                    <button mat-mini-fab matTooltip="Generar contraseña aleatoria" matTooltipPosition="above" (click)="generatePassword()">
+                        <mat-icon>sync</mat-icon>
+                    </button>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Perfil</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Perfil</mat-label>
+                        <mat-select style="color: black;width: 222px;" [formControl]="perfilSelected" multiple>
+                            <mat-select-trigger>
+                                {{ perfilSelected.value.length === 0 ? '' : getValuePerfil() || ''}}
+                                <span class="selection-multiple" *ngIf="(perfilSelected.value.length || 0) > 1">
+                                    (+{{(perfilSelected.value?.length || 0) - 1}} {{perfilSelected.value?.length === 2 ? 'otro' : 'otros'}})
+                                </span>
+                            </mat-select-trigger>
+                            <mat-option *ngFor="let item of listPerfil" [value]="item.cperfil" style="color: black !important; background: white;">{{item.perfil}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Nombres</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>nombres</mat-label>
+                        <input matInput formControlName="nombres">
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Apellido Paterno</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>apellido paterno</mat-label>
+                        <input matInput formControlName="apellido_1">
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Apellido Materno</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>apellido materno</mat-label>
+                        <input matInput formControlName="apellido_2">
+                        <mat-icon matSuffix>person</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">DNI</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>dni</mat-label>
+                        <input matInput formControlName="dni" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)">
+                        <mat-icon matSuffix>badge</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Correo</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>correo</mat-label>
+                        <input matInput formControlName="correo">
+                        <mat-icon matSuffix>mail</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Celular</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>celular</mat-label>
+                        <input matInput formControlName="celular" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)">
+                        <mat-icon matSuffix>phone_iphone</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Telefono</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-form-field appearance="fill">
+                        <mat-label>telefono</mat-label>
+                        <input matInput formControlName="telefono" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)">
+                        <mat-icon matSuffix>call</mat-icon>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;">Estado</mat-grid-tile>
+                <mat-grid-tile colspan="2">
+                    <mat-list-item>
+                        <mat-slide-toggle formControlName="estado"></mat-slide-toggle>
+                    </mat-list-item>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;" *ngIf="validateDre()">Dre</mat-grid-tile>
+                <mat-grid-tile colspan="2" *ngIf="validateDre()">
+                    <mat-select style="color: black;width: 222px" formControlName="cdre" (valueChange)="changeDre($event)">
+                        <mat-option *ngFor="let item of listDre" [value]="item.codigo" style="color: black !important; background: white;">{{item.descripcion}}</mat-option>
+                    </mat-select>
+                </mat-grid-tile>
+                <mat-grid-tile style="background: lightblue;" *ngIf="validateUgel()">Ugel</mat-grid-tile>
+                <mat-grid-tile colspan="2" *ngIf="validateUgel()">
+                    <mat-select style="color: black;width: 222px" formControlName="cugel">
+                        <mat-option *ngFor="let item of listUgelChange" [value]="item.codigo" style="color: black !important; background: white;">{{item.descripcion}}</mat-option>
+                    </mat-select>
+                </mat-grid-tile>
+            </mat-grid-list>
+        </form>
+    </div>
+    <div class="button-flotante">
+        <button mat-fab color="warn" (click)="saveUsuario()">
+            <mat-icon>save_as</mat-icon>
+        </button>
+    </div>
+</div>

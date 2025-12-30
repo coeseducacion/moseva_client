@@ -1,0 +1,183 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/lista/{{formularioId}}">Plan de Trabajo</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-lg-2 col-sm-12 col-md-2">
+            <mat-form-field class="w-100">
+                <mat-select name="estado" style="color: black;" (selectionChange)="searchArchivo()" [(ngModel)]="selectPrio">
+                    <mat-option [value]="item.cpriorizacion" style="color: black !important; background: white;" *ngFor="let item of listPriorizacion">{{item.periodo}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-lg-1 col-sm-12 col-md-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="searchArchivo()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row" *ngIf="selectPrio !== 0">
+        <mat-accordion class="example-headers-align" multi>
+            <mat-expansion-panel [expanded]="stepPlan == 1" (opened)="setStepPlan(1)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        <mat-icon>bookmarks</mat-icon>
+                        Plan Anual de Implementación Preliminar
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div style="display:flex">
+                    <div class="col-lg-6 col-sm-12 col-md-6">
+                        <ngx-file-drop style="padding: 5px;" dropZoneLabel="Arrastra el archivo" (onFileDrop)="dropped($event,'PLAN ANUAL')" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
+                            <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                Arrastre el archivo al centro del contenedor.
+                                <button mat-flat-button style="background: #c90e55;" (click)="openFileSelector()">Examinar</button>
+                            </ng-template>
+                        </ngx-file-drop>
+                    </div>
+                    <div class="col-lg-6 col-sm-12 col-md-6">
+                        <mat-accordion class="example-headers-align" multi>
+                            <mat-expansion-panel [expanded]="step == 1" (opened)="setStep(1)">
+                                <mat-expansion-panel-header style="background: blueviolet;">
+                                    <mat-panel-title style="color: white;">
+                                        <mat-icon>description</mat-icon>
+                                        Plan Anual de Implementación Preliminar 2025
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                <div *ngFor="let item of listArchivo">
+                                    <div class="upload-table">
+                                        <table class="table w-100">
+                                            <thead>
+                                                <tr style="background: #717ecc;">
+                                                    <th colspan="2">Nombre Archivo</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="upload-name-style">
+                                                <tr>
+                                                    <td class="text-center"><strong>{{ item.nombre_archivo }}</strong></td>
+                                                    <td *ngIf="item.cplan_archivo !== 0"><button color="warn" mat-mini-fab><mat-icon>delete</mat-icon></button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                    </div>
+                </div>
+                <div>
+                    <button mat-flat-button color="warn" (click)="saveFile('PLAN ANUAL')"><mat-icon>save_as</mat-icon>Guardar</button>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+        <mat-accordion class="example-headers-align" multi>
+            <mat-expansion-panel [expanded]="stepPlan == 2" (opened)="setStepPlan(2)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        <mat-icon>bookmarks</mat-icon>
+                        Acta de Conformidad
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div style="display:flex">
+                    <div class="col-lg-6 col-sm-12 col-md-6">
+                        <ngx-file-drop style="padding: 5px;" dropZoneLabel="Arrastra el archivo" (onFileDrop)="dropped($event,'ACTA')" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
+                            <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                Arrastre el archivo al centro del contenedor.
+                                <button mat-flat-button style="background: #c90e55;" (click)="openFileSelector()">Examinar</button>
+                            </ng-template>
+                        </ngx-file-drop>
+                    </div>
+                    <div class="col-lg-6 col-sm-12 col-md-6">
+                        <mat-accordion class="example-headers-align" multi>
+                            <mat-expansion-panel [expanded]="step == 1" (opened)="setStep(1)">
+                                <mat-expansion-panel-header style="background: blueviolet;">
+                                    <mat-panel-title style="color: white;">
+                                        <mat-icon>description</mat-icon>
+                                        Acta
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                <div *ngFor="let item of listActa">
+                                    <div class="upload-table">
+                                        <table class="table w-100">
+                                            <thead>
+                                                <tr style="background: #717ecc;">
+                                                    <th colspan="2">Nombre Archivo</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="upload-name-style">
+                                                <tr>
+                                                    <td class="text-center"><strong>{{ item.nombre_archivo }}</strong></td>
+                                                    <td *ngIf="item.cplan_archivo !== 0"><button color="warn" mat-mini-fab><mat-icon>delete</mat-icon></button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                    </div>
+                </div>
+                <div>
+                    <button mat-flat-button color="warn" (click)="saveFile('ACTA')"><mat-icon>save_as</mat-icon>Guardar</button>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+        <mat-accordion class="example-headers-align" multi>
+            <mat-expansion-panel [expanded]="stepPlan == 3" (opened)="setStepPlan(3)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        <mat-icon>bookmarks</mat-icon>
+                        Asistencia
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div style="display:flex">
+                    <div class="col-lg-6 col-sm-12 col-md-6">
+                        <ngx-file-drop style="padding: 5px;" dropZoneLabel="Arrastra el archivo" (onFileDrop)="dropped($event,'ASISTENCIA')" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
+                            <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                Arrastre el archivo al centro del contenedor.
+                                <button mat-flat-button style="background: #c90e55;" (click)="openFileSelector()">Examinar</button>
+                            </ng-template>
+                        </ngx-file-drop>
+                    </div>
+                    <div class="col-lg-6 col-sm-12 col-md-6">
+                        <mat-accordion class="example-headers-align" multi>
+                            <mat-expansion-panel [expanded]="step == 1" (opened)="setStep(1)">
+                                <mat-expansion-panel-header style="background: blueviolet;">
+                                    <mat-panel-title style="color: white;">
+                                        <mat-icon>description</mat-icon>
+                                        Asistencia
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                <div *ngFor="let item of listAsistencia">
+                                    <div class="upload-table">
+                                        <table class="table w-100">
+                                            <thead>
+                                                <tr style="background: #717ecc;">
+                                                    <th colspan="2">Nombre Archivo</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="upload-name-style">
+                                                <tr>
+                                                    <td class="text-center"><strong>{{ item.nombre_archivo }}</strong></td>
+                                                    <td *ngIf="item.cplan_archivo !== 0"><button color="warn" mat-mini-fab><mat-icon>delete</mat-icon></button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                    </div>
+                </div>
+                <div>
+                    <button mat-flat-button color="warn" (click)="saveFile('ASISTENCIA')"><mat-icon>save_as</mat-icon>Guardar</button>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+</div>

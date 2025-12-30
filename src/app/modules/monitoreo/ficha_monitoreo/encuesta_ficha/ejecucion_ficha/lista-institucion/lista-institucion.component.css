@@ -1,0 +1,254 @@
+/* Variables de Diseño (Basado en la mejora #3) */
+:host {
+    --primary-color: #1976D2; /* Azul Material para acciones */
+    --c-bg-light: #f5f7fb; 
+    --text-color-dark: #333;
+    --text-color-light: #7f8c8d;
+    --card-background-color: white;
+    --border-color: #e0e0e0;
+
+    /* Variables de Estado (Colores modernos y semánticos) */
+    --status-sin-inicio: #EF5350; /* Rojo */
+    --status-pendiente: #FFB300; /* Naranja/Ámbar */
+    --status-pend-aprob: #42A5F5; /* Azul Claro */
+    --status-culminado: #66BB6A; /* Verde */
+    --c-info-button: #00bcd4; /* Cyan para Editar */
+    --c-email-button: #673AB7; /* Morado para Correo */
+    
+    width: 100%;
+    display: block;
+    background-color: var(--c-bg-light);
+    min-height: 100vh;
+}
+/* =======================================================
+   1. Breadcrumb (Alineado a la estructura div.breadcrumb-bar)
+   ======================================================= */
+.breadcrumb-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background-color: var(--card-background-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    padding: 10px 15px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-color-light);
+}
+
+.breadcrumb a, .breadcrumb span {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+.breadcrumb mat-icon { margin-right: 5px; font-size: 20px; color: #999; }
+.breadcrumb .separator-icon { color: #ccc; margin: 0 5px; }
+
+a:link {
+    text-decoration: none;
+}
+
+a {
+    color: black;
+}
+
+table {
+    width: 100%;
+    background: white !important;
+}
+
+td {
+    color: black;
+}
+
+th.mat-header-cell,
+td.mat-cell,
+td.mat-footer-cell {
+    padding: 0px 24px;
+    border-bottom: 1px silver solid;
+}
+
+.semaforo {
+    height: 10px;
+    width: 10px;
+    display: inline-block;
+}
+
+.linkStyle {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.page-container {
+  padding: 24px;
+  background-color: var(--background-color);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: var(--card-background-color);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
+  color: var(--text-color-light);
+}
+
+.breadcrumb mat-icon {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+/* --- Contenedor de Filtros --- */
+.filters-container {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Espacio entre elementos */
+  padding: 16px 24px;
+  background-color: var(--card-background-color);
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-field {
+  flex: 1 1 200px; /* Permite que los campos crezcan pero con una base */
+}
+
+/* --- Indicador de Estado (Círculo de color) --- */
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.status-dot:hover {
+  transform: scale(1.2);
+}
+
+.status-dot.pending {
+  background-color: var(--accent-color); /* Naranja */
+}
+
+.status-dot.approved {
+  background-color: #66bb6a; /* Verde */
+}
+
+.status-dot.rejected {
+  background-color: #ef5350; /* Rojo */
+}
+
+/* --- Ajuste para el badge en el ícono */
+::ng-deep .mat-badge-content {
+  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+}
+
+.semaforo {
+    height: 10px;
+    width: 10px;
+    display: inline-block;
+}
+
+.status-sin-inicio { background: var(--status-sin-inicio); }
+.status-pendiente { background: var(--status-pendiente); }
+.status-pend-aprob { background: var(--status-pend-aprob); }
+.status-culminado { background: var(--status-culminado); }
+
+/* Color para el botón de Editar/Info */
+.btn-info { background-color: var(--c-info-button) !important; color: white !important; }
+/* Color para el botón de Email */
+.btn-email { background-color: var(--c-email-button) !important; color: white !important; }
+
+/* 6. Chips en las celdas (Mini Iconos) */
+.chip-mini {
+    height: 36px !important; /* Aumentamos el tamaño */
+    width: 36px !important;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    margin: 0 auto !important; /* Centrar el chip en la celda */
+}
+
+/* Aumentar el tamaño del icono dentro del chip */
+.chip-mini mat-icon {
+    font-size: 22px !important; /* Aumentamos el tamaño del icono */
+    margin: 0 !important;
+    color: white !important;
+}
+
+/* Ajuste de la celda para que el icono quede limpio */
+[matColumnDef="estado"] .mat-cell {
+    text-align: center;
+    /* Reducimos el padding horizontal si es necesario para columnas estrechas */
+    padding: 10px 10px !important; 
+}
+
+
+/* REVISIÓN DE CABECERAS (Si aún se ven oscuras) */
+.mat-header-cell {
+    background-color: #ECEFF1 !important; /* Gris muy claro */
+    color: var(--text-color-dark) !important;
+    font-weight: 700 !important;
+}
+
+/* 3. Búsqueda y Spinner */
+.search-row { margin-bottom: 20px; }
+.search-field { width: 100%; }
+
+.main-spinner-container {
+    /* Spinner local (pequeño y centrado) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px; 
+}
+
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.chips-legend-area {
+    display: flex;
+    align-items: center;
+    /* Asegurar que los chips no floten, sino que sean parte de un layout */
+}
+
+/* Estilo general de los chips de leyenda */
+.status-chip {
+    color: white !important;
+    font-weight: 500;
+    margin-right: 8px;
+    border-radius: 4px; /* Ligeramente menos redondeados que las píldoras */
+    height: 30px;
+    padding: 0 12px !important;
+}
+
+.back-button-area {
+    text-align: right;
+}
+.back-button {
+    background-color: var(--status-sin-inicio) !important; /* Usar rojo para el botón de "Atrás" */
+    color: white !important;
+    font-weight: 600;
+}

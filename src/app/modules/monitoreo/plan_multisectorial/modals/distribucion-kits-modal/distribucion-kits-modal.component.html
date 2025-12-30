@@ -1,0 +1,66 @@
+<h2 mat-dialog-title>SALIDA DE KITS A UGEL</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <div style="height: 20px;"></div>
+    <mat-grid-list cols="4" rowHeight="60px">
+        <mat-grid-tile>Fecha salida:</mat-grid-tile>
+        <mat-grid-tile>
+            <mat-form-field style="width: 105px;">
+                <input matInput [formControl]="aniosalida" [matDatepicker]="picker" placeholder="Selec. Año" style="color: black;">
+                <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c"></mat-datepicker-toggle>
+                <mat-datepicker touchUi #picker style="color:#bd081c"></mat-datepicker>
+            </mat-form-field>
+        </mat-grid-tile>
+        <mat-grid-tile>Fecha estimada de entrega:</mat-grid-tile>
+        <mat-grid-tile>
+            <mat-form-field style="width: 105px;">
+                <input matInput [formControl]="anioentrega" [matDatepicker]="pickers" placeholder="Selec. Año" style="color: black;">
+                <mat-datepicker-toggle matSuffix [for]="pickers" style="color:#bd081c"></mat-datepicker-toggle>
+                <mat-datepicker touchUi #pickers style="color:#bd081c"></mat-datepicker>
+            </mat-form-field>
+        </mat-grid-tile>
+    </mat-grid-list>
+    <mat-divider></mat-divider>
+    <div style="max-height: 300px; overflow: auto;">
+        <div *ngFor="let item of data">
+            <mat-grid-list cols="4" rowHeight="60px">
+                <mat-grid-tile>II.EE.:</mat-grid-tile>
+                <mat-grid-tile>
+                    <mat-form-field appearance="fill">
+                        <mat-label>IIEE</mat-label>
+                        <input matInput placeholder="Nro Kits" [value]="item.nombreie" disabled="true">
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile>N° de kits:</mat-grid-tile>
+                <mat-grid-tile>
+                    <mat-form-field appearance="fill">
+                        <mat-label>Nro</mat-label>
+                        <input matInput placeholder="Nro Kits" [value]="item.cantidad_kits" disabled="true">
+                    </mat-form-field>
+                </mat-grid-tile>
+            </mat-grid-list>
+        </div>
+    </div>
+    <mat-divider></mat-divider>
+    <div>
+        <mat-grid-list cols="4" rowHeight="60px">
+            <mat-grid-tile></mat-grid-tile>
+            <mat-grid-tile></mat-grid-tile>
+            <mat-grid-tile>Total:</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field appearance="fill">
+                    <mat-label>Total</mat-label>
+                    <input matInput placeholder="Nro Kits" [value]="totalkits" disabled="true">
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list>
+
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button [mat-dialog-close]="true" class="w-100 h-100" (click)="saveDistribucion()" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

@@ -1,0 +1,140 @@
+/* Variables Globales para este componente */
+:host {
+    --c-bg-light: #f5f7fb; 
+    --c-text-dark: #333;
+    --c-module-1: #1976D2; /* Azul Material */
+    --c-module-2: #00bfa5; /* Verde Teal */
+    --c-warn: #e57373; /* Rojo suave para Atrás */
+    
+    width: 100%;
+    display: block;
+    background-color: var(--c-bg-light);
+    min-height: 100vh;
+}
+
+.container {
+    padding: 20px;
+}
+
+/* 1. Breadcrumb Estilizado */
+.breadcrumb-container {
+    background-color: white !important;
+    border-radius: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    padding: 0;
+}
+
+.breadcrumb-content {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #999;
+    padding: 10px 15px !important;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+}
+.breadcrumb-item mat-icon { margin-right: 5px; font-size: 18px; }
+.breadcrumb-item a { color: #555; text-decoration: none; }
+.breadcrumb-item.active { font-weight: 600; color: var(--c-text-dark); }
+.separator { margin: 0 5px; font-size: 18px; color: #ccc; }
+
+
+/* 2. Botón Atrás y Acciones de Cabecera */
+.header-actions {
+    display: flex;
+    justify-content: flex-end; /* Botón a la derecha */
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 0 15px; /* Padding para evitar que el botón toque el borde */
+}
+
+.back-button {
+    background-color: var(--c-warn) !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+/* 3. Spinner de Carga Local */
+.spinner-wrapper {
+    position: absolute;
+    top: 50%; /* Centrar verticalmente en la página si no hay scroll */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* 4. Grid de Módulos */
+.module-grid {
+    display: flex;
+    gap: 30px; /* Espacio entre los módulos */
+    justify-content: center;
+}
+
+/* 5. Tarjetas de Módulo */
+.module-card {
+    cursor: pointer;
+    text-align: center;
+    height: 350px; /* Alto fijo para uniformidad */
+    border-radius: 12px !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+/* Zona de Imagen/Icono */
+.module-icon-area {
+    height: 70%; /* Más espacio para la imagen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.module-img {
+    width: 70%; /* Ajustado para mejor visualización */
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Etiqueta del Módulo (Pie de Tarjeta) */
+.module-label {
+    height: 30%;
+    line-height: normal; /* Restablecer para centrar texto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Colores de Módulo */
+.module-1 .module-label {
+    background-color: #e3f2fd; /* Fondo azul muy claro */
+    color: var(--c-module-1);
+}
+.module-2 .module-label {
+    background-color: #e0f2f1; /* Fondo verde muy claro */
+    color: var(--c-module-2);
+}
+
+
+/* Media Queries para Responsive */
+@media (max-width: 992px) {
+    .module-card {
+        margin-bottom: 20px; /* Espaciado en móvil/tablet */
+    }
+}

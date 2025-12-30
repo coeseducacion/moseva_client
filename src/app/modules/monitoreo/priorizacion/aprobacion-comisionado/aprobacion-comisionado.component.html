@@ -1,0 +1,110 @@
+<mat-card class="mb-2" style="width:100%;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/lista-priorizacion/{{formularioId}}">Lista</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-lg-2 col-sm-12 col-md-2">
+            <mat-form-field class="w-100">
+                <mat-select name="estado" style="color: black;" [(ngModel)]="selectPrio" (selectionChange)="cleanDre()">
+                    <mat-option [value]="item.cpriorizacion" style="color: black !important; background: white;" *ngFor="let item of listPriorizacion">{{item.titulo}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-lg-2 col-sm-12 col-md-2" *ngIf="selectPrio!='0'">
+            <mat-form-field class="w-100">
+                <mat-select style="color: black;" [(ngModel)]="selectDre" (selectionChange)="findDataUgel()">
+                    <mat-option [value]="item.codigo" style="color: black !important; background: white;" *ngFor="let item of dreList">{{item.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <!-- <div class="col-lg-3 col-sm-12 col-md-3">
+            <mat-form-field class="w-100">
+                <mat-select style="color: black;" [(ngModel)]="selectUgel">
+                    <mat-option value="0" style="color: black !important; background: white;">--Todos--</mat-option>
+                    <mat-option [value]="item.codigo" style="color: black !important; background: white;" *ngFor="let item of ugelListRefresh">{{item.descripcion}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div> -->
+        <div class="col-lg-1 col-sm-12 col-md-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="findDataUgel()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+        <div class="col-lg-1 col-sm-12 col-md-1" style="text-align: right;" *ngIf="selectDre !='0'">
+            <button mat-fab matTooltip="Descargar Plantilla" (click)="exportData()" style="background: green;" color="warn">
+                <mat-icon>text_snippet</mat-icon>
+            </button>
+        </div>
+        <div class="col-lg-1 col-sm-12 col-md-1" style="text-align: right;" *ngIf="finalizado == 0 && selectDre !='0'">
+            <button mat-fab matTooltip="Finalizar Priorización" (click)="validateRegion()" [disabled]="selectDre=='0'" color="primary">
+                <mat-icon>lock_clock</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: cadetblue;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>{{cantidad_local}}</mat-card-title>
+                        <mat-card-subtitle>Codigos Locales</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/odenaged.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-content>
+                    Cantidad de codigos locales
+                </mat-card-content>
+            </mat-card>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: darkseagreen;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>{{cantidad_modular}}</mat-card-title>
+                        <mat-card-subtitle>Codigos Modulares</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/odenaged.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-content>
+                    Cantidad de codigos modulares
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+    <div class="row">
+        <div>
+            <mat-grid-list cols="5" rowHeight="50px">
+                <mat-grid-tile style="background: #8898aa; color: white;">UGEL</mat-grid-tile>
+                <mat-grid-tile style="background: #8898aa; color: white;">CANTIDAD LOCAL EDUCATIVO</mat-grid-tile>
+                <mat-grid-tile style="background: #8898aa; color: white;">CANTIDAD MODULAR</mat-grid-tile>
+                <mat-grid-tile style="background: #8898aa; color: white;">CANTIDAD DISPOSITIVOS</mat-grid-tile>
+                <mat-grid-tile style="background: #8898aa; color: white;">ESTADO</mat-grid-tile>
+            </mat-grid-list>
+            <mat-grid-list cols="5" rowHeight="40px" style="border-bottom: 1px solid;" *ngFor="let item of listTableUgel">
+                <mat-grid-tile>{{item.ugel}}</mat-grid-tile>
+                <mat-grid-tile>{{item.cant_codlocal}}</mat-grid-tile>
+                <mat-grid-tile>{{item.cant_codmodular}}</mat-grid-tile>
+                <mat-grid-tile>{{item.cant_codlocal}}</mat-grid-tile>
+                <mat-grid-tile>
+                    <mat-chip *ngIf="item.finalizado == 1" style="margin-right: 5px;background: rgba(103, 244, 138);">
+                        <mat-chip-list>Finalizado</mat-chip-list>
+                    </mat-chip>
+                    <mat-chip *ngIf="item.finalizado == 0" style="margin-right: 5px;background: rgba(151, 12, 12, 0.4);">
+                        <mat-chip-list>Sin Finalizar</mat-chip-list>
+                    </mat-chip>
+                </mat-grid-tile>
+            </mat-grid-list>
+        </div>
+    </div>
+</div>

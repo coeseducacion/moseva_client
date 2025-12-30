@@ -1,0 +1,57 @@
+:host {
+      height: 100vh;  /* Establece la altura al 100% de la altura de la ventana */
+      width: 100%;  /* Establece el ancho al 100% del ancho de la ventana */
+}
+
+.module-card {
+    max-width: 400px;
+}
+
+.module-header-image {
+    background-image: url('../../../../assets/images/favicon_minedu.png');
+    background-size: cover;
+}
+
+.mat-card-lg-image {
+    border-radius: 50%;
+}
+
+p {
+    font-family: work-Sans, sans-serif;
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    line-height: 1.7;
+    letter-spacing: 0.7px;
+    padding-bottom: 1px;
+}
+.banner-image {
+    background-position: center;
+    background-size: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255, 0.255)
+}
+
+.card {
+    max-width: 300px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  
+    max-width: 500px;
+    height: 300px;
+    padding: 35px;
+  
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.25);
+  
+    backdrop-filter: blur(15px);
+  }
+  .mat-card-title {
+    font-size: 15px;
+  }

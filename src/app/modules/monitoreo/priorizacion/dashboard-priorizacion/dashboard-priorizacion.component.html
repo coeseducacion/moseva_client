@@ -1,0 +1,136 @@
+<mat-card class="mb-2" style="width:100%;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/dashboard-priorizacion/{{formularioId}}">Dashboard</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-lg-2 col-sm-12 col-md-2">
+            <mat-form-field class="w-100">
+                <mat-select name="estado" style="color: black;" [(ngModel)]="selectIdPrio" (selectionChange)="searchResumen()">
+                    <mat-option [value]="item.cpriorizacion" style="color: black !important; background: white;" *ngFor="let item of listPriorizacion">{{item.titulo}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-lg-1 col-sm-12 col-md-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="searchResumen()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+        <div class="col-lg-1 col-sm-12 col-md-1" style="text-align: right;" *ngIf="selectIdPrio !='0'">
+            <button mat-fab matTooltip="Descargar Plantilla" (click)="exportData()" style="background: green;" color="warn">
+                <mat-icon>text_snippet</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row" *ngIf="selectIdPrio != '0' && listResumen.length > 0">
+        <div class="col-lg-6 col-sm-12 col-md-6">
+            <table class="w-100 mat-elevation-z8">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="text-center">
+                            {{selectPrio.titulo}}
+                        </th>
+                    </tr>
+                    <tr>
+                        <th class="text-center">DRE</th>
+                        <th class="text-center cell-green">FINALIZADO</th>
+                        <th class="text-center cell-red">SIN FINALIZAR</th>
+                        <th class="text-center"><strong>TOTAL</strong></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let resp of dreList">
+                        <td>{{resp.descripcion}}</td>
+                        <td class="text-center" [innerHTML]="resumenFinalizados(resp.descripcion)"></td>
+                        <td class="text-center" [innerHTML]="resumenSinFinalizar(resp.descripcion)"></td>
+                        <td class="text-center" [innerHTML]="sumaTotal(resp.descripcion)"><strong></strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>TOTAL</strong></td>
+                        <td class="text-center cell-green" style="font-weight: bold;color:white" [innerHTML]="totalFinalizados()"></td>
+                        <td class="text-center cell-red" style="font-weight: bold;color:white" [innerHTML]="totalSinFinalizar()"></td>
+                        <td class="text-center" style="font-weight: bold;" [innerHTML]="total()"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-lg-6 col-sm-12 col-md-6">
+            <table class="w-100 mat-elevation-z8">
+                <thead>
+                    <tr>
+                        <th class="text-center" colspan="2">FINALIZADO POR ODENAGED</th>
+                    </tr>
+                    <tr>
+                        <th class="text-center">DRE</th>
+                        <th class="text-center">ESTADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let resp of dreList">
+                        <td>{{resp.descripcion}}</td>
+                        <td class="text-center" [ngStyle]="{ 'background': estadoPriorizacion(resp.descripcion) == 'FINALIZADO' ? '#2dce89' : '#f5365c', 'color':'white', 'font-weight':'bold'}" [innerHTML]="estadoPriorizacion(resp.descripcion)"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="w-100" style="height:20px"></div>
+    <div class="row" *ngIf="selectIdPrio != '0' && listResumen.length > 0">
+        <div class="col-lg-12 col-sm-12 col-md-12">
+            <table class="w-100 mat-elevation-z8">
+                <thead>
+                    <tr>
+                        <th colspan="3" class="text-center">{{selectPrio.titulo}}</th>
+                    </tr>
+                    <tr>
+                        <th class="text-center">DRE</th>
+                        <th class="text-center">CANTIDAD DE LOCALES EDUCATIVOS</th>
+                        <th class="text-center">CANTIDAD DE NIVELES EDUCATIVOS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let resp of dreList">
+                        <td>{{resp.descripcion}}</td>
+                        <td class="text-center" [innerHTML]="cantidadDreLE(resp.descripcion)"></td>
+                        <td class="text-center" [innerHTML]="cantidadDreNE(resp.descripcion)"></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">TOTAL</td>
+                        <td style="font-weight: bold;" class="text-center" [innerHTML]="cantidadDreLETotal()"></td>
+                        <td style="font-weight: bold;" class="text-center" [innerHTML]="cantidadDreNETotal()"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="w-100" style="height:20px"></div>
+    <div class="row" *ngIf="selectIdPrio != '0' && listResumen.length > 0">
+        <div class="col-lg-12 col-sm-12 col-md-12">
+            <table class="w-100 mat-elevation-z8">
+                <thead>
+                    <tr>
+                        <th colspan="3" class="text-center">UGEL QUE FINALIZARON LA PRIORIZACIÓN</th>
+                    </tr>
+                    <tr>
+                        <th class="text-center">DRE</th>
+                        <th class="text-center">UGEL</th>
+                        <th class="text-center">ESTADO PRIORIZACION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let resp of listResumen">
+                        <td>{{resp.dre}}</td>
+                        <td>{{resp.ugel}}</td>
+                        <td class="text-center" [ngStyle]="{ 'background': (resp.finalizado === 1 ? '#2dce89' : '#f5365c'), 'color':'white','font-weight':'bold'}">{{resp.finalizado === 1 ? 'FINALIZADO' : 'SIN FINALIZAR'}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

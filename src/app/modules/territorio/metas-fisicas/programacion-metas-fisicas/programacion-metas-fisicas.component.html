@@ -1,0 +1,78 @@
+<div class="report-container">
+    <mat-card class="breadcrumb-card">
+        <mat-card-content class="breadcrumb-content">
+            <mat-icon class="breadcrumb-icon">home</mat-icon>
+            <div>
+                <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+            </div>
+            <mat-icon class="breadcrumb-icon">chevron_right</mat-icon>
+            <mat-icon class="breadcrumb-icon">manage_search</mat-icon>
+            <div>
+                <a href="#/metas-fisicas/{{formularioId}}/programacion-metas-fisicas/{{cmap}}">Programación Formacion</a>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    
+    <mat-spinner class="spinner" *ngIf="loading" diameter="150"></mat-spinner>
+    <div class="container" *ngIf="!loading">
+        <div class="row">
+            <div class="mb-2 w-100" style="text-align: right !important;">
+                <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+            </div>
+        </div>
+        <mat-grid-list cols="5" rowHeight="70px" style="color: black; font-size: 12px;">
+            <mat-grid-tile style="background: white; color: #fff; font-weight: bold;"></mat-grid-tile>
+            <mat-grid-tile style="background: brown; color: #fff; font-weight: bold;" colspan="4">PROGRAMADO</mat-grid-tile>
+            <mat-grid-tile style="background: brown; color: #fff; font-weight: bold;">DRE / UGEL</mat-grid-tile>
+            <mat-grid-tile style="background: darkorange; color: #fff; font-weight: bold;">SERVIDORES DRE/GRE/UGEL</mat-grid-tile>
+            <mat-grid-tile style="background: mediumpurple; color: #fff; font-weight: bold;">DIRECTORES <br>DE LA IE</mat-grid-tile>
+            <mat-grid-tile style="background: darkseagreen; color: #fff; font-weight: bold;">DOCENTES <br>DE LA IE</mat-grid-tile>
+            <mat-grid-tile style="background: brown; color: #fff; font-weight: bold;">TOTAL</mat-grid-tile>
+        </mat-grid-list>
+        <mat-grid-list cols="5" rowHeight="45px" style="color: black; font-size: 12px;">
+            <form [formGroup]="metasFormGroup">
+                <div *ngFor="let item of tableMetasPorUgel">
+                    <mat-grid-tile style="border-bottom: 1px solid silver">{{item.ugel}}</mat-grid-tile>
+                    <mat-grid-tile style="border-bottom: 1px solid silver">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Cantidad</mat-label>
+                            <input matInput [formControlName]="item.metasavanceid.toString()+'_'+item.ugelid.toString()+'_dre'" class="text-center" required="true">
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile style="border-bottom: 1px solid silver">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Cantidad</mat-label>
+                            <input matInput class="text-center" [formControlName]="item.metasavanceid.toString()+'_'+item.ugelid.toString()+'_dir'" required="true">
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile style="border-bottom: 1px solid silver">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Cantidad</mat-label>
+                            <input matInput class="text-center" [formControlName]="item.metasavanceid.toString()+'_'+item.ugelid.toString()+'_ie'" required="true">
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile style="border-bottom: 1px solid silver">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Total</mat-label>
+                            <input matInput class="text-center" [value]="item.dre_programado + item.ie_programado" disabled="true" required="true">
+                        </mat-form-field>
+                    </mat-grid-tile>
+                </div>
+                <mat-grid-tile style="font-weight: bold;">TOTAL</mat-grid-tile>
+                <mat-grid-tile style="font-weight: bold;">
+                    {{sumServidor()}}
+                </mat-grid-tile>
+                <mat-grid-tile style="font-weight: bold;">
+                    {{sumDirector()}}
+                </mat-grid-tile>
+                <mat-grid-tile style="font-weight: bold;">
+                    {{sumDocente()}}
+                </mat-grid-tile>
+                <mat-grid-tile style="font-weight: bold;">
+                    {{sumTotal()}}
+                </mat-grid-tile>
+            </form>
+        </mat-grid-list>
+    </div>
+</div>
+

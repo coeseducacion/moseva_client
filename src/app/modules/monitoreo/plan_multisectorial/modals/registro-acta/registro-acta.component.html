@@ -1,0 +1,122 @@
+<h2 mat-dialog-title>ADJUNTAR ACTA DE LA IE - "{{data.nombreie}}"</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <div class="container">
+        <mat-grid-list cols="6" rowHeight="60px">
+            <mat-grid-tile style="text-align: left !important;">IIEE:</mat-grid-tile>
+            <mat-grid-tile colspan="3">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>IIEE</mat-label>
+                    <input matInput [(ngModel)]="data.nombreie" placeholder="IIEE" disabled="true">
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>N° de kits:</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>N°</mat-label>
+                    <input matInput [(ngModel)]="data.cantidad_kits" placeholder="Kits" disabled="true">
+                </mat-form-field>
+            </mat-grid-tile>
+
+            <mat-grid-tile>Archivo:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Archivo</mat-label>
+                    <input matInput disabled="true" [(ngModel)]="data.nombre_archivo">
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>
+                <button mat-mini-fab [color]="data.url_archivo != '' ? 'warn' : 'gray'">
+                    <a [href]="sanitize(data.url_archivo)" class="linkStyle" target="_blank"></a>
+                    <mat-icon>file_open</mat-icon>
+                </button>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="data.mantenimiento == 'U'">
+                <button mat-raised-button color="warn" style="background:#17a2b8" (click)="fileActa.click()">
+                    <mat-icon>open_in_new</mat-icon>
+                    Examinar
+                </button>
+                <input hidden (change)="onFileSelected($event)" type="file" #fileActa>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="data.mantenimiento == 'U'">
+                <form method="post" enctype="multipart/form-data"></form>
+                <button mat-raised-button style="background:#0B737D" (click)="uploadActa()" *ngIf="selectedFile != null">
+                    <mat-icon>upload_file</mat-icon>
+                    Subir
+                </button>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="2" *ngIf="data.mantenimiento == 'V'"></mat-grid-tile>
+
+            <mat-grid-tile>Director Responsable:</mat-grid-tile>
+            <mat-grid-tile colspan="3">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Dir</mat-label>
+                    <input matInput [(ngModel)]="data.director" required>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="2"></mat-grid-tile>
+
+            <mat-grid-tile>Correo Director:</mat-grid-tile>
+            <mat-grid-tile colspan="3">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Correo</mat-label>
+                    <input matInput [(ngModel)]="data.correo">
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Celular:</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>N°</mat-label>
+                    <input matInput [(ngModel)]="data.celular">
+                </mat-form-field>
+            </mat-grid-tile>
+
+            <!-- <mat-grid-tile>Uso de kit:</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-radio-group color="warn" [(ngModel)]="data.usokit">
+                    <mat-radio-button value="SI" [checked]="data.usokit == 'SI'">SI</mat-radio-button>
+                    <mat-radio-button value="NO" [checked]="data.usokit == 'NO'">NO</mat-radio-button>
+                </mat-radio-group>
+            </mat-grid-tile>
+            <mat-grid-tile colspan="4">
+                <mat-form-field appearance="fill" style="width: 60px;" *ngIf="data.usokit == 'SI'">
+                    <mat-label>año</mat-label>
+                    <input matInput [(ngModel)]="data.aniouso">
+                </mat-form-field>
+                <mat-radio-group color="warn" *ngIf="data.usokit == 'NO'" [(ngModel)]="data.opc_no_uso">
+                    <mat-radio-button value="COVID" [checked]="data.opc_no_uso == 'COVID'">COVID</mat-radio-button>
+                    <mat-radio-button value="FALTA CAPACITACION" [checked]="data.opc_no_uso == 'FALTA CAPACITACION'">FALTA CAPACITACIÓN</mat-radio-button>
+                    <mat-radio-button value="OTROS" [checked]="data.opc_no_uso == 'OTROS'">OTROS</mat-radio-button>
+                </mat-radio-group>
+                <mat-form-field appearance="fill" style="width: 130px;margin-left: 10px;" *ngIf="data.opc_no_uso == 'OTROS' && data.usokit == 'NO'">
+                    <mat-label>otros</mat-label>
+                    <input matInput [(ngModel)]="data.descip_opc_no">
+                </mat-form-field>
+            </mat-grid-tile> -->
+
+            <mat-grid-tile>Fecha Envio UGEL a I.E.:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field style="width: 100px;">
+                    <input matInput [matDatepicker]="picker" placeholder="dd/mm/yy" style="color: black;" [(ngModel)]="data.fecha_salida_ugel">
+                    <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c"></mat-datepicker-toggle>
+                    <mat-datepicker touchUi #picker style="color:#bd081c"></mat-datepicker>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Fecha Recepcion en I.E.:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field style="width: 100px;">
+                    <input matInput [matDatepicker]="pickerf" placeholder="dd/mm/yy" style="color: black;" [(ngModel)]="data.fecha_recepcion_ie">
+                    <mat-datepicker-toggle matSuffix [for]="pickerf" style="color:#bd081c"></mat-datepicker-toggle>
+                    <mat-datepicker touchUi #pickerf style="color:#bd081c"></mat-datepicker>
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button [mat-dialog-close]="true" class="w-100 h-100" *ngIf="data.mantenimiento == 'U' || data.mantenimiento == 'C'" style="background: #0B737D;" (click)="SaveDatosActa(data)" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;" (click)="onNoClick()"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

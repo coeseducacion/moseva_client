@@ -1,0 +1,39 @@
+mat-dialog-content {
+    background: white;
+}
+
+mat-dialog-content {
+    color: black;
+}
+
+table {
+    width: 100%;
+    background: white !important;
+}
+
+td,
+th {
+    min-width: 50px;
+}
+
+td {
+    color: black;
+}
+
+td.mall-cell:first {
+    padding-left: 0px !important;
+}
+
+th.mat-header-cell,
+td.mat-cell,
+td.mat-footer-cell {
+    padding: 0px 24px;
+    border-bottom: 1px silver solid;
+}
+
+.dni-section {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    height: 60px;
+}

@@ -1,0 +1,83 @@
+mat-dialog-content {
+    background: white;
+}
+
+.header-image {
+    background-image: url(../../../../../../assets/images/user_imagen.png);
+    background-size: cover;
+}
+:host {
+    /* Estilos Generales */
+    --header-footer-bg: #3f3c5b;
+    --text-light: #ffffff;
+    
+    /* Paleta para Coordinador (UGELANTONIORAIMONDI) - Azul */
+    --coordinator-bubble-bg: #eef2ff;
+    --coordinator-username-text: #3f3c5b; /* Texto principal oscuro */
+    --coordinator-timestamp-text: #2a6edc; /* Azul brillante para la fecha */
+    --coordinator-icon-color: #2a6edc;
+    
+    /* Paleta para Usuario (MURIARTE) - Gris/Neutral */
+    --user-bubble-bg: #f5f5f5;
+    --user-username-text: #212121;
+    --user-timestamp-text: #757575; /* Gris para la fecha */
+    --user-icon-color: #616161;
+}
+
+/* --- ESTILO GENERAL DEL DIÁLOGO (sin cambios) --- */
+.dialog-header, .dialog-footer {
+    background-color: var(--header-footer-bg);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+}
+.dialog-header { gap: 12px; }
+.dialog-header h2 { margin: 0; font-size: 1.1rem; font-weight: 500; }
+mat-dialog-content { background-color: #ffffff; padding: 24px !important; max-height: 60vh; }
+.dialog-footer { justify-content: flex-end; }
+.close-button { color: var(--text-light) !important; border-color: rgba(255, 255, 255, 0.5) !important; }
+.close-button:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+
+/* --- DISEÑO DE BURBUJAS DE CHAT (sin cambios estructurales) --- */
+.comment-timeline { display: flex; flex-direction: column; gap: 16px; }
+.comment-container { display: flex; width: 100%; }
+.comment-bubble { display: flex; gap: 12px; padding: 12px 16px; border-radius: 18px; max-width: 90%; box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
+.bubble-text-content { display: flex; flex-direction: column; }
+.username, .comment-message { word-break: break-word; overflow-wrap: break-word; }
+.username { font-weight: 600; font-size: 0.9rem; line-height: 1.3; }
+.timestamp { font-size: 0.75rem; margin-bottom: 8px; }
+.comment-message { font-size: 0.9rem; margin: 0; white-space: pre-wrap; }
+
+
+/* --- ALINEACIÓN Y ESTILO ESPECÍFICO POR USUARIO --- */
+
+/* Alineación (separamos estilo de posición) */
+.align-left { justify-content: flex-start; }
+.align-right { justify-content: flex-end; }
+
+/* Estilo para Coordinador (UGEL...) */
+.bubble-coordinator {
+    background-color: var(--coordinator-bubble-bg);
+    border-top-right-radius: 6px; /* Efecto burbuja */
+}
+.bubble-coordinator .username { color: var(--coordinator-username-text); }
+.bubble-coordinator .timestamp { color: var(--coordinator-timestamp-text); }
+.bubble-coordinator .comment-message { color: var(--coordinator-username-text); }
+.bubble-coordinator .avatar-icon { color: var(--coordinator-icon-color); }
+
+/* Estilo para Usuario (MURIARTE) */
+.bubble-user {
+    background-color: var(--user-bubble-bg);
+    border-top-left-radius: 6px; /* Efecto burbuja */
+}
+.bubble-user .username { color: var(--user-username-text); }
+.bubble-user .timestamp { color: var(--user-timestamp-text); }
+.bubble-user .comment-message { color: var(--user-username-text); }
+.bubble-user .avatar-icon { color: var(--user-icon-color); }
+
+
+/* --- ESTADO VACÍO (sin cambios) --- */
+.no-comments { text-align: center; padding: 48px 24px; color: #9e9e9e; }
+.no-comments mat-icon { font-size: 48px; width: 48px; height: 48px; }

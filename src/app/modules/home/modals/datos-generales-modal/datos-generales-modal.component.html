@@ -1,0 +1,95 @@
+<h2 mat-dialog-title>DATOS GENERALES</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <form [formGroup]="firstFormGroup">
+        <mat-grid-list cols="3" rowHeight="60px">
+            <mat-grid-tile>Nombres:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill">
+                    <mat-label>Nombres</mat-label>
+                    <input type="text" matInput placeholder="Nombres" formControlName="nombres" required>
+                    <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Apellido Paterno:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill">
+                    <mat-label>Apellido Paterno</mat-label>
+                    <input type="text" matInput placeholder="Apellido Paterno" formControlName="apellido_1" required>
+                    <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Apellido Materno:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill">
+                    <mat-label>Apellido Materno</mat-label>
+                    <input type="text" matInput placeholder="Apellido Materno" formControlName="apellido_2" required>
+                    <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>DNI:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill">
+                    <mat-label>DNI</mat-label>
+                    <input type="text" matInput placeholder="DNI" formControlName="dni" required>
+                    <mat-icon matSuffix>account_box</mat-icon>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Celular:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill">
+                    <mat-label>Celular</mat-label>
+                    <input type="text" matInput placeholder="Celular" formControlName="celular" required>
+                    <mat-icon matSuffix>call</mat-icon>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Telefono:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill">
+                    <mat-label>Telefono</mat-label>
+                    <input type="text" matInput placeholder="Telefono" formControlName="telefono">
+                    <mat-icon matSuffix>call_end</mat-icon>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Correo:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field appearance="fill">
+                    <mat-label>Correo</mat-label>
+                    <input type="text" matInput placeholder="Correo" formControlName="correo" required>
+                    <mat-icon matSuffix>mail</mat-icon>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>Tipo Contrato:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field>
+                    <mat-select style="color: black;" [formControl]="tipocontrato" required>
+                        <mat-option [value]="contrato.codigo" style="color: black !important; background: white;" *ngFor="let contrato of tipocontratolst">{{contrato.descripcion}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>F. Inicio:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field>
+                    <input matInput formControlName="finicontrato" [matDatepicker]="picker" placeholder="Selecione Año" style="color: black;" required>
+                    <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c"></mat-datepicker-toggle>
+                    <mat-datepicker touchUi #picker style="color:#bd081c"></mat-datepicker>
+                </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>F. Fin:</mat-grid-tile>
+            <mat-grid-tile colspan="2">
+                <mat-form-field>
+                    <input matInput formControlName="ffincontrato" [matDatepicker]="pickerf" placeholder="Seleccione Año" style="color: black;" required>
+                    <mat-datepicker-toggle matSuffix [for]="pickerf" style="color:#bd081c"></mat-datepicker-toggle>
+                    <mat-datepicker touchUi #pickerf style="color:#bd081c"></mat-datepicker>
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button (click)="saveDatosGenerales()" class="w-100 h-100" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

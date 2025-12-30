@@ -1,0 +1,215 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{cformulario}}">GRD IGED</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row" *ngIf="!periodoSelect">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-2">
+            <mat-form-field appearance="fill" style="color: black;" *ngIf="!periodoSelect">
+                <mat-label style="color: black;">Periodo</mat-label>
+                <mat-select [(value)]="selectedPeriodo" name="food" style="color: black;">
+                    <mat-option *ngFor="let anio of anios" [value]="anio.periodo" style="color: black !important; background: white;">
+                        {{anio.periodo}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;" *ngIf="!periodoSelect">
+            <button mat-mini-fab color="warn" (click)="cargarData()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <mat-button-toggle-group name="fontStyle" aria-label="Font Style" *ngIf="!periodoSelect">
+            <mat-button-toggle [disabled]="anioCerrado === true ? true : item.estado !== 1" *ngFor="let item of periodos" color="primary" value="item.cperiodo_trimestre" (click)="llenarMeta(item.cperiodo_trimestre,item.descripcion)">
+                <mat-icon>open_in_new</mat-icon> {{item.descripcion}}
+            </mat-button-toggle>
+        </mat-button-toggle-group>
+    </div>
+    <div class="row" *ngIf="periodoSelect">
+        <div class="col-sm-12 col-lg-12 text-center">
+            <h2>{{titlePeriodo}}</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;" *ngIf="periodoSelect">
+            <button mat-raised-button color="warn" (click)="backActividad()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+
+    <mat-accordion class="example-headers-align" multi *ngIf="periodoSelect">
+        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)">
+            <mat-expansion-panel-header style="background: cadetblue;">
+                <mat-panel-title style="color: white;">
+                    Avance
+                </mat-panel-title>
+                <mat-panel-description style="color: white;">
+                    Metas Fisicas
+                    <mat-icon>account_circle</mat-icon>
+                </mat-panel-description>
+            </mat-expansion-panel-header>
+            <mat-grid-list [cols]="8 + listTrimFisicPreview.length" rowHeight="100px" style="color: black; font-size: 12px;" *ngIf="periodoSelect">
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">DRE</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">PRODUCTO</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">ACTIVIDAD</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">UNIDAD DE MEDIDA</mat-grid-tile>
+                <mat-grid-tile [colspan]="4 + listTrimFisicPreview.length" style="background: #bd081c; color: #fff;">METAS FISICAS {{titlePeriodo}}</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: #bd081c; color: #fff;">PROGRAMADO ANUAL<br> (1)</mat-grid-tile>
+                <mat-grid-tile *ngFor="let preview of listTrimFisicPreview" style="background: #bd081c; color: #fff;">{{preview}}</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: #bd081c; color: #fff;">EJECUTADO <br> EN {{titlePeriodo}} <br> (2)</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: rgba(65,83,225); color: #fff;">EJECUTADO ANUAL<br> AL {{titlePeriodo}} <br> (3)</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: #bd081c; color: #fff;">EJECUTADO % <br> AL {{titlePeriodo}} <br> (3)/(1)</mat-grid-tile>
+            </mat-grid-list>
+            <mat-grid-list [cols]="8 + listTrimFisicPreview.length" rowHeight="130px" style="color: black; font-size: 12px;" *ngIf="periodoSelect">
+                <div *ngFor="let item of tableMetas; let y = index">
+                    <mat-grid-tile [rowspan]="tableMetas.length" *ngIf="y==0">{{item.dre}}</mat-grid-tile>
+                    <mat-grid-tile>{{item.codproducto}}: {{item.producto}}</mat-grid-tile>
+                    <mat-grid-tile>{{item.codactividad}}: {{item.actividad}}</mat-grid-tile>
+                    <mat-grid-tile>{{item.dunidad_medida}}</mat-grid-tile>
+                    <mat-grid-tile style="background: antiquewhite;">
+                        <div class="container ">
+                            <div class="row ">
+                                <div style="text-align: center; ">{{item.programacion_anual_dre + item.programacion_anual_ie }}</div>
+                            </div>
+                            <div class="row" *ngIf="item.flag_programacion">
+                                <div style="text-align: center; ">
+                                    <button *ngIf="validateDispo(item.codactividad)" matTooltip="Sincronizar con Priorización" matTooltipPosition="above" (click)="syncDispo()" mat-mini-fab>
+                                        <mat-icon>sync</mat-icon>
+                                      </button>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-grid-tile>
+                    <mat-grid-tile *ngFor="let preview of tableMetasTemp | filterPreviewTrimestre : item">
+                        <div class="container">
+                            <div class="row">
+                                <div style="text-align: center; ">
+                                    {{preview.ejecutado| number:'1.0-1'}}
+                                </div>
+                            </div>
+                        </div>
+                    </mat-grid-tile>
+                    <mat-grid-tile>
+                        <div class="container ">
+                            <div class="row ">
+                                <div style="text-align: center; ">
+                                    {{item.ejecutado | number:'1.0-1'}}
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div style="text-align: center; ">
+                                    <mat-button-toggle-group name="fontStyle ">
+                                        <mat-button-toggle [value]="item.ejecutado " (click)="editarEjecucion(item.metasperiodoid,item.metasid,item.actividadid,item.codactividad)">Ejecución</mat-button-toggle>
+                                    </mat-button-toggle-group>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-grid-tile>
+                    <mat-grid-tile style="background: rgba(65,83,225,0.2);">
+                        <div class="container">
+                            <div class="row">
+                                <div style="text-align: center; " *ngFor="let prevsum of tableMetasGen | filterPreviewAnual : item">
+                                    {{prevsum.sumanual | number:'1.0-1'}}
+                                </div>
+                            </div>
+                        </div>
+                    </mat-grid-tile>
+                    <mat-grid-tile *ngFor="let prevsum of tableMetasGen | filterPreviewAnual : item" [ngStyle]="{ 'background': (((prevsum.sumanual*100) / (item.programacion_anual_dre + item.programacion_anual_ie))>= 70) ? 'lightgreen':(((prevsum.sumanual*100) / (item.programacion_anual_dre + item.programacion_anual_ie)) >= 30) ? 'rgb(239, 166, 57)' : 'crimson'}">{{ (item.programacion_anual_dre + item.programacion_anual_ie) == 0 ? 0 : (prevsum.sumanual*100) / (item.programacion_anual_dre + item.programacion_anual_ie) | number:'1.0-1'}} %</mat-grid-tile>
+                </div>
+            </mat-grid-list>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)">
+            <mat-expansion-panel-header style="background: indianred;">
+                <mat-panel-title style="color: white;">
+                    Avance
+                </mat-panel-title>
+                <mat-panel-description style="color: white;">
+                    Metas Presupuestales
+                    <mat-icon>currency_exchange</mat-icon>
+                </mat-panel-description>
+            </mat-expansion-panel-header>
+            <mat-grid-list [cols]="8 + listTrimestresPreview.length" rowHeight="100px" style="color: black; font-size: 12px;" *ngIf="periodoSelect">
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">DRE</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">PRODUCTO</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">ACTIVIDAD</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: #bd081c; color: #fff;">UNIDAD DE MEDIDA</mat-grid-tile>
+                <mat-grid-tile [colspan]="4 + listTrimestresPreview.length" style="background: #bd081c; color: #fff;">METAS FISICAS {{titlePeriodo}}</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: #bd081c; color: #fff;">PROGRAMADO <br> ANUAL S/.<br> (1)</mat-grid-tile>
+                <mat-grid-tile *ngFor="let preview of listTrimestresPreview" style="background: #bd081c; color: #fff;">{{preview}}</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: #bd081c; color: #fff;">EJECUTADO S/.<br> EN {{titlePeriodo}} <br> (2)</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: rgba(65,83,225); color: #fff;">EJECUTADO S/. ANUAL<br> AL {{titlePeriodo}} <br> (3)</mat-grid-tile>
+                <mat-grid-tile class="text-center" style="background: #bd081c; color: #fff;">EJECUTADO % <br> AL {{titlePeriodo}} <br> (3)/(1)</mat-grid-tile>
+            </mat-grid-list>
+            <mat-grid-list [cols]="8 + listTrimestresPreview.length" rowHeight="130px" style="color: black; font-size: 12px;" *ngIf="periodoSelect">
+                <form [formGroup]="metasFormGroup">
+                    <div *ngFor="let item of tablePresupuestal; let y = index">
+                        <mat-grid-tile [rowspan]="tablePresupuestal.length" *ngIf="y==0">{{item.dre}}</mat-grid-tile>
+                        <mat-grid-tile>{{item.codproducto}}: {{item.producto}}</mat-grid-tile>
+                        <mat-grid-tile>{{item.codactividad}}: {{item.actividad}}</mat-grid-tile>
+                        <mat-grid-tile>{{item.dunidad_medida}}</mat-grid-tile>
+                        <mat-grid-tile style="background: antiquewhite;">
+                            <div class="container ">
+                                <div class="row cont-container">
+                                    <mat-form-field appearance="fill" floatLabel="always">
+                                        <mat-label>Cantidad Programada</mat-label>
+                                        <input matInput class="mattex-right-align" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" [readonly]="item.flag_programacion" [formControlName]="item.metasperiodoid.toString()+'_'+item.metasid.toString()+'_programadro'" placeholder="0">
+                                        <span matPrefix>S/.&nbsp;</span>
+                                        <span matSuffix>.00</span>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </mat-grid-tile>
+                        <mat-grid-tile *ngFor="let preview of tablePresupuestalTmp | filterPreviewTrimestre : item">
+                            <div class="container">
+                                <div class="row">
+                                    <div style="text-align: center; ">
+                                        {{preview.ejecutado| number:'1.0-1'}}
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <div class="container">
+                                <div class="row cont-container">
+                                    <mat-form-field appearance="fill" floatLabel="always">
+                                        <mat-label>Cantidad Ejecutada</mat-label>
+                                        <input matInput class="mattex-right-align" readonly="true" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" [formControlName]="item.metasperiodoid.toString()+'_'+item.metasid.toString()+'_ejecutado'" placeholder="0">
+                                        <span matPrefix>S/.&nbsp;</span>
+                                        <span matSuffix>.00</span>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </mat-grid-tile>
+                        <mat-grid-tile style="background: rgba(65,83,225,0.2);">
+                            <div class="container">
+                                <div class="row">
+                                    <div style="text-align: center; " *ngFor="let prevsum of tablePresupuestalGen | filterPreviewAnual : item">
+                                        {{prevsum.sumanual| number:'1.0-1'}}
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-grid-tile>
+                        <mat-grid-tile *ngFor="let prevsum of tablePresupuestalGen | filterPreviewAnual : item" [ngStyle]="{ 'background': (((prevsum.sumanual*100) / (item.programacion_anual_dre + item.programacion_anual_ie))>= 70) ? 'lightgreen':(((prevsum.sumanual*100) / (item.programacion_anual_dre + item.programacion_anual_ie)) >= 30) ? 'rgb(239, 166, 57)' : 'crimson'}">{{ (item.programacion_anual_dre + item.programacion_anual_ie) == 0 ? 0 : (prevsum.sumanual*100) / (item.programacion_anual_dre + item.programacion_anual_ie) | number:'1.0-1'}} %</mat-grid-tile>
+                    </div>
+                </form>
+            </mat-grid-list>
+            <!-- <div style="text-align: right;">
+                <button mat-fab color="warn" (click)="saveMetasFisicas()">
+                    <mat-icon>save_as</mat-icon>
+                </button>
+            </div> -->
+        </mat-expansion-panel>
+    </mat-accordion>
+</div>

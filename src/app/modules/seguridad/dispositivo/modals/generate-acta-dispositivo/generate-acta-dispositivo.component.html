@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>DESCARGAR ACTA DISPOSITIVO</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+    <div class="container mt-3 mb-5" *ngIf="!loading">
+        <div class="row">
+            <div class="w-100">
+                <form [formGroup]="firstFormGroup">
+                    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+                        <ng-container matColumnDef="nro">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> NRO </th>
+                            <td mat-cell *matCellDef="let row; let i = index"> {{ i+1 }} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="dispositivo">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> DISPOSITIVOS </th>
+                            <td mat-cell *matCellDef="let row"> {{ row.dispositivo }} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="unidad_medida">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> UNIDAD DE MEDIDA </th>
+                            <td mat-cell *matCellDef="let row"> {{ row.unidad_medida }} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="cantidad">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> CANTIDAD </th>
+                            <td mat-cell *matCellDef="let row">
+                                <mat-form-field class="w-100" appearance="fill">
+                                    <mat-label>Cantidad</mat-label>
+                                    <input type="input" matInput autocomplete="off" [formControlName]="row.cdipositivo">
+                                </mat-form-field>
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" colspan="4">No se encuentra registros</td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" (click)="downloadActa()" style="background: #0B737D;" cdkFocusInitial><mat-icon>cloud_download</mat-icon>Exportar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cerrar</button>
+    </div>
+</mat-dialog-actions>

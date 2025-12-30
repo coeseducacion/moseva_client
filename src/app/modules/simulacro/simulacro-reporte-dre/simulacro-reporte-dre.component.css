@@ -1,0 +1,40 @@
+:host {
+    width: 100%;
+    height: 100%;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a {
+    color: black;
+}
+
+.reporte-bar-section {
+    display: flex;
+    align-content: center;
+    align-items: center;
+}
+
+.text-red {
+  color: #f8141d;
+}
+
+.text-orange {
+  color: #ff9b29;
+}
+
+.text-green {
+  color: #3be3aa;
+}
+
+::ng-deep .bar-red .mat-progress-bar-fill::after {
+  background-color: #f8141d !important;
+}
+::ng-deep .bar-orange .mat-progress-bar-fill::after {
+  background-color: #ff9b29 !important;
+}
+::ng-deep .bar-green .mat-progress-bar-fill::after {
+  background-color: #3be3aa !important;
+}

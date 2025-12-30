@@ -1,0 +1,87 @@
+:host {
+    width: 100%;
+    --color-acta-primary: #1976D2;   /* Azul Fuerte (Blue 700) */
+    --color-acta-secondary: #64B5F6; /* Azul Claro (Blue 400) - El degradado */
+
+    /* Paleta para "Plano" - Un verde azulado (teal) técnico */
+    --color-plano-primary: #00796B;   /* Teal Fuerte (Teal 700) */
+    --color-plano-secondary: #4DB6AC; /* Teal Claro (Teal 400) - El degradado */
+
+    /* Colores para acciones especiales y estados */
+    --color-action-download: #5E35B1; /* Morado para Descargar */
+    --color-icon-complete: #388E3C;  /* Verde para icono de completado */
+    --color-icon-pending: #757575;   /* Gris para icono pendiente */
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a {
+    color: black;
+}
+
+table {
+    width: 100%;
+    background: white !important;
+}
+
+td {
+    color: black;
+}
+
+th.mat-header-cell,
+td.mat-cell,
+td.mat-footer-cell {
+    padding: 0px 24px;
+    border-bottom: 1px silver solid;
+}
+
+.semaforo {
+    height: 10px;
+    width: 10px;
+    display: inline-block;
+}
+
+.linkStyle {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.action-acta {
+    color: var(--color-acta-primary);
+}
+.action-acta-comment {
+    color: var(--color-acta-secondary);
+}
+
+/* --- Columna Plano --- */
+.action-plano {
+    color: var(--color-plano-primary);
+}
+.action-plano-comment {
+    color: var(--color-plano-secondary);
+}
+
+/* --- Columna Descarga --- */
+.action-download {
+    color: var(--color-action-download);
+}
+
+/* 3. ESTILOS ADICIONALES PARA ICONOS Y ALINEACIÓN */
+
+/* Colores para los iconos dentro del botón de Plano */
+.icon-complete {
+    color: var(--color-icon-complete) !important;
+}
+.icon-pending {
+    color: var(--color-icon-pending) !important;
+}
+
+/* Efecto hover sutil para todos los botones de acción */
+button[mat-icon-button]:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}

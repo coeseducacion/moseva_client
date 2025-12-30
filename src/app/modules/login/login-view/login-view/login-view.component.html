@@ -1,0 +1,128 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <!-- Panel izquierdo - Formulario -->
+    <div class="login-form-section">
+      <div class="form-container">
+        <div class="logo-section">
+          <img src="../../../../../assets/images/favicon_minedu.png" alt="Logo Ministerio de Educación" class="logo">
+        </div>
+        
+        <div class="form-header">
+          <h1 class="form-title">INICIAR SESIÓN</h1>
+          <p class="form-subtitle">Ingrese usuario y contraseña</p>
+        </div>
+        
+        <form [formGroup]="form"  (keyup.enter)="validateUser()" class="login-form">
+          <!-- Campo Usuario -->
+          <div class="form-field">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Usuario</mat-label>
+              <input matInput 
+                     placeholder="Usuario" 
+                     formControlName="user" 
+                     autocomplete="username"
+                     required
+                     aria-describedby="user-hint">
+              <mat-icon matSuffix>person</mat-icon>
+              <mat-hint id="user-hint">Ingrese su nombre de usuario</mat-hint>
+              <mat-error *ngIf="form.get('user')?.hasError('required')">
+                El usuario es obligatorio
+              </mat-error>
+            </mat-form-field>
+          </div>
+          
+          <!-- Campo Contraseña -->
+          <div class="form-field">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Contraseña</mat-label>
+              <input matInput 
+                     [type]="hidePassword ? 'password' : 'text'" 
+                     formControlName="password" 
+                     autocomplete="current-password"
+                     required
+                     aria-describedby="password-hint">
+              <button type="button" 
+                      mat-icon-button 
+                      matSuffix 
+                      (click)="togglePasswordVisibility()" 
+                      [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                      [attr.aria-pressed]="!hidePassword">
+                <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+              <mat-hint id="password-hint">Ingrese su contraseña</mat-hint>
+              <mat-error *ngIf="form.get('password')?.hasError('required')">
+                La contraseña es obligatoria
+              </mat-error>
+            </mat-form-field>
+          </div>
+          
+          <!-- Selección de Perfil -->
+          <div class="profile-section" *ngIf="!loadperfil && hasProfiles">
+            <div class="profile-loading" *ngIf="loadperfil">
+              <mat-spinner diameter="40"></mat-spinner>
+              <span>Cargando perfiles...</span>
+            </div>
+            
+            <div class="profile-selector">
+              <label id="perfil-radio-group-label" class="profile-label">Seleccione un perfil:</label>
+              <mat-radio-group aria-labelledby="perfil-radio-group-label" 
+                              class="profile-radio-group" 
+                              formControlName="cperfil">
+                <mat-radio-button class="profile-radio-button" 
+                                 *ngFor="let item of comboPerfil" 
+                                 [value]="item.value"
+                                 (change)="Login($event)">
+                  {{item.label}}
+                </mat-radio-button>
+              </mat-radio-group>
+            </div>
+            
+            <div class="no-profiles" *ngIf="!loadperfil && !hasProfiles">
+              <p>No hay perfiles disponibles</p>
+            </div>
+          </div>
+          
+          <!-- Botón de envío -->
+          <button type="submit" 
+                  color="warn" 
+                  class="submit-button" 
+                  mat-flat-button
+                  [disabled]="form.invalid || loading"
+                  (click)="validateUser()">
+            <span *ngIf="!loading">Ingresar</span>
+            <span *ngIf="loading" class="button-loading">
+              <mat-spinner diameter="20"></mat-spinner>
+              Procesando...
+            </span>
+          </button>
+        </form>
+        
+        <!-- Enlaces adicionales -->
+        <!-- <div class="form-footer">
+          <a href="#" class="footer-link">¿Olvidó su contraseña?</a>
+          <a href="#" class="footer-link">Solicitar acceso</a>
+        </div> -->
+      </div>
+    </div>
+    
+    <!-- Panel derecho - Información -->
+    <div class="login-info-section">
+      <div class="info-background">
+        <img src="../../../../../assets/images/landing.png" alt="Fondo Ministerio de Educación" class="background-image">
+      </div>
+      
+      <div class="info-content">
+        <div class="info-logo">
+          <img src="../../../../../assets/images/minedu-large.png" alt="Ministerio de Educación">
+        </div>
+        
+        <div class="info-text">
+          <h2 class="system-title">Sistema de Monitoreo, Seguimiento y Evaluación</h2>
+          <p class="system-description">
+            Plataforma integral para el seguimiento, monitoreo y evaluación
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

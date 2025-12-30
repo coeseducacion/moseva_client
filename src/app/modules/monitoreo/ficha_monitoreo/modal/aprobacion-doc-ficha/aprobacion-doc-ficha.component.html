@@ -1,0 +1,34 @@
+<h2 mat-dialog-title>VALIDACIÓN DE DOCUMENTO</h2>
+<mat-dialog-content class="dialog-content">
+    <mat-form-field appearance="outline">
+        <mat-label>Estado de la Aprobación</mat-label>
+        <mat-select [formControl]="estadoComentario" style="color: black;">
+            <mat-option value="A" style="color: black !important; background: white;">Verificar</mat-option>
+            <mat-option value="O" style="color: black !important; background: white;">Observar</mat-option>
+        </mat-select>
+    </mat-form-field>
+    <div *ngIf="estadoComentario.value === 'O'" @fadeInOut class="observation-container">
+        <mat-form-field appearance="outline">
+            <mat-label>Observación</mat-label>
+            <textarea matInput
+                        [(ngModel)]="observacion"
+                        name="observacion"
+                        rows="6"
+                        placeholder="Detalle los puntos a corregir en el acta."></textarea>
+            <mat-hint style="color: black;" align="end">{{observacion?.length || 0}} / 500</mat-hint>
+        </mat-form-field>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <!-- Botón de cancelar con estilo sutil -->
+  <button mat-button mat-dialog-close>Cancelar</button>
+  
+  <!-- Botón de guardar, como acción principal -->
+  <button mat-raised-button color="primary" 
+          (click)="saveAprobacionDoFicha()" 
+          [disabled]="estadoComentario.value === 'O' && !observacion"
+          cdkFocusInitial>
+    <mat-icon>task_alt</mat-icon>
+    <span>Guardar</span>
+  </button>
+</mat-dialog-actions>

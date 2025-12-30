@@ -1,0 +1,76 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas/{{cformulario}}">Usuarios Sistema</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div>
+            <button mat-flat-button color="warn" style="width: 100px;" (click)="newUsuario()">Nuevo
+                <mat-icon>add_circle</mat-icon>
+            </button>
+        </div>
+    </div>
+    <!-- Fila de Búsqueda -->
+    <div class="row search-row">
+        <mat-form-field appearance="outline" class="w-100 search-field">
+            <mat-label>Buscar</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Buscar" autocomplete="off" #input>
+            <mat-icon matPrefix>search</mat-icon> 
+        </mat-form-field>
+    </div>
+    
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+                <ng-container matColumnDef="opcion">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">Opcion</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell">
+                        <button mat-mini-fab color="primary" (click)="editUsuario(row)">
+                            <mat-icon>edit_square</mat-icon>
+                        </button>
+                        <button mat-mini-fab color="warn" *ngIf="!validateUser(row)" (click)="deleteUsuario(row)">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="usuario">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">Usuario</th>
+                    <td mat-cell *matCellDef="let row; let i = index" class="action-cell">{{row.user}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="nombres">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">Nombres y Apellidos</th>
+                    <td mat-cell *matCellDef="let row; let i = index" class="action-cell">{{row.nombres + ' '+ row.apellido_1 +' '+ row.apellido_2}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="correo">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">Correo</th>
+                    <td mat-cell *matCellDef="let row; let i = index" class="action-cell">{{row.correo}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="perfil">
+                    <th mat-header-cell *matHeaderCellDef class="header-style">Estado</th>
+                    <td mat-cell *matCellDef="let row; let i = index" class="action-cell">
+                        <button [style]="{'background': (row.estado != 0) ? 'linear-gradient(87deg,#2dce89 0,#2dcecc 100%)!important' : 'gray'}" mat-flat-button>
+                        <mat-icon *ngIf="row.estado === 0">person_pin</mat-icon>
+                        <mat-icon *ngIf="row.estado !== 0">person_pin</mat-icon>
+                        {{row.estado === 0 ? 'Inactivo' : 'Activo'}}
+                        </button>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <!-- Row shown when there is no matching data. -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="11">Sin data</td>
+                </tr>
+            </table>
+        </div>
+</div>

@@ -1,0 +1,108 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/ficha/{{cformulario}}">Configuracion Ficha</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/ficha/{{cformulario}}/ficha-mant/{{fichaId}}">Mantenimiento</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div>
+            <button style="float: right; margin-left: 5px;" mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <div>
+            <form [formGroup]="firstFormGroup">
+                <mat-grid-list cols="5" rowHeight="60px">
+                    <mat-grid-tile>Titulo:</mat-grid-tile>
+                    <mat-grid-tile colspan="2">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Titulo...</mat-label>
+                            <input matInput formControlName="titulo">
+                            <mat-icon matSuffix>rate_review</mat-icon>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="2"></mat-grid-tile>
+
+                    <mat-grid-tile>Año FES:</mat-grid-tile>
+                    <mat-grid-tile colspan="1">
+                        <mat-form-field>
+                            <mat-label>Año</mat-label>
+                            <input formControlName="periodo" matInput>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="3"></mat-grid-tile>
+
+                    <mat-grid-tile>Perfil:</mat-grid-tile>
+                    <mat-grid-tile colspan="1">
+                        <mat-select style="color: black;" formControlName="cperfil">
+                            <mat-option *ngFor="let item of listPerfil" [value]="item.cperfil" style="color: black !important; background: white;">{{item.perfil}}</mat-option>
+                        </mat-select>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="3"></mat-grid-tile>
+
+
+                    <mat-grid-tile>Fecha Inicio FES:</mat-grid-tile>
+                    <mat-grid-tile colspan="1">
+                        <mat-form-field>
+                            <input matInput formControlName="fifes" [matDatepicker]="picker " (click)="picker?.open() " placeholder="dd/mm/yyyy " readonly="true " style="color: black; " required>
+                            <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c "></mat-datepicker-toggle>
+                            <mat-datepicker touchUi #picker style="color:#bd081c "></mat-datepicker>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="3"></mat-grid-tile>
+                    <mat-grid-tile>Fecha Fin FES:</mat-grid-tile>
+                    <mat-grid-tile colspan="1">
+                        <mat-form-field>
+                            <input matInput formControlName="fffes" [matDatepicker]="pickerf " (click)="pickerf?.open() " placeholder="dd/mm/yyyy " readonly="true " style="color: black; " required>
+                            <mat-datepicker-toggle matSuffix [for]="pickerf" style="color:#bd081c "></mat-datepicker-toggle>
+                            <mat-datepicker touchUi #pickerf style="color:#bd081c "></mat-datepicker>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="3"></mat-grid-tile>
+
+
+                    <mat-grid-tile>Fecha Inicio Priorizacion:</mat-grid-tile>
+                    <mat-grid-tile colspan="1">
+                        <mat-form-field>
+                            <input matInput formControlName="fiprio" [matDatepicker]="pickerp" (click)="pickerp?.open() " placeholder="dd/mm/yyyy " readonly="true " style="color: black; " required>
+                            <mat-datepicker-toggle matSuffix [for]="pickerp" style="color:#bd081c "></mat-datepicker-toggle>
+                            <mat-datepicker touchUi #pickerp style="color:#bd081c "></mat-datepicker>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="3"></mat-grid-tile>
+                    <mat-grid-tile>Fecha Fin Priorizacion:</mat-grid-tile>
+                    <mat-grid-tile colspan="1">
+                        <mat-form-field>
+                            <input matInput formControlName="ffprio" [matDatepicker]="pickerfp" (click)="pickerf?.open() " placeholder="dd/mm/yyyy " readonly="true " style="color: black; " required>
+                            <mat-datepicker-toggle matSuffix [for]="pickerfp" style="color:#bd081c "></mat-datepicker-toggle>
+                            <mat-datepicker touchUi #pickerfp style="color:#bd081c "></mat-datepicker>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="3"></mat-grid-tile>
+
+                    <mat-grid-tile>Estado:</mat-grid-tile>
+                    <mat-grid-tile colspan="1">
+                        <mat-list-item>
+                            <mat-slide-toggle formControlName="estado"></mat-slide-toggle>
+                        </mat-list-item>
+                    </mat-grid-tile>
+                    <mat-grid-tile colspan="3"></mat-grid-tile>
+                </mat-grid-list>
+            </form>
+        </div>
+    </div>
+    <div class="button-flotante">
+        <button mat-fab color="warn" (click)="SaveFichaMant()">
+            <mat-icon>save_as</mat-icon>
+        </button>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}/ejecucion-emss/{{cmap}}">Ejecución EMSS</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <form [formGroup]="emssFormGroup">
+            <mat-grid-list cols="2" rowHeight="80px" style="color: black; font-size: 12px;">
+                <div *ngFor="let item of listEmss">
+                    <mat-grid-tile style="background: rebeccapurple; color: white;">
+                        <mat-icon>calendar_month</mat-icon>
+                        {{item.mes}}
+                    </mat-grid-tile>
+                    <mat-grid-tile style="background: bisque;">
+                        <a mat-flat-button color="warn" *ngIf="emssFormGroup.get(item.cemss.toString()+'_'+item.cmes.toString()).value !=='' && item.cemss !== 0" style="background: crimson;margin-left: 5px;" [href]="'/'+item.url_archivo" target="_blank">
+                            <mat-icon>picture_as_pdf</mat-icon>
+                        </a>
+                        <input hidden (change)="onFileSelected($event, item.cemss , item.cmes)" type="file" #ii>
+                    </mat-grid-tile>
+                </div>
+            </mat-grid-list>
+        </form>
+    </div>
+    <!-- <div class="button-flotante">
+        <button mat-fab color="warn" (click)="saveEmss()">
+            <mat-icon>save_as</mat-icon>
+        </button>
+    </div> -->
+</div>

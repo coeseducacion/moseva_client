@@ -1,0 +1,41 @@
+<div mat-dialog-title class="dialog-header">
+  <mat-icon>chat_bubble</mat-icon>
+  <h2>Historial de Observaciones</h2>
+</div>
+
+<mat-dialog-content>
+  <div class="comment-timeline">
+    <!-- El contenedor para la alineación se mantiene igual -->
+    <div *ngFor="let item of dataSource" 
+         class="comment-container" 
+         [ngClass]="{
+            'align-right': validatePerfil(item), 
+            'align-left': !validatePerfil(item)
+         }">
+      <div class="comment-bubble" 
+           [ngClass]="{
+              'bubble-coordinator': validatePerfil(item), 
+              'bubble-user': !validatePerfil(item)
+           }">
+        <mat-icon class="avatar-icon">{{ validatePerfil(item) ? 'assignment_ind' : 'person' }}</mat-icon>
+        <div class="bubble-text-content">
+          <span class="username">{{ item.usuario.toUpperCase() }}</span>
+          <span class="timestamp">{{ item.fmodificacion | date:'dd/MM/yyyy h:mm a' }}</span>
+          <p class="comment-message">{{ item.observacion }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mensaje para cuando no hay observaciones (sin cambios) -->
+    <div *ngIf="!dataSource || dataSource.length === 0" class="no-comments">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      <p>Aún no hay observaciones registradas.</p>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<!-- Pie de página del diálogo (sin cambios) -->
+<mat-dialog-actions align="end" class="dialog-footer">
+  <button mat-stroked-button class="close-button" [mat-dialog-close]="true">Cerrar</button>
+</mat-dialog-actions>

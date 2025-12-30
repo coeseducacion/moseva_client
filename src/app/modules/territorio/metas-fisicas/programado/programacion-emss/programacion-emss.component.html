@@ -1,0 +1,155 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/programado-general/{{formularioId}}">GRD IGED</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading && flag_form === 0">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row" *ngIf="flag_form == 0">
+        <div *ngFor="let item of listMes">
+            <mat-grid-list cols="2" rowHeight="50px">
+                <mat-grid-tile style="background: rebeccapurple; color: white; font-weight: bold; border: 1px solid white;"><mat-icon>calendar_month</mat-icon> {{item.descripcion}}</mat-grid-tile>
+                <mat-grid-tile style="background: bisque; border: 1px solid white">
+                    <button mat-raised-button (click)="downloadEmss(item.codigo, item.descripcion)" style="background: cornflowerblue;" color="warn"><mat-icon>login</mat-icon> Resumen</button>                    
+                </mat-grid-tile>
+            </mat-grid-list>
+        </div>
+    </div>
+</div>
+<div class="container" *ngIf="!loading && flag_form === 1">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="back()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <div *ngFor="let item of listCabeceraEmergencia" class="col-lg-4 col-md-4 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: #b0acff;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>
+                            <div>{{item.nro_reporte}}</div>
+                        </mat-card-title>
+                        <mat-card-subtitle>Cantidad</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/reporte-emergencia.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-content>
+                    {{item.tipo_reporte}}
+                </mat-card-content>
+            </mat-card>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-12 col-12"></div>
+    </div>
+    <div class="row">
+        <div class="col-lg-11 col-md-11 col-sm-10 col-11"></div>
+        <div class="col-lg-1 col-md-1 col-sm-2 col-1">
+            <button mat-fab style="background: lightgreen;" matTooltip="Descargar Informe" (click)="downloadPdfEmss()">
+                <mat-icon>download</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <mat-grid-list cols="3" rowHeight="100px">
+            <mat-grid-tile colspan="3" style="background: #c53747; color: white;font-weight: bold;">INFORMACIÓN COMPLEMENTARIO AL REPORTE</mat-grid-tile>
+            <mat-grid-tile style="background: #7f48f2; color: white;">Boletines Informativos:</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field class="w-100">
+                    <mat-label>Link</mat-label>
+                    <input type="email" matInput [(ngModel)]="boletin" placeholder="link boletin">
+                  </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field>
+                    <mat-label>Cantidad</mat-label>
+                    <input type="email" matInput [(ngModel)]="boletin_cantidad" placeholder="link boletin">
+                  </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile style="background: #7f48f2; color: white;">Informe de LL.EE. con daños reportados al GORE para registro SINPAD:</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field class="w-100">
+                    <mat-label>Link</mat-label>
+                    <input type="email" matInput [(ngModel)]="reporte_dre" placeholder="link boletin">
+                  </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field>
+                    <mat-label>Cantidad</mat-label>
+                    <input type="email" matInput [(ngModel)]="reporte_dre_cantidad" placeholder="link boletin">
+                  </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile style="background: #7f48f2; color: white;">Informe de LL.EE. con daños reportados a las Municipalidades para registro SINPAD:</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field class="w-100">
+                    <mat-label>Link</mat-label>
+                    <input type="email" matInput [(ngModel)]="reporte_ugel" placeholder="link boletin">
+                  </mat-form-field>
+            </mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field>
+                    <mat-label>Cantidad</mat-label>
+                    <input type="email" matInput [(ngModel)]="reporte_ugel_cantidad" placeholder="link boletin">
+                  </mat-form-field>
+            </mat-grid-tile>
+          </mat-grid-list>
+    </div>
+    <div class="row" style="height: 30px;"></div>
+    <div class="row">
+        <form [formGroup]="emssFormGroup">
+            <table>
+                <tbody>
+                    <tr *ngFor="let item of listEmss" style="text-align: center;">
+                        <td style="background: #4b29a5; color: white; text-align: center; font-weight: bold;">{{item.mes}}</td>
+                        <td style="background: bisque;">
+                            <table class="w-100">
+                                <thead>
+                                    <tr>
+                                        <th style="background: #c53747; color: white;">UGEL</th>
+                                        <th style="background: #c53747; color: white;" *ngFor="let cabecera of listCabeceraEmergencia">{{cabecera.tipo_reporte}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let emergencia of returnEmergenciaMes(listEmergencia,item.cmes)">
+                                        <td>{{emergencia.ugel}}</td>
+                                        <td *ngFor="let cabecera of listCabeceraEmergencia">
+                                            <div *ngIf="returnPeligro(emergencia.data, cabecera.tipo_reporte, emergencia.ugel).length === 0">Sin datos</div>
+                                            <table *ngIf="returnPeligro(emergencia.data, cabecera.tipo_reporte, emergencia.ugel).length !== 0">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="background: #e28578;">Peligro</th>
+                                                        <th style="background: #e28578;">Cantidad</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let peligro of returnPeligro(emergencia.data, cabecera.tipo_reporte, emergencia.ugel)">
+                                                        <td style="background: white;">{{peligro.peligro}}</td>
+                                                        <td style="background: white; text-align: center;">{{peligro.cantidad}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </div>
+    <div class="row" *ngIf="listCabeceraEmergencia.length === 0">
+        <mat-grid-list cols="1" rowHeight="100px">
+            <mat-grid-tile style="font-weight: bold; border: 1px solid white;"><mat-icon>search</mat-icon> No se encontraron datos</mat-grid-tile>
+        </mat-grid-list>
+    </div>
+</div>

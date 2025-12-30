@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>ADJUNTAR PLANO DE LA IE - "{{data.nombreie}}"</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+    <div class="container" *ngIf="!loading">
+        <div class="row mb-3 mt-3">
+            <div class="center">
+                <ngx-file-drop dropZoneLabel="Arrastra el archivo" (onFileDrop)="dropped($event)" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
+                    <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                        Arrastre el archivo al centro del contenedor.
+                        <button mat-flat-button style="background: #c90e55;" *ngIf="data.mantenimiento == 'U' || data.mantenimiento == 'C'" (click)="openFileSelector()">Examinar</button>
+                    </ng-template>
+                </ngx-file-drop>
+                <div class="upload-table mt-3">
+                    <table class="table w-100">
+                        <thead>
+                            <tr style="background: #8a6ba8;">
+                                <th colspan="2">Nombre Archivo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="upload-name-style">
+                            <tr *ngIf="fileDocument.name != ''">
+                                <td class="text-center"><strong>{{ fileDocument.name }}</strong></td>
+                                <td *ngIf="data.mantenimiento == 'U' || data.mantenimiento == 'C'"><button color="warn" (click)="deleteFile()" mat-mini-fab><mat-icon>delete</mat-icon></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3 mt-3">
+            <mat-grid-list cols="2" rowHeight="60px">
+                <mat-grid-tile style="background: #83dfc5;">Entrega de Plano de Señalización:</mat-grid-tile>
+                <mat-grid-tile>
+                    <mat-form-field class="w-100" appearance="fill">
+                        <mat-label>Cantidad</mat-label>
+                        <input type="input" [(ngModel)]="cantidad_plano" disabled="true" matInput autocomplete="off">
+                    </mat-form-field>
+                </mat-grid-tile>
+              </mat-grid-list>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" *ngIf="(data.mantenimiento == 'U' || data.mantenimiento == 'C') && files.length !== 0" (click)="saveFilePlano()" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+        <button mat-button class="w-100 h-100" *ngIf="(data.mantenimiento == 'U' || data.mantenimiento == 'C') && files.length == 0 && fileDocument.opc === 'D'" (click)="saveDeleteFile()" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

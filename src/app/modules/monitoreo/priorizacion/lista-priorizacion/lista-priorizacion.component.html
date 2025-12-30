@@ -1,0 +1,124 @@
+<!-- Componente HTML mejorado -->
+<mat-card class="breadcrumb-card">
+    <mat-card-content class="breadcrumb-content">
+        <mat-icon class="breadcrumb-icon">home</mat-icon>
+        <div class="breadcrumb-text">
+            <a class="breadcrumb-link" href="#/lista/{{formularioId}}">Lista</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<mat-spinner 
+    class="spinner" 
+    *ngIf="loading" 
+    diameter="150" 
+    style="z-index: 999;">
+</mat-spinner>
+
+<div class="container" *ngIf="!loading">
+    <!-- Sección de leyenda mejorada -->
+    <div class="legend-section">
+        <h3 class="legend-title">Estado de Fichas</h3>
+        <div class="legend-chips">
+            <mat-chip class="legend-chip legend-closed">
+                <div class="chip-color closed"></div>
+                Cerrado
+            </mat-chip>
+            <mat-chip class="legend-chip legend-open">
+                <div class="chip-color open"></div>
+                Abierto
+            </mat-chip>
+            <mat-chip class="legend-chip legend-export">
+                <div class="chip-color export"></div>
+                En exportación
+            </mat-chip>
+        </div>
+    </div>
+
+    <!-- Grid de fichas mejorado -->
+    <div class="fichas-grid">
+        <div *ngFor="let item of listFichas" class="ficha-card-wrapper">
+            <mat-card class="ficha-card" [ngClass]="getCardClass(item)">
+                <!-- Cabecera de la ficha -->
+                <mat-card-header class="ficha-header">
+                    <div class="periodo-badge">
+                        {{ item.periodo }}
+                    </div>
+                    <mat-card-subtitle class="ficha-subtitle">
+                        Priorización {{ item.periodo }}
+                    </mat-card-subtitle>
+                </mat-card-header>
+
+                <!-- Contenido principal -->
+                <mat-card-content class="ficha-content">
+                    <div class="stats-container">
+                        <!-- Progreso circular -->
+                        <div class="progress-container">
+                            <mat-progress-spinner 
+                                class="progress-circle"
+                                color="warn" 
+                                mode="determinate" 
+                                [value]="calculateProgress(item)">
+                            </mat-progress-spinner>
+                            <div class="progress-text">
+                                {{calculatePercentage(item) | number:'1.0-0'}}%
+                            </div>
+                        </div>
+
+                        <!-- Logo e información -->
+                        <div class="info-container">
+                            <div class="logo-container">
+                                <img class="logo" src="../../../../../assets/images/odenaged.png" alt="Orden AGED" />
+                            </div>
+                            <div class="count-container">
+                                <h2 class="count-number">{{ item.total }}</h2>
+                                <p class="count-label">Locales Educativos</p>
+                                <p class="count-subtitle">
+                                    {{ item.respondidas }} respondidas
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+                <!-- Acciones y footer -->
+                <mat-divider class="ficha-divider"></mat-divider>
+                
+                <mat-card-actions class="ficha-actions">
+                    <button 
+                        mat-raised-button 
+                        color="primary" 
+                        
+                        (click)="openListInstituciones($event, item.cpriorizacion_config, item.estado)"
+                        class="action-button">
+                        <mat-icon>login</mat-icon>
+                        Ingresar
+                    </button>
+                    <button 
+                        mat-button 
+                        *ngIf="item.estado != 1" 
+                        class="action-button disabled"
+                        disabled>
+                        No disponible
+                    </button>
+                </mat-card-actions>
+
+                <!-- Barra de progreso -->
+                <mat-card-footer class="ficha-footer">
+                    <mat-progress-bar 
+                        #tooltip="matTooltip" 
+                        [matTooltip]="getProgressTooltip(item)" 
+                        matTooltipPosition="above" 
+                        mode="determinate" 
+                        color="warn" 
+                        [value]="calculateResponseRate(item)"
+                        class="progress-bar">
+                    </mat-progress-bar>
+                    <div class="progress-label">
+                        {{ item.respondidas }} de {{ item.total }} completados
+                    </div>
+                </mat-card-footer>
+            </mat-card>
+        </div>
+    </div>
+</div>

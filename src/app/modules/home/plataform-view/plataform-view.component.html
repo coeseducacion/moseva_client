@@ -1,0 +1,20 @@
+<div class="container">
+    <div class="row mt-2">
+        <div *ngFor="let module of modules" class="col-12 col-md-4 col-sm-12 mb-3">
+            <mat-card class="card">
+                <mat-card-header>
+                    <div mat-card-avatar class="module-header-image"></div>
+                    <mat-card-title>{{module.descripcion}}</mat-card-title>
+                </mat-card-header>
+                <img mat-card-lg-image class="banner-image" src="../../../..{{ module.url_imagen }}" alt="{{ module.url_imagen }}">
+                <mat-card-actions>
+                    <button class="w-50" (click)="LoginModule(module.cformulario, module.controlador)" style="background: #9f3c76;" mat-raised-button color="warn">
+                        <mat-icon>login</mat-icon>
+                        Ingresar
+                    </button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+
+</div>

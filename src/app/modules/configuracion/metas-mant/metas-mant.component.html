@@ -1,0 +1,257 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas/{{cformulario}}">Configuracion Ficha</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas/{{cformulario}}/metas-mant/{{periodoId}}">Mantenimiento</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-md-12 back-button-area">
+            <button class="back-button" mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-lg-12 col-md-12 col-sm-12 col-xl-6">
+            <h3 class="text-center mt-3">Programación</h3>
+            <div>
+                <button *ngIf="dataSourceP.data.length < 1" mat-flat-button color="warn" style="width: 100px;" (click)="newTrimestreP()">Nuevo
+                    <mat-icon>add_circle</mat-icon>
+                </button>
+                <form [formGroup]="secondFormGroup">
+                    <table mat-table [dataSource]="dataSourceP" class="mat-elevation-z8" multiTemplateDataRows>
+                        <ng-container matColumnDef="opcion">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Opcion</th>
+                            <td mat-cell *matCellDef="let row" class="action-cell">
+                                <button mat-mini-fab color="warn" style="display: none;">
+                                    <mat-icon>edit_square</mat-icon>
+                                </button>
+                                <button mat-mini-fab style="background: #0B737D;" *ngIf="secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" (click)="saveNewPeriodoP(row)">
+                                    <mat-icon>task_alt</mat-icon>
+                                </button>
+                                <button mat-mini-fab style="background: #A01D1E;" *ngIf="secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" (click)="cancelPeriodo(row)">
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="trimestre">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Trimestre</th>
+                            <td mat-cell *matCellDef="let row; let i = index" class="action-cell">
+                                <div *ngIf="!secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">{{row.descripcion}}</div>
+                                <mat-select style="color: black;" [formControlName]="row.cperiodo_trimestral.toString()+'_trimestre'" *ngIf="secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">
+                                    <mat-option *ngFor="let item of listPeriodoP" [value]="item.descripcion" style="color: black !important; background: white;">{{item.descripcion}}</mat-option>
+                                </mat-select>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="estado">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Estado</th>
+                            <td mat-cell *matCellDef="let row; let i = index" class="action-cell">
+                                <button [style]="{'background': (row.estado != 0) ? 'linear-gradient(87deg,#2dce89 0,#2dcecc 100%)!important' : 'gray'}" (click)="openEstadoTrimestre(row)" *ngIf="!secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" mat-flat-button>
+                                    <mat-icon *ngIf="row.estado === 0">lock</mat-icon>
+                                    <mat-icon *ngIf="row.estado !== 0">lock_open_right</mat-icon>
+                                    {{row.estado === 0 ? 'Cerrado' : 'Abierto'}}
+                                </button>
+                            </td> 
+                        </ng-container>
+
+                        <ng-container matColumnDef="secuencia">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Secuencia</th>
+                            <td mat-cell *matCellDef="let row; let i = index" class="action-cell">
+                                <div *ngIf="!secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">{{row.secuencia}}</div>
+                                <mat-form-field appearance="fill" *ngIf="secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">
+                                    <mat-label>secuencia</mat-label>
+                                    <input matInput [formControlName]="row.cperiodo_trimestral.toString()+'_secuencia'" placeholder="Secuencia">
+                                </mat-form-field>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="detalle">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Detalle</th>
+                            <td mat-cell *matCellDef="let row" class="action-cell">
+                                <button mat-icon-button *ngIf="!secondFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" (click)="toggleRowP(row)">
+                                <mat-icon>
+                                    {{ expandedElementP === row ? 'remove' : 'add' }}
+                                </mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                            <td mat-cell *matCellDef="let row" class="action-cell" [attr.colspan]="displayedColumns.length">
+                                <div *ngIf="expandedElementP === row " style="padding: 10px; background: #f5f5f5;">
+                                    
+                                    <div style="display: flex">
+                                        <!-- Tabla anidada 2-->
+                                        <table mat-table [dataSource]="row.region" class="mat-elevation-z1" style="width: 100%; background: white;">
+                                            
+                                            <!-- Columna Región -->
+                                            <ng-container matColumnDef="dre">
+                                                <th mat-header-cell *matHeaderCellDef class="header-style">Región</th>
+                                                <td mat-cell *matCellDef="let element">{{ element.dre }}</td>
+                                            </ng-container>
+
+                                            <!-- Columna Estado -->
+                                            <ng-container matColumnDef="flag_activo">
+                                                <th mat-header-cell *matHeaderCellDef class="header-style">Estado</th>
+                                                <td mat-cell *matCellDef="let element">
+                                                    <button [style]="{'background': (element.flag_activo) ? 'linear-gradient(87deg,#2dce89 0,#2dcecc 100%)!important' : 'gray'}" (click)="updateStateRegion(element, row.cperiodo_trimestral)" mat-flat-button>
+                                                        <mat-icon *ngIf="!element.flag_activo">lock</mat-icon>
+                                                        <mat-icon *ngIf="element.flag_activo">lock_open_right</mat-icon>
+                                                    </button>
+                                                </td>
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="detailColumns"></tr>
+                                            <tr mat-row *matRowDef="let row; columns: detailColumns;"></tr>
+                                        </table>
+                                        </div>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <!-- Filas principales -->
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="element-row"></tr>
+                        
+
+                        <!-- Fila expandida -->
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
+
+                        <!-- Row shown when there is no matching data. -->
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" colspan="11">Sin data</td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+        <div class="col-12 col-lg-12 col-md-12 col-sm-12 col-xl-6">
+            <h3 class="text-center mt-3">Ejecución</h3>
+            <div>
+                <button *ngIf="listPeriodo.length != dataSource.data.length" mat-flat-button color="warn" style="width: 100px;" (click)="newTrimestre()">Nuevo
+                    <mat-icon>add_circle</mat-icon>
+                </button>
+                <form [formGroup]="firstFormGroup">
+                    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" multiTemplateDataRows>
+                        <ng-container matColumnDef="opcion">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Opcion</th>
+                            <td mat-cell *matCellDef="let row">
+                                <button mat-mini-fab color="warn" *ngIf="!firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" (click)="editPeriodo(row)">
+                                    <mat-icon>edit_square</mat-icon>
+                                </button>
+                                <button mat-mini-fab style="background: #0B737D;" *ngIf="firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" (click)="saveNewPeriodo(row)">
+                                    <mat-icon>task_alt</mat-icon>
+                                </button>
+                                <button mat-mini-fab style="background: #A01D1E;" *ngIf="firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" (click)="cancelPeriodo(row)">
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="trimestre">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Trimestre</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <div *ngIf="!firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">{{row.descripcion}}</div>
+                                <mat-select style="color: black;" [formControlName]="row.cperiodo_trimestral.toString()+'_trimestre'" *ngIf="firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">
+                                    <mat-option *ngFor="let item of listPeriodo" [value]="item.descripcion" style="color: black !important; background: white;">{{item.descripcion}}</mat-option>
+                                </mat-select>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="estado">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Estado</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <button [style]="{'background': (row.estado != 0) ? 'linear-gradient(87deg,#2dce89 0,#2dcecc 100%)!important' : 'gray'}" (click)="openEstadoTrimestre(row)" *ngIf="!firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value" mat-flat-button>
+                                    <mat-icon *ngIf="row.estado === 0">lock</mat-icon>
+                                    <mat-icon *ngIf="row.estado !== 0">lock_open_right</mat-icon>
+                                    {{row.estado === 0 ? 'Cerrado' : 'Abierto'}}
+                                </button>
+                            </td> 
+                        </ng-container>
+
+                        <ng-container matColumnDef="secuencia">
+                            <th mat-header-cell *matHeaderCellDef class="header-style">Secuencia</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <div *ngIf="!firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">{{row.secuencia}}</div>
+                                <mat-form-field appearance="fill" *ngIf="firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value">
+                                    <mat-label>secuencia</mat-label>
+                                    <input matInput [formControlName]="row.cperiodo_trimestral.toString()+'_secuencia'" placeholder="Secuencia">
+                                </mat-form-field>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="detalle">
+                        <th mat-header-cell *matHeaderCellDef class="header-style">Detalle</th>
+                        <td mat-cell *matCellDef="let row">
+                            <button *ngIf="!firstFormGroup.get(row.cperiodo_trimestral.toString()+'_edit').value"  mat-icon-button (click)="toggleRow(row)">
+                            <mat-icon>
+                                {{ expandedElement === row ? 'remove' : 'add' }}
+                            </mat-icon>
+                            </button>
+                        </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                            <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length">
+                                <div *ngIf="expandedElement === row " style="padding: 10px; background: #f5f5f5;">
+                                    
+                                    <div style="display: flex">
+                                        <!-- Tabla anidada 2-->
+                                        <table mat-table [dataSource]="row.region" class="mat-elevation-z1" style="width: 100%; background: white;">
+                                            
+                                            <!-- Columna Región -->
+                                            <ng-container matColumnDef="dre">
+                                            <th mat-header-cell *matHeaderCellDef class="header-style">Región</th>
+                                            <td mat-cell *matCellDef="let element">{{ element.dre }}</td>
+                                            </ng-container>
+
+                                            <!-- Columna Estado -->
+                                            <ng-container matColumnDef="flag_activo">
+                                            <th mat-header-cell *matHeaderCellDef class="header-style">Estado</th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <button [style]="{'background': (element.flag_activo) ? 'linear-gradient(87deg,#2dce89 0,#2dcecc 100%)!important' : 'gray'}" (click)="updateStateRegion(element, row.cperiodo_trimestral)" mat-flat-button>
+                                            <mat-icon *ngIf="!element.flag_activo">lock</mat-icon>
+                                            <mat-icon *ngIf="element.flag_activo">lock_open_right</mat-icon>
+                                        </button>
+                                            </td>
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="detailColumns"></tr>
+                                            <tr mat-row *matRowDef="let row; columns: detailColumns;"></tr>
+                                        </table>
+                                        </div>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <!-- Filas principales -->
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="element-row"></tr>
+                        
+
+                        <!-- Fila expandida -->
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
+
+                        <!-- Row shown when there is no matching data. -->
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" colspan="11">Sin data</td>
+                        </tr>
+                    </table>
+
+
+
+                </form>
+            </div>
+
+        </div>
+
+        
+    </div>
+</div>

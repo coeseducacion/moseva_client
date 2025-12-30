@@ -1,0 +1,177 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{cformulario}}">Revision Metas Fisicas</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-sm-2">
+            <mat-form-field appearance="fill" style="color: black;">
+                <mat-label style="color: black;">Periodo</mat-label>
+                <mat-select [(value)]="selectedAnio" (selectionChange)="cargarListaCotejo(selectedAnio)" name="food" style="color: black;">
+                    <mat-option *ngFor="let anio of anios" [value]="anio.periodo" style="color: black !important; background: white;">
+                        {{anio.periodo}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-3 col-md-3" *ngIf="selectedAnio != ''">
+            <mat-form-field appearance="fill" style="color: black;" class="w-100">
+                <mat-label style="color: black;">Lista de Cotejo</mat-label>
+                <mat-select [(value)]="selectedEncuesta" name="food" style="color: black;">
+                    <mat-option *ngFor="let item of listCotejo" [value]="item.cencuesta" style="color: black !important; background: white;">
+                        {{item.titulo}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+            <mat-form-field appearance="fill" style="color: black;" *ngIf="selectedEncuesta != 0">
+                <mat-label style="color: black;">Dre</mat-label>
+                <mat-select [(value)]="selectedRegion" (selectionChange)="changeRegion($event)" name="food" style="color: black;">
+                    <mat-option *ngFor="let region of regiones" [value]="region.cdre" style="color: black !important; background: white;">
+                        {{region.dre}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" [disabled]="selectedEncuesta === 0 || selectedRegion === 0" (click)="cargarReporte()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <mat-accordion class="example-headers-align" multi>
+            <mat-expansion-panel [expanded]="step == 0" (opened)="setStep(0)">
+                <mat-expansion-panel-header style="background: cadetblue;">
+                    <mat-panel-title style="color: white;">
+                        <mat-icon>web</mat-icon>
+                    </mat-panel-title>
+                    <mat-panel-description style="color: white;">
+                        {{ textRegion }}
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <div *ngFor="let item of listPregunta" class="container">
+                    <div class="row" *ngIf="item.tipo === 1">
+                        <div class="col-lg-12 col-md-12 col-sm-12">{{item.pregunta}}</div>
+                    </div>
+                    <div class="row" *ngIf="item.tipo === 2">
+                        <div class="col-lg-3 col-md-3 col-sm-3" style="background: rgba(231,152,78,0.5); padding: 15px;color: darkslateblue; font-weight: bold;">{{item.numero}}</div>
+                        <div class="col-lg-9 col-md-9 col-sm-9" style="background: rgba(143,214,180,0.4); padding: 15px; color: darkslateblue; font-weight: bold">{{item.pregunta}}</div>
+                        <div class="col-lg-12 col-md-12 col-sm-12" *ngIf="item.condicion != ''" style="background: lightcoral; color: white;">{{item.condicion}}</div>
+                    </div>
+                    <mat-card *ngIf="item.tipo == 3">
+                        <mat-card-content>
+                            <div class="row">
+                                <mat-grid-list style="min-height: 45px;" rowHeight="45px" cols="4">
+                                    <mat-grid-tile colspan="4">{{item.numero + "-" + item.pregunta}}</mat-grid-tile>
+                                </mat-grid-list>
+                                <div *ngFor="let respt of listRespuesta | filterCotejo : item.cpregunta : listRespuesta; let i = index">
+                                    <mat-grid-list style="min-height: 45px;" rowHeight="45px" cols="4">
+                                        <mat-grid-tile class="bgalter" [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'radio'">
+                                            <mat-radio-group [name]="'radio_'+respt.cpregunta.toString()">
+                                                <mat-radio-button disabled="true" [value]="respt.calternativa" [checked]="respt.calternativa === respt.calternativa_respuesta"><label style="color: white;">{{respt.alternativa_descripcion}}</label></mat-radio-button>
+                                            </mat-radio-group>
+                                        </mat-grid-tile>
+                                        <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'checkbox'">
+                                            <section>
+                                                <mat-checkbox [value]="respt.calternativa" color="warn" disabled="true" [checked]="respt.calternativa === respt.calternativa_respuesta"></mat-checkbox>
+                                            </section>
+                                        </mat-grid-tile>
+                                        <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'text'">
+                                            <mat-form-field appearance="fill" *ngIf="respt.calternativa_dependencia == -1" class="w-100">
+                                                <mat-label>{{respt.alternativa_descripcion}}</mat-label>
+                                                <input matInput [placeholder]="respt.placeholder" disabled="true" [value]="respt.respuesta">
+                                            </mat-form-field>
+                                            <mat-form-field appearance="fill" *ngIf="respt.calternativa_dependencia !== -1" class="w-100">
+                                                <mat-label>{{respt.alternativa_descripcion}}</mat-label>
+                                                <input matInput [placeholder]="respt.placeholder" disabled="true" [value]="respt.respuesta">
+                                            </mat-form-field>
+                                        </mat-grid-tile>
+                                        <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'date'">
+                                            <mat-form-field style="width: 85px;">
+                                                <input matInput [matDatepicker]="ii" disabled="true" [value]="respt.respuesta" placeholder="Selec. Año" style="color: black;">
+                                                <mat-datepicker-toggle matSuffix [for]="ii" style="color:#bd081c"></mat-datepicker-toggle>
+                                                <mat-datepicker touchUi #ii style="color:#bd081c"></mat-datepicker>
+                                            </mat-form-field>
+                                        </mat-grid-tile>
+                                        <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alternativa === 'file'">
+                                            <a mat-flat-button color="warn" *ngIf="respt.respuesta !== '' && respt.alternativa_descripcion.toUpperCase() =='PDF'" style="background: crimson;margin-left: 5px;" [href]="'/'+respt.respuesta" target="_blank">
+                                                <mat-icon>picture_as_pdf</mat-icon>
+                                            </a>
+                                            <a mat-flat-button color="warn" *ngIf="respt.respuesta !== '' && respt.alternativa_descripcion.toUpperCase() =='EXCEL'" style="background: darkgreen;margin-left: 5px;" [href]="'/'+respt.respuesta" target="_blank">
+                                                <mat-icon>grid_on</mat-icon>
+                                            </a>
+                                        </mat-grid-tile>
+                                        <div *ngIf="respt.flag_alt_extra">
+                                            <mat-grid-tile class="bgalter" [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'radio' && respt.calternativa_respuesta == respt.calternativa">
+                                                <mat-radio-group [name]="'radio_extra_'+respt.cpregunta.toString()">
+                                                    <mat-radio-button [value]="respt.calternativa" disabled="true" [checked]="respt.calternativa === respt.calternativa_respuesta"><label style="color: white;">{{respt.alternativa_descripcion}}</label></mat-radio-button>
+                                                </mat-radio-group>
+                                            </mat-grid-tile>
+                                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'checkbox' && respt.calternativa_respuesta == respt.calternativa">
+                                                <section>
+                                                    <mat-checkbox [value]="respt.calternativa" color="warn" disabled="true" [checked]="respt.calternativa === respt.calternativa_respuesta"></mat-checkbox>
+                                                </section>
+                                            </mat-grid-tile>
+                                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'text' && respt.calternativa_respuesta == respt.calternativa">
+                                                <mat-form-field appearance="fill" class="w-100">
+                                                    <mat-label>{{respt.alternativa_descripcion}}</mat-label>
+                                                    <input matInput [placeholder]="respt.placeholder">
+                                                </mat-form-field>
+                                            </mat-grid-tile>
+                                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'date' && respt.calternativa_respuesta == respt.calternativa">
+                                                <mat-form-field style="width: 85px;">
+                                                    <input matInput [matDatepicker]="ii" [value]="respt.respuesta_extra" disabled="true" placeholder="Selec. Año" style="color: black;">
+                                                    <mat-datepicker-toggle matSuffix [for]="ii" style="color:#bd081c"></mat-datepicker-toggle>
+                                                    <mat-datepicker touchUi #ii style="color:#bd081c"></mat-datepicker>
+                                                </mat-form-field>
+                                            </mat-grid-tile>
+                                            <mat-grid-tile [colspan]="respt.colspan" *ngIf="respt.tipo_alt_extra === 'file' && respt.calternativa_respuesta == respt.calternativa">
+                                                <a mat-flat-button color="warn" *ngIf="respt.respuesta_extra !== '' && respt.alt_extra_descripcion.toUpperCase() =='PDF'" style="background: crimson;margin-left: 5px;" [href]="'/'+respt.respuesta_extra" target="_blank">
+                                                    <mat-icon>picture_as_pdf</mat-icon>
+                                                </a>
+                                                <a mat-flat-button color="warn" *ngIf="respt.respuesta_extra !== '' && respt.alt_extra_descripcion.toUpperCase() =='EXCEL'" style="background: darkgreen;margin-left: 5px;" [href]="'/'+respt.respuesta_extra" target="_blank">
+                                                    <mat-icon>grid_on</mat-icon>
+                                                </a>
+                                            </mat-grid-tile>
+                                        </div>
+                                        <div *ngIf="respt.calternativa_dependencia == -1">
+                                            <mat-grid-tile colspan="4" *ngFor="let f of arrayCampania;let i = index">
+                                                <mat-form-field appearance="fill" class="w-100">
+                                                    <mat-label>Denominación de campaña comunicacional</mat-label>
+                                                    <input matInput placeholder="Denominación" disabled="true" [value]="f.denominacion">
+                                                </mat-form-field>
+                                            </mat-grid-tile>
+                                        </div>
+                                    </mat-grid-list>
+                                    <mat-grid-list *ngIf="respt.calternativa_dependencia == -1" style="min-height: 45px;" rowHeight="45px" [cols]="1++arrayCampania.length">
+                                        <mat-grid-tile [colspan]="1++arrayCampania.length">Estrategias a desarrollar según su campaña comunicacional</mat-grid-tile>
+                                        <mat-grid-tile></mat-grid-tile>
+                                        <mat-grid-tile style="background: darkslateblue; color: white;" *ngFor="let f of arrayCampania;">
+                                            {{f.denominacion}}
+                                        </mat-grid-tile>
+                                        <div *ngFor="let item of arrayEstrategias">
+                                            <mat-grid-tile>{{item.descripcion}}</mat-grid-tile>
+                                            <mat-grid-tile *ngFor="let f of arrayCampania;let i = index">
+                                                <section>
+                                                    <mat-checkbox disabled="true" [checked]="validEstrategia(item.codigo,f.denominacion)" color="warn"></mat-checkbox>
+                                                </section>
+                                            </mat-grid-tile>
+                                        </div>
+                                    </mat-grid-list>
+                                </div>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            </mat-expansion-panel>
+
+        </mat-accordion>
+    </div>
+</div>

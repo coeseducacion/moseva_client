@@ -1,0 +1,20 @@
+:host {
+    width: 100%;
+
+    /* Variables de Estado (Colores modernos y semánticos) */
+    --status-sin-inicio: #EF5350; /* Rojo */
+    --status-pendiente: #FFB300; /* Naranja/Ámbar */
+    --status-pend-aprob: #42A5F5; /* Azul Claro */
+    --status-culminado: #66BB6A; /* Verde */
+    --c-info-button: #00bcd4; /* Cyan para Editar */
+    --c-email-button: #673AB7; /* Morado para Correo */
+}
+
+.form-field {
+    width: 100%;
+}
+
+.status-sin-inicio { background: var(--status-sin-inicio); }
+.status-pendiente { background: var(--status-pendiente); }
+.status-pend-aprob { background: var(--status-pend-aprob); }
+.status-culminado { background: var(--status-culminado); }

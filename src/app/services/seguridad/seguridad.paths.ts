@@ -1,0 +1,15 @@
+export enum SeguridadPaths {
+    ListIesPorDispositivo = 'Seguridad/ListIeDispositivos',
+    ListIeAprobacionActa = 'Seguridad/ListIeAprobacionActa',
+    SaveActaDispositivo = 'Seguridad/SaveActaDispositivo',
+    DeleteActaDispositivo = 'Seguridad/DeleteActaDispositivo',
+    SavePlanoDispositivo = 'Seguridad/SavePlanoDispositivo',
+    DeletePlanoDispositivo = 'Seguridad/DeletePlanoDispositivo',
+    ExportActaDispositivo = 'Seguridad/ExportActaDispositivo',
+    ListObservacionesActa = 'Seguridad/ListObservacionesActa',
+    UpdateActaDispositivo = 'Seguridad/UpdateActaDispositivo',
+    ListDetalleActa = 'Seguridad/ListDetalleActa',
+    ListReporteAvanceDispositivos = 'Seguridad/listReporteAvanceDispositivos',
+    ListPlanosSubidos = 'Seguridad/ListIeAprobacionPlanos',
+    ListObservacionesPlano = 'Seguridad/ListObservacionesPlano',
+}

@@ -1,0 +1,42 @@
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<mat-card style="margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px;">home</mat-icon>
+        <div>
+            <a href="#/ficha-dashboard/{{cformulario}}">Dashboard</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container h-100">
+    <div class="row" *ngIf="!select_anio">
+        <div class="ag-format-container">
+            <div class="ag-courses_box">
+                <div class="ag-courses_item">
+                    <a href="#" (click)="viewDashboard($event)" class="ag-courses-item_link">
+                        <div class="ag-courses-item_bg"></div>
+                        <div class="ag-courses-item_title">
+                        FICHA DE ESTADO SITUACIONAL 2024
+                        <span class="ag-courses-item_date">
+                            RESULTADOS
+                        </span>
+                        </div>
+                        <div class="ag-courses-item_date-box">
+                        MODULO
+                        <span class="ag-courses-item_date">
+                            I Y II
+                        </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="select_anio">
+        <div class="mb-2">
+            <button style="float: right; margin-left: 5px;" mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row h-100" *ngIf="select_anio">
+        <div [innerHTML]="iframeHTML"></div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+mat-dialog-content {
+    background: white;
+}
+
+table {
+    width: 100%;
+    background: white !important;
+}
+
+td {
+    color: black;
+}
+
+th.mat-header-cell,
+td.mat-cell,
+td.mat-footer-cell {
+    padding: 0px 24px;
+    border-bottom: 1px silver solid;
+}
+.border-double {
+    border: 2px solid;
+    outline: 2px solid;
+    outline-offset: 1px;
+  }

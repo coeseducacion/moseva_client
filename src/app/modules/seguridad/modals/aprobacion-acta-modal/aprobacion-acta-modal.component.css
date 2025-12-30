@@ -1,0 +1,58 @@
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+  .mat-input-element {
+    /* Color del texto que se escribe */
+    color: #212121; /* Un negro no tan puro, más suave */
+    
+    /* Color del cursor parpadeante */
+    caret-color: #0B737D; /* Usa un color de tu tema, como el primario */
+  }
+}
+mat-dialog-content {
+    background: white;
+}
+
+mat-grid-tile {
+    color: black;
+}
+h2[mat-dialog-title] {
+  padding: 20px 24px;
+  margin: 0;
+  border-bottom: 1px solid #e0e0e0; /* Línea sutil para separar el header */
+  font-weight: 500;
+}
+
+/* Contenedor principal del contenido */
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Aumentamos el espacio entre elementos */
+  padding: 24px; /* Buen espaciado interno */
+  min-height: 150px; /* Evita que el diálogo se encoja demasiado */
+}
+
+/* Asegura que los campos de formulario ocupen todo el ancho */
+.mat-form-field {
+  width: 100%;
+}
+
+/* Acciones del diálogo (botones) */
+mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end; /* Alinea los botones a la derecha */
+  gap: 8px;
+  padding: 16px 24px;
+  margin: 0;
+  border-top: 1px solid #e0e0e0; /* Línea sutil para separar el footer */
+}
+
+/* Espacio entre el ícono y el texto en el botón */
+mat-dialog-actions button mat-icon {
+  margin-right: 8px;
+}
+.aprobacion-acta-dialog-container .mat-dialog-container {
+  
+  /* Añadimos otros toques de diseño moderno */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 5px 10px rgba(0, 0, 0, 0.05);
+  padding: 0; /* Quitamos el padding por defecto para tener control total */
+}

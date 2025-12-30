@@ -1,0 +1,67 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}/campania-metas-fisicas/{{cmap}}">Seguridad Funcional</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <mat-grid-list cols="3" rowHeight="60px">
+        <mat-grid-tile rowspan="2" style="background: #bd081c; color: white;">NRO</mat-grid-tile>
+        <mat-grid-tile rowspan="2" style="background: #bd081c; color: white;">DRE /UGEL</mat-grid-tile>
+        <!-- <mat-grid-tile style="background: #bd081c; color: white;">ESTADO DE LAS COMPRAS</mat-grid-tile>
+        <mat-grid-tile style="background: #bd081c; color: white;">ESTADO DE LA INSTALACIÓN <br> EN LOS LL.EE.</mat-grid-tile> -->
+        <mat-grid-tile rowspan="2" style="background: rgba(52,152,219,0.88); color: white;">PROGRAMADO ANUAL</mat-grid-tile>
+        <!-- <mat-grid-tile style="background: #bd081c; color: white;text-align: center;">SIN INICIO / <br> EN PROCESO / <br> FINALIZADO</mat-grid-tile>
+        <mat-grid-tile style="background: #bd081c; color: white;text-align: center;">SIN INICIO / <br> EN PROCESO / <br> FINALIZADO</mat-grid-tile> -->
+        <form [formGroup]="dispoFormGroup">
+            <div *ngFor="let item of tableDispositivos; let i = index">
+                <mat-grid-tile>{{i+1}}</mat-grid-tile>
+                <mat-grid-tile>{{item.ugel}}</mat-grid-tile>
+                <!-- <mat-grid-tile>
+                    <mat-form-field appearance="fill" style="color: black;">
+                        <mat-select name="food" style="color: black;" [formControlName]="item.dispositivoid.toString()+'_'+item.cugel.toString()+'_compra'">
+                            <mat-option value="NOPROGRAMADO" style="color: black !important; background: white;">NO PROGRAMADO</mat-option>
+                            <mat-option value="SININICIO" style="color: black !important; background: white;">SIN INICIO</mat-option>
+                            <mat-option value="ENPROCESO" style="color: black !important; background: white;">EN PROCESO</mat-option>
+                            <mat-option value="FINALIZADO" style="color: black !important; background: white;">FINALIZADO</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </mat-grid-tile>
+                <mat-grid-tile>
+                    <mat-form-field appearance="fill" style="color: black;">
+                        <mat-select name="food" style="color: black;" [formControlName]="item.dispositivoid.toString()+'_'+item.cugel.toString()+'_instal'">
+                            <mat-option value="NOPROGRAMADO" style="color: black !important; background: white;">NO PROGRAMADO</mat-option>
+                            <mat-option value="SININICIO" style="color: black !important; background: white;">SIN INICIO</mat-option>
+                            <mat-option value="ENPROCESO" style="color: black !important; background: white;">EN PROCESO</mat-option>
+                            <mat-option value="FINALIZADO" style="color: black !important; background: white;">FINALIZADO</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </mat-grid-tile> -->
+                <mat-grid-tile>
+                    <mat-form-field appearance="fill" style="width: 100px;">
+                        <mat-label style="color: rgba(52,152,219,0.88);">Numero</mat-label>
+                        <input matInput readonly class="text-center" [formControlName]="item.dispositivoid.toString()+'_'+item.cugel.toString()+'_program'">
+                    </mat-form-field>
+                </mat-grid-tile>
+            </div>
+        </form>
+    </mat-grid-list>
+    <!-- <div class="button-flotante">
+        <button mat-fab color="warn" (click)="saveDatosProg()">
+            <mat-icon>save_as</mat-icon>
+        </button>
+    </div> -->
+</div>

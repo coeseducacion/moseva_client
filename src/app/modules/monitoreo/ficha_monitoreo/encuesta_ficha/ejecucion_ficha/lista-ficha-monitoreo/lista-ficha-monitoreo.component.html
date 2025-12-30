@@ -1,0 +1,67 @@
+<div class="breadcrumb">
+  <mat-icon>home</mat-icon>
+  <a [routerLink]="['/lista-ficha-monitoreo', cformulario]">Registro Ficha</a>
+</div>
+
+<div class="main-container mat-typography">
+
+    <!-- Leyenda -->
+    <div class="status-legend">
+        <span class="legend-item"><span class="dot closed"></span> Cerrado</span>
+        <span class="legend-item"><span class="dot open"></span> Abierto</span>
+    </div>
+
+    <div class="main-spinner-container" *ngIf="loading">
+        <!-- Usaremos un spinner de tamaño moderado aquí -->
+        <mat-spinner diameter="50" color="primary"></mat-spinner>
+    </div>
+
+    <div class="row" *ngIf="!loading">
+        <div *ngFor="let item of listFichas" class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            
+            <!-- Aplicamos clases dinámicas para el color -->
+            <mat-card class="modern-card" [ngClass]="item.estado == 1 ? 'card-open' : 'card-closed'">
+                
+                <!-- Banda de color lateral (hecha con CSS ::before) -->
+                
+                <mat-card-header>
+                    <mat-card-title>{{ item.titulo }}</mat-card-title>
+                    <mat-card-subtitle>{{ item.periodo }}</mat-card-subtitle>
+                </mat-card-header>
+
+                <mat-card-content class="content-center">
+                    
+                    <!-- Contenedor del Spinner y Porcentaje -->
+                    <div class="spinner-wrapper">
+                        <!-- IMPORTANTE: strokeWidth y diameter definidos -->
+                        <mat-progress-spinner 
+                            class="custom-spinner"
+                            mode="determinate" 
+                            [strokeWidth]="8"
+                            [diameter]="100"
+                            [value]="(item.respondidas * 100) / (item.total == 0 ? 1 : item.total)">
+                        </mat-progress-spinner>
+                        
+                        <div class="percentage-text">
+                            {{ (item.respondidas * 100) / (item.total == 0 ? 1 : item.total) | number:'1.0-0' }}%
+                        </div>
+                    </div>
+
+                    <!-- Métricas secundarias -->
+                    <div class="metrics">
+                        <strong>{{ item.total }}</strong>
+                        <span>Fichas</span>
+                    </div>
+
+                </mat-card-content>
+
+                <mat-card-actions>
+                    <button mat-raised-button color="primary" (click)="openListInstituciones($event, item.cficha, item.estado)">
+                        INGRESAR
+                    </button>
+                </mat-card-actions>
+            </mat-card>
+
+        </div>
+    </div>
+</div>

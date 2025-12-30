@@ -1,0 +1,99 @@
+<mat-card class="breadcrumb-card">
+    <mat-card-content class="breadcrumb-content">
+        <mat-icon class="breadcrumb-icon">home</mat-icon>
+        <div class="breadcrumb-text">
+            <a class="breadcrumb-link" href="#/validacion-ficha-region/{{formularioId}}">Revision</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading"></mat-spinner>
+<div class="content-section" *ngIf="!loading">
+    <div class="filter-section">
+        <div class="filter-row">
+            <div class="filter-col">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Ficha</mat-label>
+                    <mat-select [(ngModel)]="selectFicha" (selectionChange)="listarUgelDocumentos()" style="color: black;">
+                        <mat-option *ngFor="let item of listFichas" [value]="item.cficha" style="color: black !important; background: white;">
+                            {{item.titulo}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="filter-col filter-action">
+                <button mat-raised-button color="primary" (click)="listarUgelDocumentos()" class="search-button">
+                    <mat-icon>search</mat-icon>
+                    <span class="button-text">Buscar</span>
+                </button>
+            </div>
+        </div>        
+    </div>
+</div>
+<div class="content-section" *ngIf="!loading">
+    <!-- Búsqueda -->
+    <div class="search-section">
+        <div class="search-container">
+            <i class="material-icons search-icon">search</i>
+            <input 
+                type="text" 
+                (keyup)="applyFilter($event)" 
+                placeholder="Buscar por UGEL..." 
+                autocomplete="off" 
+                #input
+                class="search-input">
+            <div class="search-info">
+                {{dataSource?.filteredData?.length || 0}} resultados encontrados
+            </div>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+                <ng-container matColumnDef="ugel">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">UGEL</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.ugel }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="culminados">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">N° FICHA CULMINADA</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.cant_culminados }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="verificados">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">N° FICHA IE VERIFICADO</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.cant_verificados }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="avance">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">AVANCE</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.porcentaje_avance }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="opcionedit">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">VER</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">
+                        <button mat-mini-fab color="primary" style="background: #0056AC;" (click)="verDocumentos($event, row)" matTooltip="Ver documentos">
+                            <mat-icon>manage_search</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <!-- Header row -->
+                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+
+                <!-- Data rows -->
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <!-- Empty state -->
+                <tr class="empty-row" *matNoDataRow>
+                    <td colspan="5" class="empty-state">
+                        <i class="material-icons empty-icon">search_off</i>
+                        <div class="empty-text">No se encontraron resultados {{input.value !== "" ? " para " + '"' + input.value + '"' : ''}}</div>
+                        <div class="empty-subtext" *ngIf="input.value !== ''">Intente con otros términos de búsqueda</div>
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>APROBACION DE PLANO</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <mat-grid-list cols="4" rowHeight="60px">
+        <mat-grid-tile>Estado:</mat-grid-tile>
+        <mat-grid-tile>
+            <mat-select name="estado" [formControl]="estadoComentario" style="color: black;">
+                <mat-option value="O" style="color: black !important; background: white;">Observar</mat-option>
+                <mat-option value="A" style="color: black !important; background: white;">Validar</mat-option>
+            </mat-select>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="2"></mat-grid-tile>
+    </mat-grid-list>
+    <mat-grid-list cols="4">
+        <mat-grid-tile *ngIf="estadoComentario.value == 'O'">Observación:</mat-grid-tile>
+        <mat-grid-tile colspan="3" *ngIf="estadoComentario.value == 'O'">
+            <mat-form-field appearance="fill" class="w-100">
+                <textarea [(ngModel)]="observacion" class="w-100" rows="8" matInput></textarea>
+            </mat-form-field>
+        </mat-grid-tile>
+    </mat-grid-list>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" (click)="saveAprobacionPlano()" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

@@ -1,0 +1,350 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="/metas-fisicas/{{formularioId}}/detalle-metas-fisicas/{{cmeta}}">Detalle Actividades</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <mat-tab-group color="primary" backgroundColor="primary" (selectedTabChange)="changePlan($event)">
+        <mat-tab label="cogirede" selected>
+            <ng-template mat-tab-label>
+                <mat-icon class="example-tab-icon">app_registration</mat-icon>
+                Cogirede
+            </ng-template>
+            <mat-grid-list cols="7" rowHeight="50px" *ngIf="arrayUgelCogirede.length > 0">
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">DRE /UGEL</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">N° RESOLUCIÓN</mat-grid-tile>
+                <mat-grid-tile colspan="2" style="background: brown; color: white;">VIGENCIA</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">DOCUMENTO</mat-grid-tile>
+                <mat-grid-tile colspan="2" style="background: brown; color: white;">N° COGIREDE CON RD</mat-grid-tile>
+                <mat-grid-tile style="background: brown; color: white;">FECHA INICIO</mat-grid-tile>
+                <mat-grid-tile style="background: brown; color: white;">FECHA FIN</mat-grid-tile>
+                <mat-grid-tile style="background: rgba(52,152,219,0.88); color: white;">PROGRAMADO ANUAL</mat-grid-tile>
+                <mat-grid-tile style="background: #64B83F; color: white;">EJECUCIÓN {{titlePeriodo}}</mat-grid-tile>
+                <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;left:50%"></mat-spinner>
+                <form [formGroup]="cogiredeFormGroup" method="post" enctype="multipart/form-data">
+                    <div *ngFor="let item of arrayUgelCogirede; let y = index">
+                        <mat-grid-tile>{{item.ugel}}</mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: brown;">N° RD</mat-label>
+                                <input matInput [value]="item.nro_resolucion" class="text-center" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" [formControlName]="item.metasaccioncogiredeid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_nro'">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field style="width: 85px;">
+                                <input matInput [matDatepicker]="yyy" readonly="true" [max]="yy" (click)="yyy?.open()" [value]="item.vigencia_inicio" placeholder="Fecha Inicio" style="color: black;" [formControlName]="item.metasaccioncogiredeid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_ini'">
+                                <mat-datepicker-toggle matSuffix [for]="yyy" style="color:brown"></mat-datepicker-toggle>
+                                <mat-datepicker touchUi #yyy style="color:brown"></mat-datepicker>
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field style="width: 85px;">
+                                <input matInput [matDatepicker]="yy" readonly="true" [min]="y" [value]="item.vigencia_fin" (click)="yy?.open()" placeholder="Fecha Fin" style="color: black;" [formControlName]="item.metasaccioncogiredeid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_fin'">
+                                <mat-datepicker-toggle matSuffix [for]="yy" style="color:brown"></mat-datepicker-toggle>
+                                <mat-datepicker touchUi #yy style="color:brown"></mat-datepicker>
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <button mat-icon-button style="color:green" *ngIf="item.archivo === '' || item.archivo === null" (click)="ii.click()">
+                                <mat-icon>open_in_new</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" *ngIf="item.archivo !== '' && item.archivo !== null" (click)="deleteFileCogirede(item.ugelid,item.metasaccioncogiredeid, item.metasaccionid)">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" *ngIf="item.metasaccioncogiredeid !== 0 && item.archivo !== '' && item.archivo !== null">
+                                <a [href]="sanitize(item.archivo)" class="linkStyle" target="_blank"></a>
+                                <mat-icon>picture_as_pdf</mat-icon>
+                              </button>
+                            <input hidden #ii (change)="onFileSelectedCogirede($event,item.metasaccioncogiredeid.toString(),item.metasaccionid.toString(),item.ugelid.toString())" multiple type="file">
+                            <input hidden matInput [value]="item.archivo" [formControlName]="item.metasaccioncogiredeid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_file'">
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: rgba(52,152,219,0.88);">Numero</mat-label>
+                                <input matInput value="1" readonly="true" class="text-center">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: #64B83F;">Numero</mat-label>
+                                <input matInput [value]="item.archivo !== '' && item.archivo !== null ? '1' : '0'" readonly="true" class="text-center">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                    </div>
+                </form>
+            </mat-grid-list>
+            <div class="button-flotante">
+                <button mat-fab color="warn" (click)="saveCogirede()">
+                    <mat-icon>save_as</mat-icon>
+                </button>
+            </div>
+        </mat-tab>
+
+        <mat-tab label="pgrd">
+            <ng-template mat-tab-label>
+                <mat-icon class="example-tab-icon">app_registration</mat-icon>
+                PGRD
+            </ng-template>
+            <mat-grid-list cols="7" rowHeight="50px" *ngIf="arrayUgelPgrd.length > 0">
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">DRE /UGEL</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">N° RESOLUCIÓN</mat-grid-tile>
+                <mat-grid-tile colspan="2" style="background: brown; color: white;">VIGENCIA</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">DOCUMENTO</mat-grid-tile>
+                <mat-grid-tile colspan="2" style="background: brown; color: white;">N° PGRD CON RD</mat-grid-tile>
+                <mat-grid-tile style="background: brown; color: white;">FECHA INICIO</mat-grid-tile>
+                <mat-grid-tile style="background: brown; color: white;">FECHA FIN</mat-grid-tile>
+                <mat-grid-tile style="background: rgba(52,152,219,0.88); color: white;">PROGRAMADO ANUAL</mat-grid-tile>
+                <mat-grid-tile style="background: #64B83F; color: white;">EJECUCIÓN {{titlePeriodo}}</mat-grid-tile>
+                <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;left:50%"></mat-spinner>
+                <form [formGroup]="pgrdFormGroup" enctype="multipart/form-data">
+                    <div *ngFor="let item of arrayUgelPgrd; let y = index">
+                        <mat-grid-tile>{{item.ugel}}</mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: brown;">N° RD</mat-label>
+                                <input matInput [value]="item.nro_resolucion" class="text-center" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" [formControlName]="item.metasaccionpgrdid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_nro'">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field style="width: 85px;">
+                                <input matInput [matDatepicker]="pickerPgrd" readonly="true" [max]="pickerfinCogirede" (click)="pickerPgrd?.open()" [value]="item.vigencia_inicio" placeholder="Fecha Inicio" style="color: black;" [formControlName]="item.metasaccionpgrdid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_ini'">
+                                <mat-datepicker-toggle matSuffix [for]="pickerPgrd" style="color:brown"></mat-datepicker-toggle>
+                                <mat-datepicker touchUi #pickerPgrd style="color:brown"></mat-datepicker>
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field style="width: 85px;">
+                                <input matInput [matDatepicker]="pickerfinCogirede" readonly="true" [min]="pickerPgrd" [value]="item.vigencia_fin" (click)="pickerfinCogirede?.open()" placeholder="Fecha Fin" style="color: black;" [formControlName]="item.metasaccionpgrdid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_fin'">
+                                <mat-datepicker-toggle matSuffix [for]="pickerfinCogirede" style="color:brown"></mat-datepicker-toggle>
+                                <mat-datepicker touchUi #pickerfinCogirede style="color:brown"></mat-datepicker>
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <button mat-icon-button style="color:green" *ngIf="item.archivo === '' || item.archivo === null " (click)="ii.click()">
+                                <mat-icon>open_in_new</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" *ngIf="item.archivo !== '' && item.archivo !== null " (click)="deleteFilePgrd(item.ugelid, item.metasaccionpgrdid, item.metasaccionid)">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" *ngIf="item.metasaccionpgrdid !== 0 && item.archivo !== '' && item.archivo !== null">
+                                <a [href]="sanitize(item.archivo)" class="linkStyle" target="_blank"></a>
+                                <mat-icon>picture_as_pdf</mat-icon>
+                              </button>
+                            <input hidden #ii (change)="onFileSelectedPgrd($event,item.metasaccionpgrdid.toString(),item.metasaccionid.toString(),item.ugelid.toString())" multiple type="file">
+                            <input hidden matInput [value]="item.archivo" [formControlName]="item.metasaccionpgrdid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_file'">
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: rgba(52,152,219,0.88);">Numero</mat-label>
+                                <input matInput value="1" readonly="true" class="text-center">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: #64B83F;">Numero</mat-label>
+                                <input matInput [value]="item.archivo !== '' && item.archivo !== null ? '1' : '0'" readonly="true" class="text-center">
+                            </mat-form-field>
+                        </mat-grid-tile>
+
+                    </div>
+                </form>
+            </mat-grid-list>
+            <div class="button-flotante">
+                <button mat-fab color="warn" (click)="savePgrd()">
+                    <mat-icon>save_as</mat-icon>
+                </button>
+            </div>
+        </mat-tab>
+
+        <mat-tab label="pc">
+            <ng-template mat-tab-label>
+                <mat-icon class="example-tab-icon">app_registration</mat-icon>
+                PC
+            </ng-template>
+            <div>
+                <mat-form-field appearance="fill" style="color: black;" class="me-2">
+                    <mat-select name="food" style="color: black;" [(value)]="selectedPeligro" (selectionChange)="selectPeligroChange($event)">
+                        <mat-option *ngFor="let item of arrayPeligros" [value]="item.codigo" [ngStyle]="{'color': 'black', 'background' : (!item.estado) ? 'gray' : 'white' }" [disabled]="!item.estado">{{item.descripcion}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <!-- <mat-form-field appearance="fill" style="color: black;">
+                    <mat-select name="food" style="color: black;" [(value)]="selectedUgel" (selectionChange)="selectUgelChange($event)">
+                        <mat-option *ngFor="let item of listUgelPorUsuario" [value]="item.codigo" style="background: white;color:black">{{item.descripcion}}</mat-option>
+                    </mat-select>
+                </mat-form-field> -->
+                <button mat-mini-fab color="accent" (click)="addPeligro()">
+                    <mat-icon>add</mat-icon>
+                  </button>
+            </div>
+            <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;left:50%"></mat-spinner>
+
+            <form [formGroup]="pcFormGroup" *ngIf="arrayUgelPc.length > 0" enctype="multipart/form-data">
+                <div *ngFor="let item of arrayUgelPc; let y = index">
+                    <mat-grid-list cols="7" rowHeight="50px" *ngIf="y == 0 || (y % listUgelPorUsuario.length) == 0">
+                        <mat-list>
+                            <mat-grid-tile colspan="7">PLAN DE CONTINGENCIA ANTE {{item.peligro.toUpperCase()}}</mat-grid-tile>
+                            <mat-grid-tile rowspan="2" style="background: brown; color: white;">DRE /UGEL</mat-grid-tile>
+                            <mat-grid-tile rowspan="2" style="background: brown; color: white;">N° RESOLUCIÓN</mat-grid-tile>
+                            <mat-grid-tile colspan="2" style="background: brown; color: white;">VIGENCIA</mat-grid-tile>
+                            <mat-grid-tile rowspan="2" style="background: brown; color: white;">DOCUMENTO</mat-grid-tile>
+                            <mat-grid-tile colspan="2" style="background: brown; color: white;">N° PC CON RD</mat-grid-tile>
+                            <mat-grid-tile style="background: brown; color: white;">FECHA INICIO</mat-grid-tile>
+                            <mat-grid-tile style="background: brown; color: white;">FECHA FIN</mat-grid-tile>
+                            <mat-grid-tile style="background: rgba(52,152,219,0.88); color: white;">PROGRAMADO ANUAL</mat-grid-tile>
+                            <mat-grid-tile style="background: #64B83F; color: white;">EJECUCIÓN {{titlePeriodo}}</mat-grid-tile>
+                        </mat-list>
+                    </mat-grid-list>
+                    <mat-grid-list cols="7" rowHeight="50px">
+                        <mat-list>
+                            <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;left:50%"></mat-spinner>
+                            <mat-grid-tile>{{item.ugel}}</mat-grid-tile>
+                            <mat-grid-tile>
+                                <mat-form-field appearance="fill" style="width: 100px;">
+                                    <mat-label style="color: brown;">N° RD</mat-label>
+                                    <input matInput [value]="item.nro_resolucion" class="text-center" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" [formControlName]="item.metasaccionpcid.toString()+'_'+item.metasaccionid.toString()+'_'+item.cpeligro.toString()+'_'+item.ugelid.toString()+'_nro'">
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile>
+                                <mat-form-field style="width: 85px;">
+                                    <input matInput [matDatepicker]="pickerPc" readonly="true" [max]="pickerfinCogirede" (click)="pickerPc?.open()" [value]="item.vigencia_inicio" placeholder="Fecha Inicio" style="color: black;" [formControlName]="item.metasaccionpcid.toString()+'_'+item.metasaccionid.toString()+'_'+item.cpeligro.toString()+'_'+item.ugelid.toString()+'_ini'">
+                                    <mat-datepicker-toggle matSuffix [for]="pickerPc" style="color:brown"></mat-datepicker-toggle>
+                                    <mat-datepicker touchUi #pickerPc style="color:brown"></mat-datepicker>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile>
+                                <mat-form-field style="width: 85px;">
+                                    <input matInput [matDatepicker]="pickerfinCogirede" readonly="true" [min]="pickerPc" [value]="item.vigencia_fin" (click)="pickerfinCogirede?.open()" placeholder="Fecha Fin" style="color: black;" [formControlName]="item.metasaccionpcid.toString()+'_'+item.metasaccionid.toString()+'_'+item.cpeligro.toString()+'_'+item.ugelid.toString()+'_fin'">
+                                    <mat-datepicker-toggle matSuffix [for]="pickerfinCogirede" style="color:brown"></mat-datepicker-toggle>
+                                    <mat-datepicker touchUi #pickerfinCogirede style="color:brown"></mat-datepicker>
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile>
+                                <button mat-icon-button style="color:green" *ngIf="item.archivo === '' || item.archivo === null" (click)="ii.click()">
+                                <mat-icon>open_in_new</mat-icon>
+                            </button>
+                                <button mat-icon-button color="warn" *ngIf="item.archivo !== '' && item.archivo !== null" (click)="deleteFilePc(item.ugelid, item.metasaccionpcid, item.metasaccionid, item.cpeligro)">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                                <button mat-icon-button color="warn" *ngIf="item.metasaccionpcid !== 0 && item.archivo !== '' && item.archivo !== null">
+                                <a [href]="sanitize(item.archivo)" class="linkStyle" target="_blank"></a>
+                                <mat-icon>picture_as_pdf</mat-icon>
+                              </button>
+                                <input hidden #ii (change)="onFileSelectedPc($event,item.metasaccionpcid.toString(),item.metasaccionid.toString(),item.ugelid.toString(),item.cpeligro)" multiple type="file">
+                                <input hidden matInput [value]="item.archivo" [formControlName]="item.metasaccionpcid.toString()+'_'+item.metasaccionid.toString()+'_'+item.cpeligro.toString()+'_'+item.ugelid.toString()+'_file'">
+                            </mat-grid-tile>
+                            <mat-grid-tile>
+                                <mat-form-field appearance="fill" style="width: 100px;">
+                                    <mat-label style="color: rgba(52,152,219,0.88);">Numero</mat-label>
+                                    <input matInput value="1" disabled="true" class="text-center">
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile>
+                                <mat-form-field appearance="fill" style="width: 100px;">
+                                    <mat-label style="color: #64B83F;">Numero</mat-label>
+                                    <input matInput [value]="item.archivo !== '' && item.archivo !== null ? '1' : '0'" disabled="true" class="text-center">
+                                </mat-form-field>
+                            </mat-grid-tile>
+                            <mat-grid-tile colspan="7" style="height: 5px !important;" *ngIf="y != 0 && ((y+1) % listUgelPorUsuario.length) == 0">
+                                <mat-divider class="w-100"></mat-divider>
+                            </mat-grid-tile>
+                        </mat-list>
+                    </mat-grid-list>
+                </div>
+            </form>
+
+            <div class="button-flotante">
+                <button mat-fab color="warn" (click)="savePC()">
+                    <mat-icon>save_as</mat-icon>
+                </button>
+            </div>
+        </mat-tab>
+        <mat-tab label="pco">
+            <ng-template mat-tab-label>
+                <mat-icon class="example-tab-icon">app_registration</mat-icon>
+                PCO
+            </ng-template>
+            <mat-grid-list cols="7" rowHeight="50px" *ngIf="arrayUgelPco.length > 0">
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">DRE /UGEL</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">N° RESOLUCIÓN</mat-grid-tile>
+                <mat-grid-tile colspan="2" style="background: brown; color: white;">VIGENCIA</mat-grid-tile>
+                <mat-grid-tile rowspan="2" style="background: brown; color: white;">DOCUMENTO</mat-grid-tile>
+                <mat-grid-tile colspan="2" style="background: brown; color: white;">N° PCO CON RD</mat-grid-tile>
+                <mat-grid-tile style="background: brown; color: white;">FECHA INICIO</mat-grid-tile>
+                <mat-grid-tile style="background: brown; color: white;">FECHA FIN</mat-grid-tile>
+                <mat-grid-tile style="background: rgba(52,152,219,0.88); color: white;">PROGRAMADO ANUAL</mat-grid-tile>
+                <mat-grid-tile style="background: #64B83F; color: white;">EJECUCIÓN {{titlePeriodo}}</mat-grid-tile>
+                <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;left:50%"></mat-spinner>
+                <form [formGroup]="pcoFormGroup" enctype="multipart/form-data">
+                    <div *ngFor="let item of arrayUgelPco; let y = index">
+                        <mat-grid-tile>{{item.ugel}}</mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: brown;">N° RD</mat-label>
+                                <input matInput [value]="item.nro_resolucion" class="text-center" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" [formControlName]="item.metasaccionpcoid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_nro'">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field style="width: 85px;">
+                                <input matInput [matDatepicker]="ii" readonly="true" [max]="i" (click)="ii?.open()" [value]="item.vigencia_inicio" placeholder="Fecha Inicio" style="color: black;" [formControlName]="item.metasaccionpcoid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_ini'">
+                                <mat-datepicker-toggle matSuffix [for]="ii" style="color:brown"></mat-datepicker-toggle>
+                                <mat-datepicker touchUi #ii style="color:brown"></mat-datepicker>
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field style="width: 85px;">
+                                <input matInput [matDatepicker]="i" readonly="true" [min]="ii" [value]="item.vigencia_fin" (click)="i?.open()" placeholder="Fecha Fin" style="color: black;" [formControlName]="item.metasaccionpcoid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_fin'">
+                                <mat-datepicker-toggle matSuffix [for]="i" style="color:brown"></mat-datepicker-toggle>
+                                <mat-datepicker touchUi #i style="color:brown"></mat-datepicker>
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <button mat-icon-button style="color:green" *ngIf="item.archivo === '' || item.archivo === null" (click)="iii.click()">
+                                <mat-icon>open_in_new</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" *ngIf="item.archivo !== '' && item.archivo !== null" (click)="deleteFilePco(item.ugelid, item.metasaccionpcoid, item.metasaccionid)">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" *ngIf="item.metasaccionpcoid !== 0 && item.archivo !== '' && item.archivo !== null">
+                                <a [href]="sanitize(item.archivo)" class="linkStyle" target="_blank"></a>
+                                <mat-icon>picture_as_pdf</mat-icon>
+                              </button>
+                            <input hidden #iii (change)="onFileSelectedPco($event,item.metasaccionpcoid.toString(),item.metasaccionid.toString(),item.ugelid.toString())" type="file">
+                            <input hidden matInput [value]="item.archivo" [formControlName]="item.metasaccionpcoid.toString()+'_'+item.metasaccionid.toString()+'_'+item.ugelid.toString()+'_file'">
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: rgba(52,152,219,0.88);">Numero</mat-label>
+                                <input matInput value="1" disabled="true" class="text-center">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                        <mat-grid-tile>
+                            <mat-form-field appearance="fill" style="width: 100px;">
+                                <mat-label style="color: #64B83F;">Numero</mat-label>
+                                <input matInput [value]="item.archivo !== '' && item.archivo !== null ? '1' : '0'" disabled="true" class="text-center">
+                            </mat-form-field>
+                        </mat-grid-tile>
+                    </div>
+                </form>
+            </mat-grid-list>
+            <div class="button-flotante">
+                <button mat-fab color="warn" (click)="savePco()">
+                    <mat-icon>save_as</mat-icon>
+                </button>
+            </div>
+        </mat-tab>
+
+    </mat-tab-group>
+</div>

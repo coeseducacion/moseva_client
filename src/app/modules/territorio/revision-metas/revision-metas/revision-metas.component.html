@@ -1,0 +1,325 @@
+<div class="report-container">
+    <mat-card class="breadcrumb-card">
+        <mat-card-content class="breadcrumb-content">
+            <mat-icon class="breadcrumb-icon">home</mat-icon>
+            <div>
+            <a href="#/metas-fisicas/{{cformulario}}" class="breadcrumb-link">GRD IGED</a>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    <mat-spinner class="spinner" *ngIf="loading" diameter="150"></mat-spinner>
+    <div class="content-section" *ngIf="!loading">
+        <div class="filter-section">
+            <div class="filter-row">
+                <div class="filter-col">
+                    <mat-form-field appearance="outline" class="full-width" *ngIf="!periodoSelect">
+                        <mat-label>Periodo</mat-label>
+                        <mat-select [(value)]="selectedAnio" (selectionChange)="cargarPeriodos(selectedAnio)" name="food" style="color: black;">
+                            <mat-option *ngFor="let anio of anios" [value]="anio.periodo" style="color: black !important; background: white;">
+                                {{anio.periodo}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="filter-col">
+                    <mat-form-field appearance="outline" class="full-width" *ngIf="!periodoSelect">
+                        <mat-label style="color: black;">Trimestre</mat-label>
+                        <mat-select [(value)]="selectedPeriodo" (selectionChange)="cargarTrimestre(selectedPeriodo)" style="color: black;">
+                            <mat-option *ngFor="let periodo of periodos" [value]="periodo.cperiodo_trimestre" style="color: black !important; background: white;">
+                                {{periodo.descripcion}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="filter-col">
+                    <mat-form-field appearance="outline" class="full-width" *ngIf="!periodoSelect">
+                        <mat-label style="color: black;">Dre</mat-label>
+                        <mat-select [(value)]="selectedRegion" (selectionChange)="cargarDre(selectedRegion)" style="color: black;">
+                            <mat-option *ngFor="let region of regiones" [value]="region.codigo" style="color: black !important; background: white;">
+                                {{region.descripcion}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="filter-col filter-action" *ngIf="!periodoSelect">
+                    <button mat-raised-button color="primary" (click)="cargarReporteTrimestral()" class="search-button">
+                        <mat-icon>search</mat-icon>
+                        <span class="button-text">Buscar</span>
+                    </button>
+                </div>
+                <div class="filter-col">
+                    <button mat-icon-button [matMenuTriggerFor]="menuInforme" aria-label="Example icon-button with a menu">
+                        <mat-icon>menu_open</mat-icon>
+                    </button>
+                    <mat-menu #menuInforme="matMenu">
+                        <button mat-menu-item [disabled]="selectedAnio === 0 && this.selectedRegion == 0" (click)="UpdateMEF()">
+                        <mat-icon>sync</mat-icon>
+                        <span>Sincronizar MEF</span>
+                        </button>
+                        <button mat-menu-item [disabled]="selectedAnio === 0" (click)="ExportFormacion()">
+                        <mat-icon>group</mat-icon>
+                        <span>Exportar Ejec. Formacion</span>
+                        </button>
+                        <button mat-menu-item [disabled]="selectedAnio === 0" (click)="ExportDispositivo()">
+                        <mat-icon>inventory_2</mat-icon>
+                        <span>Exportar Ejec. Dispositivos</span>
+                        </button>
+                        <button mat-menu-item [disabled]="selectedAnio === 0" (click)="SyncDispositivoAll()">
+                            <mat-icon>sync_alt</mat-icon>
+                            <span>Sincronizar Dispositivos</span>
+                        </button>
+                    </mat-menu>
+                </div>
+            </div>
+        </div>
+        <div class="content-section">
+            <div *ngFor="let item of listReportes; let y = index" class="report-item">
+                <mat-accordion class="report-accordion" multi>
+                    <mat-expansion-panel [expanded]="step == y" (opened)="setStep(y)" class="expansion-panel">
+                        <mat-expansion-panel-header class="panel-header">
+                            <mat-panel-title class="panel-title">
+                               <mat-icon class="panel-icon">library_add</mat-icon>
+                                {{item.dre}}
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+
+                        <!-- Versión mobile para actividades -->
+                        <div class="mobile-activities" *ngIf="isMobileView()">
+                            <div *ngFor="let actividad of item.arrayactividades" class="mobile-activity-card">
+                                <div class="mobile-card-header">
+                                <h4 class="mobile-meta">{{actividad.meta}}</h4>
+                                <p class="mobile-producto">{{actividad.producto}}</p>
+                                <p class="mobile-actividad">{{actividad.actividad}}</p>
+                                </div>
+                                
+                                <div class="mobile-card-content">
+                                <div class="mobile-data-row">
+                                    <span class="mobile-label">Programado Anual:</span>
+                                    <span class="mobile-value">{{actividad.programado_anual | number:'1.0-1'}}</span>
+                                </div>
+                                
+                                <div class="mobile-data-row" *ngIf="actividad.meta === 'METAS FISICAS'">
+                                    <button mat-stroked-button color="primary" class="full-width mobile-button"
+                                            (click)="editaProgramacion(actividad.metasperiodoid,actividad.metaavanceid,actividad.codigo, selectedRegion)">
+                                    Programación
+                                    </button>
+                                </div>
+                                
+                                <div class="mobile-preview-section" *ngIf="listTrimestresPreview.length > 0">
+                                    <h5 class="mobile-section-title">Ejecutado por Trimestre:</h5>
+                                    <div class="mobile-preview-grid">
+                                        <div *ngFor="let preview of item.arrayactividadesPreview | filterPreviewTrimestre : actividad" 
+                                            class="mobile-preview-item">
+                                            <span class="mobile-preview-label">{{preview.trimestre}}:</span>
+                                            <span class="mobile-preview-value">{{preview.ejecutado | number:'1.0-1'}}</span>
+                                            <button mat-stroked-button color="primary" class="full-width mobile-button"
+                                            (click)="editarEjecucionTrimestre(preview.metasperiodoid,preview.metaavanceid,selectedRegion,actividad.codigo, preview.trimestre)">
+                                                Ejecución
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mobile-data-row">
+                                    <span class="mobile-label">Ejecutado {{actividad.trimestre}}:</span>
+                                    <span class="mobile-value">{{actividad.ejecutado | number:'1.0-1'}}</span>
+                                </div>
+                                
+                                <div class="mobile-data-row highlight">
+                                    <span class="mobile-label">Ejecutado Anual:</span>
+                                    <span class="mobile-value">{{actividad.ejecutado_anual | number:'1.0-1'}}</span>
+                                </div>
+                                
+                                <div class="mobile-data-row percentage" [ngClass]="getPercentageClass(actividad)">
+                                    <span class="mobile-label">Porcentaje:</span>
+                                    <span class="mobile-value">
+                                    {{ actividad.programado_anual == 0 ? 0 : (actividad.ejecutado_anual*100) / actividad.programado_anual | number:'1.0-1'}}%
+                                    </span>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actividades -->
+                        <div *ngIf="!isMobileView()">
+                            <div *ngFor="let actividad of item.arrayactividades; let x = index" class="activity-container">
+                                <mat-grid-list [cols]="7+listTrimestresPreview.length" rowHeight="80px" class="activity-grid" *ngIf="x==0">
+                                    <mat-grid-tile rowspan="2" class="grid-header">META</mat-grid-tile>
+                                    <mat-grid-tile rowspan="2" class="grid-header">PRODUCTO</mat-grid-tile>
+                                    <mat-grid-tile rowspan="2" class="grid-header">ACTIVIDAD</mat-grid-tile>
+                                    <mat-grid-tile [colspan]="4+listTrimestresPreview.length" class="grid-header">{{actividad.meta}}</mat-grid-tile>
+                                    <mat-grid-tile class="grid-header text-center">PROGRAMADO ANUAL S/.<br> (1)</mat-grid-tile>
+                                    <mat-grid-tile *ngFor="let preview of listTrimestresPreview" class="grid-header text-center">
+                                    EJECUTADO S/. EN <br>{{preview}} <br> (2)
+                                    </mat-grid-tile>
+                                    <mat-grid-tile class="grid-header text-center">EJECUTADO S/. EN <br>{{actividad.trimestre}} <br> (2)</mat-grid-tile>
+                                    <mat-grid-tile class="grid-header text-center accent">EJECUTADO S/. ANUAL <br>AL {{actividad.trimestre}}<br> (3)</mat-grid-tile>
+                                    <mat-grid-tile class="grid-header text-center">EJECUTADO % ANUAL <br>AL {{actividad.trimestre}}<br> (3)/(1)</mat-grid-tile>
+                                </mat-grid-list>
+
+                                <mat-grid-list [cols]="7+listTrimestresPreview.length" rowHeight="100px" class="activity-data-grid">
+                                    <mat-grid-tile class="grid-cell text-truncate" [matTooltip]="actividad.meta">{{actividad.meta}}</mat-grid-tile>
+                                    <mat-grid-tile class="grid-cell text-truncate" [matTooltip]="actividad.producto">{{actividad.producto}}</mat-grid-tile>
+                                    <mat-grid-tile class="grid-cell text-truncate" [matTooltip]="actividad.actividad">{{actividad.actividad}}</mat-grid-tile>
+
+                                    <mat-grid-tile class="programming-cell">
+                                        <div class="programming-container" *ngIf="actividad.meta === 'METAS FISICAS'">
+                                            <div class="programming-value">{{actividad.programado_anual | number:'1.0-1'}}</div>
+                                            <div class="programming-action">
+                                                <button mat-stroked-button color="primary" 
+                                                        (click)="editaProgramacion(actividad.metasperiodoid,actividad.metaavanceid,actividad.codigo, selectedRegion)">
+                                                    Programación
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="programming-container" *ngIf="actividad.meta !== 'METAS FISICAS'">
+                                            <mat-form-field appearance="outline" floatLabel="always" class="full-width">
+                                            <mat-label>Cantidad Programada</mat-label>
+                                            <input matInput class="text-right-align" readonly="true" 
+                                                    [value]="actividad.programado_anual | number:'1.0-1'" placeholder="0">
+                                            <span matPrefix>S/.&nbsp;</span>
+                                            </mat-form-field>
+                                        </div>
+                                    </mat-grid-tile>
+
+                                    <mat-grid-tile *ngFor="let preview of item.arrayactividadesPreview | filterPreviewTrimestre : actividad" class="preview-cell">
+                                        <div class="preview-container" *ngIf="actividad.meta === 'METAS FISICAS'">
+                                            <div class="preview-value">{{preview.ejecutado | number:'1.0-1'}}</div>
+                                            <div class="full-width">
+                                                <button mat-stroked-button color="primary" 
+                                                        (click)="editarEjecucionTrimestre(preview.metasperiodoid,preview.metaavanceid,selectedRegion,actividad.codigo, preview.trimestre)">
+                                                    Ejecución
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="programming-container" *ngIf="actividad.meta !== 'METAS FISICAS'">
+                                            <mat-form-field appearance="outline" floatLabel="always" class="full-width">
+                                            <mat-label>Cantidad Ejecutada</mat-label>
+                                            <input matInput class="text-right-align" readonly="true" 
+                                                    [value]="preview.ejecutado | number:'1.0-1'" placeholder="0">
+                                            <span matPrefix>S/.&nbsp;</span>
+                                            </mat-form-field>
+                                        </div>
+                                    </mat-grid-tile>
+
+                                    <mat-grid-tile class="current-cell">
+                                        <div class="current-container" *ngIf="actividad.meta === 'METAS FISICAS'">
+                                            <div class="current-value">{{actividad.ejecutado | number:'1.0-1'}}</div>
+                                            <div class="full-width">
+                                                <button mat-stroked-button color="primary" 
+                                                        (click)="editarEjecucionTrimestre(actividad.metasperiodoid,actividad.metaavanceid,selectedRegion,actividad.codigo, actividad.trimestre)">
+                                                    Ejecución
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="current-container" *ngIf="actividad.meta !== 'METAS FISICAS'">
+                                            <mat-form-field appearance="outline" floatLabel="always" class="full-width">
+                                            <mat-label>Cantidad Ejecutada</mat-label>
+                                            <input matInput class="text-right-align" readonly="true" 
+                                                    [value]="actividad.ejecutado | number:'1.0-1'" placeholder="0">
+                                            <span matPrefix>S/.&nbsp;</span>
+                                            </mat-form-field>
+                                        </div>
+                                    </mat-grid-tile>
+
+                                    <mat-grid-tile class="annual-cell">
+                                        <mat-form-field appearance="outline" floatLabel="always" class="full-width" *ngIf="actividad.meta !== 'METAS FISICAS'">
+                                            <mat-label>Cantidad Ejecutada</mat-label>
+                                            <input matInput class="text-right-align" readonly="true" 
+                                                    [value]="actividad.ejecutado_anual | number:'1.0-1'" placeholder="0">
+                                            <span matPrefix>S/.&nbsp;</span>
+                                        </mat-form-field>
+                                        <div *ngIf="actividad.meta === 'METAS FISICAS'" class="annual-value">{{actividad.ejecutado_anual| number:'1.0-1'}}</div>
+                                    </mat-grid-tile>
+                                    <mat-grid-tile [ngClass]="getPercentageClass(actividad)" class="percentage-cell">
+                                        {{ actividad.programado_anual == 0 ? 0 : (actividad.ejecutado_anual*100) / actividad.programado_anual | number:'1.0-1'}} %
+                                    </mat-grid-tile>
+                                </mat-grid-list>
+                            </div>
+                        </div>
+                        
+                        <!-- Planes -->
+                        <div *ngFor="let plan of item.arrayplanes | filterDistinct;let c = index" class="plan-container">
+                            <mat-accordion class="plan-accordion" multi>
+                                <mat-expansion-panel [expanded]="stepPlan == c" (opened)="setStepPlan(c)" class="plan-panel">
+                                <mat-expansion-panel-header class="plan-header">
+                                    <mat-panel-title class="plan-title">
+                                    <mat-icon class="plan-icon">bookmarks</mat-icon>
+                                    {{plan}}
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                
+                                <div *ngFor="let planitem of item.arrayplanes | filterMetasPlan : plan; let z = index">
+                                    <mat-grid-list cols="5" rowHeight="80px" class="plan-grid" *ngIf="z==0 && plan!= 'PLAN DE GRD DE II.EE.' && plan!= 'PLAN DE CONTINGENCIA'">
+                                    <mat-grid-tile class="plan-grid-header">DRE/UGEL</mat-grid-tile>
+                                    <mat-grid-tile class="plan-grid-header">NRO RESOLUCIÓN</mat-grid-tile>
+                                    <mat-grid-tile class="plan-grid-header">VIGENCIA INICIA</mat-grid-tile>
+                                    <mat-grid-tile class="plan-grid-header">VIGENCIA FIN</mat-grid-tile>
+                                    <mat-grid-tile class="plan-grid-header">ARCHIVO</mat-grid-tile>
+                                    </mat-grid-list>
+                                    <mat-grid-list cols="5" rowHeight="60px" class="plan-grid" *ngIf="plan!= 'PLAN DE GRD DE II.EE.' && plan!= 'PLAN DE CONTINGENCIA'">
+                                        <mat-grid-tile>{{planitem.ugel}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.nro_resolucion}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.vigencia_inicio}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.vigencia_fin}}</mat-grid-tile>
+                                        <mat-grid-tile>
+                                            <a href="{{planitem.url_archivo}}" target="_blank" *ngIf="planitem.url_archivo != ''">
+                                                <button mat-mini-fab style="background: darkseagreen;">
+                                                <mat-icon>file_open</mat-icon>
+                                            </button>
+                                            </a>
+                                        </mat-grid-tile>
+                                    </mat-grid-list>
+                                    <mat-grid-list cols="6" rowHeight="80px" class="plan-grid" *ngIf="z==0 && plan== 'PLAN DE CONTINGENCIA'">
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">PELIGRO</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">DRE/UGEL</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">NRO RESOLUCIÓN</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">VIGENCIA INICIA</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">VIGENCIA FIN</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">ARCHIVO</mat-grid-tile>
+                                    </mat-grid-list>
+                                    <mat-grid-list cols="6" rowHeight="60px" class="plan-grid" *ngIf="plan== 'PLAN DE CONTINGENCIA'">
+                                        <mat-grid-tile>{{planitem.peligro}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.ugel}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.nro_resolucion}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.vigencia_inicio}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.vigencia_fin}}</mat-grid-tile>
+                                        <mat-grid-tile>
+                                            <a href="{{planitem.url_archivo}}" target="_blank" *ngIf="planitem.url_archivo != ''">
+                                                <button mat-mini-fab style="background: darkseagreen;">
+                                                <mat-icon>file_open</mat-icon>
+                                            </button>
+                                            </a>
+                                        </mat-grid-tile>
+                                    </mat-grid-list>
+                                    <mat-grid-list cols="4" rowHeight="80px" class="plan-grid" *ngIf="z==0 && plan == 'PLAN DE GRD DE II.EE.'">
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">DRE/UGEL</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">PROGRAMADO</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">EJECUTADO</mat-grid-tile>
+                                        <mat-grid-tile style="background: #bd081c; color: #fff;">ARCHIVO</mat-grid-tile>
+                                    </mat-grid-list>
+                                    <mat-grid-list cols="4" rowHeight="60px" class="plan-grid" *ngIf="plan== 'PLAN DE GRD DE II.EE.'">
+                                        <mat-grid-tile>{{planitem.ugel}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.programado}}</mat-grid-tile>
+                                        <mat-grid-tile>{{planitem.ejecutado}}</mat-grid-tile>
+                                        <mat-grid-tile>
+                                            <a href="{{planitem.url_archivo}}" target="_blank" *ngIf="planitem.url_archivo != ''">
+                                                <button mat-mini-fab style="background: darkseagreen;">
+                                                <mat-icon>file_open</mat-icon>
+                                            </button>
+                                            </a>
+                                        </mat-grid-tile>
+                                    </mat-grid-list>
+                                    <!-- Resto del contenido de planes... -->
+                                </div>
+                                </mat-expansion-panel>
+                            </mat-accordion>
+                        </div>
+                    </mat-expansion-panel>
+
+                </mat-accordion>
+
+            </div>
+        </div>
+    </div>
+</div>

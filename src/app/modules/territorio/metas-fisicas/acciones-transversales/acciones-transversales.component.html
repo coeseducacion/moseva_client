@@ -1,0 +1,40 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioid}}">GRD IGED</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-2">
+            <mat-form-field appearance="fill" style="color: black;">
+                <mat-label style="color: black;">Periodo</mat-label>
+                <mat-select [(value)]="selectedPeriodo" name="food" style="color: black;">
+                    <mat-option *ngFor="let anio of anios" [value]="anio.periodo" style="color: black !important; background: white;">
+                        {{anio.periodo}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="cargarData()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <mat-button-toggle-group name="fontStyle" aria-label="Font Style">
+            <mat-button-toggle [disabled]="anioCerrado === true ? true : item.estado !== 1" *ngFor="let item of periodos" color="primary" value="item.cperiodo_trimestre" (click)="llenarMeta(item.cperiodo_trimestre,item.descripcion)">
+                <mat-icon>open_in_new</mat-icon> {{item.descripcion}}
+            </mat-button-toggle>
+        </mat-button-toggle-group>
+    </div>
+</div>

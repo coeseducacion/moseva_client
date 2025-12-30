@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>OBSERVACIONES</h2>
+<mat-dialog-content class="mat-typography" style="width: 800px;">
+    <mat-grid-list cols="4" rowHeight="60px" *ngIf="data.mantenimiento == 'C'">
+        <mat-grid-tile>Estado:</mat-grid-tile>
+        <mat-grid-tile>
+            <mat-select name="estado" [formControl]="estadoComentario" style="color: black;">
+                <mat-option value="1" style="color: black !important; background: white;">Observador</mat-option>
+                <mat-option value="2" style="color: black !important; background: white;">Aprobado</mat-option>
+            </mat-select>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="2"></mat-grid-tile>
+    </mat-grid-list>
+    <mat-grid-list cols="4" *ngIf="data.mantenimiento == 'C'">
+        <mat-grid-tile *ngIf="estadoComentario.value != '2'">Observación:</mat-grid-tile>
+        <mat-grid-tile colspan="3" *ngIf="estadoComentario.value != '2'">
+            <mat-form-field appearance="fill" class="w-100">
+                <textarea [(ngModel)]="observacion" class="w-100" rows="8" matInput></textarea>
+            </mat-form-field>
+        </mat-grid-tile>
+    </mat-grid-list>
+    <mat-grid-list cols="4" *ngIf="data.mantenimiento == 'O'">
+        <mat-grid-tile>Observación:</mat-grid-tile>
+        <mat-grid-tile colspan="3">
+            <mat-form-field appearance="fill" class="w-100">
+                <textarea [(ngModel)]="observacion" class="w-100" matInput disabled="true" rows="8"></textarea>
+            </mat-form-field>
+        </mat-grid-tile>
+    </mat-grid-list>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button [mat-dialog-close]="true" class="w-100 h-100" (click)="saveObservaciones()" *ngIf="data.mantenimiento == 'C' || data.mantenimiento == 'U'" style="background: #0B737D;" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

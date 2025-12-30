@@ -1,0 +1,210 @@
+/* --- Estilos Generales del Contenido del Modal --- */
+[mat-dialog-title] {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 24px 24px 16px 24px;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[mat-dialog-content] {
+  padding: 24px;
+  color: #aeb3be; /* Color de texto secundario suave */
+}
+
+.relogin-prompt {
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+  color: #aeb3be;
+}
+
+/* --- Estilos para los campos del formulario (mat-form-field) --- */
+:host ::ng-deep .mat-form-field {
+  /* Fondo sutil para los campos de texto */
+  .mat-form-field-flex {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  /* Color del borde y los iconos */
+  .mat-form-field-outline, .mat-icon {
+    color: #6b7594 !important;
+  }
+  .mat-input-element {
+    color: #ffffff; /* Color del texto que escribe el usuario */
+  }
+
+  /* Color de la etiqueta flotante cuando no está enfocado */
+  .mat-form-field-label {
+    color: #aeb3be;
+  }
+}
+
+/* Estilo de FOCO para los campos */
+:host ::ng-deep .mat-form-field.mat-focused {
+  .mat-form-field-outline-thick {
+    color: #5d6dff !important; /* Color de acento púrpura/azul */
+  }
+  .mat-form-field-label, .mat-icon {
+    color: #5d6dff !important; /* La etiqueta y el icono cambian de color */
+  }
+}
+
+/* --- Estilos para los Perfiles (Radio Buttons) --- */
+.perfil-section {
+  margin-top: 16px;
+}
+.perfil-label {
+  font-weight: 500;
+  color: #aeb3be;
+  margin-bottom: 10px;
+  display: block;
+}
+.perfil-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+:host ::ng-deep .mat-radio-button .mat-radio-label {
+  color: #d1cce8; /* Color del texto de cada opción */
+}
+
+/* --- Spinner y Mensaje de Error --- */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+.error-msg {
+  color: #ff5252; /* Un rojo brillante para errores */
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+/* --- Estilos para los Botones de Acción --- */
+[mat-dialog-actions] {
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+.action-button {
+  flex: 1; /* Cada botón ocupa el 50% del espacio */
+  height: 55px;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease-in-out;
+}
+.action-button mat-icon {
+  margin-right: 8px;
+}
+/* Botón de Salir (Secundario) */
+.logout-button {
+  background-color: transparent;
+  color: #e74c3c; /* Un rojo sutil pero claro para "acción destructiva" */
+}
+.logout-button:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+}
+/* Botón de Login (Primario) */
+.login-button {
+  background-color: #5d6dff; /* Color de acento principal */
+  color: white;
+}
+.login-button:hover {
+  background-color: #717fff;
+}
+/* Estilo para el botón de login deshabilitado */
+.login-button:disabled {
+  background-color: #414a8a;
+  color: rgba(255, 255, 255, 0.5);
+}
+.warning-wrapper {
+  padding: 24px;
+}
+
+.warning-wrapper [mat-dialog-title] {
+  color: #ffffff;
+  font-size: 2rem; /* Título más grande y con más impacto */
+  font-weight: 700;
+  padding: 0;
+  margin: 0 0 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+}
+
+.warning-wrapper [mat-dialog-content] {
+  padding: 0; /* Quitar padding por defecto */
+  color: #d1cce8; /* Un color lila pálido y suave */
+}
+
+.warning-wrapper .warning-prompt {
+  margin-bottom: 8px;
+}
+
+.warning-wrapper .countdown-text {
+  font-size: 1rem;
+}
+
+.warning-wrapper .countdown-text strong {
+  color: #ffffff; /* El número de segundos resalta en blanco */
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.warning-wrapper [mat-dialog-actions] {
+  padding: 24px 0 0 0;
+  gap: 12px; /* Espacio entre botones */
+}
+
+/* --- Botones Específicos de la Vista de Advertencia --- */
+
+/* Botón "Mantener Sesión" (Primario) */
+.warning-wrapper .stay-button {
+  background-color: #e83e8c; /* Rosa/Magenta vibrante */
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0 24px;
+  line-height: 40px;
+  transition: background-color 0.2s ease-in-out;
+}
+.warning-wrapper .stay-button:hover {
+  background-color: #f05a9f; /* Un poco más claro en hover */
+}
+
+/* Botón "Cerrar Sesión" (Secundario) */
+.warning-wrapper .logout-button-warning {
+  color: #d1cce8; /* Mismo color que el texto secundario */
+  font-weight: 600;
+  border-radius: 8px;
+  transition: color 0.2s ease-in-out;
+}
+.warning-wrapper .logout-button-warning:hover {
+  color: #ffffff;
+}
+.security-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #fff3e0;
+  border-radius: 4px;
+  border-left: 4px solid #ff9800;
+}
+
+.security-warning mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.security-warning span {
+  color: #e65100;
+  font-size: 14px;
+}

@@ -1,0 +1,70 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}/ejecutado-seguridad-metas-fisicas/{{cmap}}">Dispositivos de seguridad</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <!-- <div class="row">
+        <form class="example-form">
+            <mat-form-field class="example-full-width">
+                <mat-label>Locales Educativos Priorizados</mat-label>
+                <input type="text" placeholder="Pick one" aria-label="Number" matInput [formControl]="myControl" [matAutocomplete]="auto">
+                <mat-autocomplete #auto="matAutocomplete">
+                    <mat-option *ngFor="let option of filteredOptions | async" [value]="option.codlocal + ' - ' + option.nombreie" style="background: #525f7f; color: white;">
+                        {{option.codlocal + ' - ' + option.nombreie}}
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+        </form>
+        <button mat-mini-fab color="accent" (click)="addLocal()">
+            <mat-icon>add</mat-icon>
+        </button>
+    </div> -->
+    <div class="row">
+        <div class="mat-elevation-z8">
+            <mat-grid-list cols="6" rowHeight="50px">
+                <mat-list>
+                    <mat-grid-tile colspan="6">LISTADO DE LOS LOCALES EDUCATIVOS INTERVENIDOS CON DISPOSITIVOS DE SEGURIDAD Y ELEMENTOS DE EMERGENCIA</mat-grid-tile>
+                    <mat-grid-tile style="background: #8898aa; color: white;">N°</mat-grid-tile>
+                    <mat-grid-tile style="background: #8898aa; color: white;">DRE /UGEL</mat-grid-tile>
+                    <mat-grid-tile style="background: #8898aa; color: white;">UGEL</mat-grid-tile>
+                    <mat-grid-tile style="background: #8898aa; color: white;">CÓDIGO LOCAL EDUCATIVO</mat-grid-tile>
+                    <mat-grid-tile style="background: #8898aa; color: white;">NOMBRE DE LA IE</mat-grid-tile>
+                    <!-- <mat-grid-tile style="background: #8898aa; color: white;">RECURSOS AÑO 2023</mat-grid-tile> -->
+                    <mat-grid-tile style="background: #8898aa; color: white;">KIT</mat-grid-tile>
+                    <div *ngFor="let item of listDispositivos; let y = index">
+                        <mat-grid-tile>{{ y+1 }}</mat-grid-tile>
+                        <mat-grid-tile>{{item.dre}}</mat-grid-tile>
+                        <mat-grid-tile>{{item.ugel}}</mat-grid-tile>
+                        <mat-grid-tile>{{item.codlocal}}</mat-grid-tile>
+                        <mat-grid-tile>{{item.nombreie}}</mat-grid-tile>
+                        <!-- <mat-grid-tile>{{item.recursoanio}}</mat-grid-tile> -->
+                        <mat-grid-tile>
+                            <button mat-mini-fab style="background: cornflowerblue;" (click)="dispositivoDetail(item)">
+                                <mat-icon>width_wide</mat-icon>
+                            </button>
+                        </mat-grid-tile>
+                    </div>
+                    <div *ngIf="listDispositivos.length === 0">
+                        <mat-grid-tile colspan="6">No se encuentran actas aprobadas</mat-grid-tile>
+                    </div>
+                </mat-list>
+            </mat-grid-list>
+        </div>
+    </div>
+</div>

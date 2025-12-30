@@ -1,0 +1,37 @@
+<mat-card class="mb-2" style="width:100%;background: white; color: black;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}">GRD IGED</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">manage_search</mat-icon>
+        <div>
+            <a href="#/metas-fisicas/{{formularioId}}/campania-metas-fisicas/{{cmap}}">Programación Campañas</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container">
+    <div class="row">
+        <div class="mb-2 w-100" style="text-align: right !important;">
+            <button mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+    <form [formGroup]="campaniasFormGroup">
+        <mat-grid-list cols="2" rowHeight="70px" style="color: black; font-size: 12px;">
+            <mat-grid-tile style="background: blueviolet; color: #fff;">Programado</mat-grid-tile>
+            <mat-grid-tile>
+                <mat-form-field appearance="fill">
+                    <mat-label>Cantidad</mat-label>
+                    <input matInput formControlName="campania" [(ngModel)]="progCampania" class="text-center" required>
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list>
+    </form>
+    <div class="button-flotante" *ngIf="flag_activo">
+        <button mat-fab color="warn" aria-label="Guardar" (click)="SaveRespuestas()">
+            <mat-icon>save_as</mat-icon>
+        </button>
+    </div>
+</div>

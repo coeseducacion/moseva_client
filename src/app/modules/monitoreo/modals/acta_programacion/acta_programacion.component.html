@@ -1,0 +1,110 @@
+<h2 mat-dialog-title>ACTA DISPOSITIVO DE SEGURIDAD</h2>
+<mat-spinner class="spinner" *ngIf="loadingm" diameter="150" style="z-index: 999;"></mat-spinner>
+<mat-dialog-content *ngIf="!loadingm" class="mat-typography" style="width: 1000px;">
+    <div class="container">
+        <div class="row" style="color: black;margin-top: 5px;">
+            <div class="w-100">
+                <mat-grid-list cols="18" rowHeight="30px">
+                    <mat-grid-tile style="background: darkgray; color: black;" colspan="18">
+                        ACTA ENTREGA DISPOSITIVOS DE SEGURIDAD
+                    </mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="18">
+                        PROGRAMA PRESUPUESTAL 0068
+                    </mat-grid-tile>
+                    <mat-grid-tile style="color: black;border-bottom: 1px solid; font-weight: bold;" colspan="4">
+                        ACTA N°. {{data.codigo_acta === '' ? 'SIN CODIGO' : data.codigo_acta}}
+                    </mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="14">
+                    </mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="18"></mat-grid-tile>
+                </mat-grid-list>
+                <mat-grid-list style="background: lavender;" class="border-double" cols="13" rowHeight="35px">
+                    <mat-grid-tile style="color: black;" colspan="13"></mat-grid-tile>
+                    <mat-grid-tile style="color: black;">DRE:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="3">{{data.dre}}</mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="2">UGEL:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="2">{{data.ugel}}</mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="13"></mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="2">DEPARTAMENTO:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="2">{{data.departamento}}</mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="2">PROVINCIA:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="2">{{data.provincia}}</mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="2">DISTRITO:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="2">{{data.distrito}}</mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="13"></mat-grid-tile>
+                </mat-grid-list>
+                <mat-grid-list cols="1" rowHeight="30px">
+                    <mat-grid-tile style="color: black;"></mat-grid-tile>
+                </mat-grid-list>
+                <mat-grid-list style="background: lavender;" class="border-double" cols="13" rowHeight="35px">
+                    <mat-grid-tile style="color: black;" colspan="13"></mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="2">NOMBRE DE LA IE:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="5">{{data.nombreie}}</mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="2">CÓDIGO LOCAL:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" >{{data.codlocal}}</mat-grid-tile>
+                    <mat-grid-tile colspan="3" ></mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="13"></mat-grid-tile>
+                    <div *ngFor="let item of data.local">
+                        <mat-grid-tile style="color: black;" colspan="2">CÓDIGO MODULAR:</mat-grid-tile>
+                        <mat-grid-tile style="color: black; border: 1px solid; background: white;">{{item.codmodular}}</mat-grid-tile>
+                        <mat-grid-tile style="color: black;" colspan="2">NIVEL EDUCATIVO:</mat-grid-tile>
+                        <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="7">{{item.nivel}}</mat-grid-tile>
+                        <mat-grid-tile style="color: black;" colspan="13"></mat-grid-tile>
+                    </div>
+                    <mat-grid-tile style="color: black;" colspan="2">DIRECTOR:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" colspan="5">{{data.director}}</mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="2">N° DNI:</mat-grid-tile>
+                    <mat-grid-tile style="color: black; border: 1px solid; background: white;" >{{data.dni_dir}}</mat-grid-tile>
+                    <mat-grid-tile colspan="2" ></mat-grid-tile>
+                    <mat-grid-tile style="color: black;" colspan="13"></mat-grid-tile>
+                </mat-grid-list>
+                <mat-grid-list cols="1" rowHeight="30px">
+                    <mat-grid-tile style="color: black;"></mat-grid-tile>
+                </mat-grid-list>
+                <mat-grid-list cols="7" rowHeight="35px">
+                    <mat-grid-tile style="background: lavender;" colspan="7">I. DISPOSITIVOS DE SEGURIDAD</mat-grid-tile>
+                </mat-grid-list>
+            </div>
+        </div>
+        <div class="table-container mat-elevation-z8">
+            <form [formGroup]="firstFormGroup">
+                <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+                    <ng-container matColumnDef="nro">
+                        <th mat-header-cell *matHeaderCellDef style="background: #ECEFF1; color: black;"> NRO </th>
+                        <td mat-cell *matCellDef="let row; let i = index" class="action-cell"> {{ i+1 }} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="dispositivo">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #ECEFF1; color: black;"> DISPOSITIVOS </th>
+                        <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.item }} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="unidad_medida">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #ECEFF1; color: black;"> UNIDAD DE MEDIDA </th>
+                        <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.unidad_medida }} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="cantidad">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #ECEFF1; color: black;"> CANTIDAD </th>
+                        <td mat-cell *matCellDef="let row" class="action-cell">
+                            <mat-form-field class="w-100" appearance="fill">
+                                <mat-label>Cantidad</mat-label>
+                                <input type="input" matInput autocomplete="off" [formControlName]="row.cdispositivo">
+                            </mat-form-field>
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="4">No se encuentra registros</td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" (click)="saveFileActa()" style="background: #0B737D;" *ngIf="data.flag_habilitado" cdkFocusInitial><mat-icon>task_alt</mat-icon>Guardar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button mat-dialog-close class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

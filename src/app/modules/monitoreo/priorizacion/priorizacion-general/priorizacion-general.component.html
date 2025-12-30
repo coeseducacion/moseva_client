@@ -1,0 +1,446 @@
+<mat-card class="breadcrumb-card">
+    <mat-card-content class="breadcrumb-content">
+        <mat-icon class="breadcrumb-icon">home</mat-icon>
+        <div class="breadcrumb-text">
+            <a class="breadcrumb-link" href="#/lista-priorizacion/{{formularioId}}">Lista</a>
+        </div>
+        <mat-icon class="breadcrumb-icon">chevron_right</mat-icon>
+        <mat-icon class="breadcrumb-icon">manage_search</mat-icon>
+        <div class="breadcrumb-text">
+            <a class="breadcrumb-link" href="#/lista-priorizacion/{{formularioId}}/priorizacion-general/{{fichaId}}">Priorizacion</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <!-- Sección de meta mejorada -->
+    <div class="meta-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="material-icons icon-title">flag</i>
+                Configuración de Meta
+            </h2>
+            <div class="section-subtitle">Configure los parámetros de priorización para los locales educativos</div>
+        </div>
+        
+        <div class="meta-content">
+            <div class="meta-input-group">
+                <div class="input-container">
+                    <label class="input-label">
+                        <i class="material-icons">target</i>
+                        Meta de Priorización
+                    </label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="text" 
+                            [(ngModel)]="meta"
+                            onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" 
+                            (focusout)="saveMetaPriorizacion(meta)" 
+                            [disabled]="blockmeta > 0"
+                            placeholder="Ingrese la cantidad"
+                            class="meta-input">
+                        <i class="material-icons input-icon">rule</i>
+                    </div>
+                    <div class="input-hint">Cantidad de LL.EE. a priorizar (Total de Códigos Locales)</div>
+                </div>
+
+                <div class="meta-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Promedio LL.EE.</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Promedio NN.EE.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="validation-status" [ngClass]="{'validating': blockmeta == 1 && blockdispo != 1, 'validated': blockdispo == 1}">
+                <mat-grid-list cols="1" rowHeight="50px" *ngIf="blockmeta == 1 && blockdispo != 1">
+                    <mat-grid-tile>
+                        <div class="status-content">
+                            <i class="material-icons status-icon">lock_clock</i>
+                            <span class="status-text">Validando por ODENAGED...</span>
+                        </div>
+                    </mat-grid-tile>
+                </mat-grid-list>
+
+                <mat-grid-list cols="1" rowHeight="50px" *ngIf="blockdispo == 1">
+                    <mat-grid-tile>
+                        <div class="status-content">
+                            <i class="material-icons status-icon">task_alt</i>
+                            <span class="status-text">Validado por ODENAGED</span>
+                        </div>
+                    </mat-grid-tile>
+                </mat-grid-list>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resumen de estadísticas -->
+    <div class="stats-section">
+        <h3 class="stats-title">
+            <i class="material-icons icon-title">analytics</i>
+            Resumen de Priorización
+        </h3>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <div class="stat-main">
+                        <div class="stat-number" [innerHtml]="countlocal()"></div>
+                        <div class="stat-name">Locales Educativos</div>
+                    </div>
+                    <div class="stat-icon">
+                        <div class="icon-wrapper">
+                            <i class="material-icons">school</i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-description">
+                    Total de locales educativos en el sistema
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <div class="stat-main">
+                        <div class="stat-number">{{selection.selected.length}}</div>
+                        <div class="stat-name">Códigos Modulares</div>
+                    </div>
+                    <div class="stat-icon">
+                        <div class="icon-wrapper">
+                            <i class="material-icons">tag</i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-description">
+                    Cantidad seleccionada para priorización
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <div class="stat-main">
+                        <div class="stat-number">{{meta || 0}}</div>
+                        <div class="stat-name">Meta Asignada</div>
+                    </div>
+                    <div class="stat-icon">
+                        <div class="icon-wrapper">
+                            <i class="material-icons">check_circle</i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-description">
+                    Meta configurada para priorización
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="section-divider">
+        <div class="divider-line"></div>
+        <div class="divider-text">
+            <i class="material-icons">list_alt</i>
+            Lista de Locales Educativos
+        </div>
+    </div>
+
+    <!-- Búsqueda -->
+    <div class="search-section">
+        <div class="search-container">
+            <i class="material-icons search-icon">search</i>
+            <input 
+                type="text" 
+                (keyup)="applyFilter($event)" 
+                placeholder="Buscar por nombre, código, UGEL..." 
+                autocomplete="off" 
+                #input
+                class="search-input">
+            <div class="search-info">
+                {{dataSource?.filteredData?.length || 0}} resultados encontrados
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <mat-spinner class="spinner" *ngIf="loading" diameter="150"></mat-spinner>
+    
+    <div class="table-wrapper" *ngIf="!loading">
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+                
+                <!-- Columna de selección -->
+                <ng-container matColumnDef="opcionedit">
+                    <th mat-header-cell *matHeaderCellDef class="header-cell selection-header">
+                        <mat-checkbox 
+                            [disabled]="blockmeta > 0 || blockMasivo > 0"
+                            (change)="toggleAllSelection()"
+                            [checked]="isAllSelected()"
+                            color="primary"
+                            class="select-all-checkbox">
+                        </mat-checkbox>
+                    </th>
+                    <td mat-cell *matCellDef="let row" 
+                        class="selection-cell"
+                        [class.disabled]="blockMasivo > row.tipo_nivel || (blockPrioTable && !this.selection.isSelected(row)) || (blockmeta > 0 && !this.selection.isSelected(row))">
+                        <mat-checkbox 
+                            (click)="$event.stopPropagation()" 
+                            [disabled]="blockMasivo > row.tipo_nivel || (blockPrioTable && !this.selection.isSelected(row)) || blockmeta > 0" 
+                            (change)="groupCheckLocal($event, row)" 
+                            [checked]="this.selection.isSelected(row)" 
+                            color="primary"
+                            class="row-checkbox">
+                        </mat-checkbox>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="numero">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">Nº</th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">{{ row.numero }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="codmod">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">Código Modular</th>
+                    <td mat-cell *matCellDef="let row" class="cell-code">{{ row.codmodulo }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="codlocal">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">Código Local</th>
+                    <td mat-cell *matCellDef="let row" class="cell-code">{{ row.codlocal }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="nombreie">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">Nombre IE</th>
+                    <td mat-cell *matCellDef="let row" class="cell-name">{{ row.nombreie }}</td>
+                </ng-container>
+
+                <!-- Columnas de riesgo -->
+                <ng-container matColumnDef="nivel_mm">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell risk-header">
+                        <i class="material-icons header-icon">warning</i>
+                        Riesgo MM
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-risk">
+                        <span class="risk-badge" [ngClass]="getRiskClass(row.nivel_riesgo_mm)">
+                            {{ row.nivel_riesgo_mm }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nivel_inun">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell risk-header">
+                        <i class="material-icons header-icon">water_damage</i>
+                        Riesgo Inundaciones
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-risk">
+                        <span class="risk-badge" [ngClass]="getRiskClass(row.nivel_riesgo_inun)">
+                            {{ row.nivel_riesgo_inun }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Resto de columnas de riesgo -->
+                <ng-container matColumnDef="nivel_inun_fen">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell risk-header">
+                        Riesgo Inundaciones (Fenómeno)
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-risk">
+                        <span class="risk-badge" [ngClass]="getRiskClass(row.nivel_riesgo_inun_fen)">
+                            {{ row.nivel_riesgo_inun_fen }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nivel_heladas">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell risk-header">
+                        Riesgo Heladas
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-risk">
+                        <span class="risk-badge" [ngClass]="getRiskClass(row.nivel_riesgo_heladas)">
+                            {{ row.nivel_riesgo_heladas }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nivel_friaje">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell risk-header">
+                        Riesgo Friajes
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-risk">
+                        <span class="risk-badge" [ngClass]="getRiskClass(row.nivel_riesgo_friaje)">
+                            {{ row.nivel_riesgo_friaje }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Columnas de resiliencia y vulnerabilidad -->
+                <ng-container matColumnDef="nivel_resil_ll">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Resiliencia LL
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">
+                        {{ row.nivel_resiliencia_ll }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nivel_resil_hf">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell"> RESILENCIA_HF</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.nivel_resiliencia_hf }} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nivel_vuln_ll">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell"> VULNERABILIDAD_LL</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.nivel_vulnerabilidad_ll }} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nivel_vuln_hf">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell"> VULNERABILIDAD_HF</th>
+                    <td mat-cell *matCellDef="let row" class="action-cell"> {{ row.nivel_vulnerabilidad_hf }} </td>
+                </ng-container>
+
+                <!-- Columnas de infraestructura -->
+                <ng-container matColumnDef="albergue">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        <i class="material-icons header-icon">house</i>
+                        Esta albergado
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-boolean">
+                        <span class="boolean-badge" [class.has]="row.tiene_albergue === 'SI'">
+                            {{ row.tiene_albergue }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="acceso_agua">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        <i class="material-icons header-icon">water_drop</i>
+                        Acceso Agua
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-boolean">
+                        <span class="boolean-badge" [class.has]="row.tiene_acceso_agua === 'SI'">
+                            {{ row.tiene_acceso_agua }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="acceso_alcantarillado">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Acceso Alcantarillado
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-ugel">
+                        {{ row.tiene_acceso_alcantarillado }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="acceso_electricidad">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Acceso Electricidad
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-ugel">
+                        {{ row.tiene_acceso_electricidad }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="tiene_internet">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Tiene Internet
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-ugel">
+                        {{ row.tiene_internet }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="tipo_local">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Tipo de Local
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-ugel">
+                        {{ row.tipo_local }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="categoria_local">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Categoria de Local
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-ugel">
+                        {{ row.categoria_local }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="tiene_colapso">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Riesgo Colapso
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-ugel">
+                        {{ row.tiene_colapso }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="ugel">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Ugel
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-ugel">
+                        {{ row.ugel }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="priorizado">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Priorizados
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">
+                        <span class="priority-status" [class.prioritized]="row.priorizado === 'SI'">
+                            {{ row.priorizado }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="prio_dispo">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="header-cell">
+                        Priorización Dispositivos
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="cell-align-center">
+                        <span class="device-priority" [class.selected]="selection.isSelected(row)">
+                            {{ selection.isSelected(row) ? 'SI' : '' }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Header row -->
+                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+                
+                <!-- Data rows -->
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <!-- Empty state -->
+                <tr class="empty-row" *matNoDataRow>
+                    <td colspan="12" class="empty-state">
+                        <i class="material-icons empty-icon">search_off</i>
+                        <div class="empty-text">No se encontraron resultados para "{{input.value}}"</div>
+                        <div class="empty-subtext">Intente con otros términos de búsqueda</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Botón flotante para guardar -->
+        <div class="floating-action" *ngIf="blockmeta === 0">
+            <button mat-fab color="primary" 
+                    [disabled]="this.selection.selected.length == 0" 
+                    (click)="saveListPriorizacion()"
+                    matTooltip="Guardar priorización"
+                    matTooltipPosition="left">
+                <mat-icon>save</mat-icon>
+            </button>
+            <div class="fab-counter" *ngIf="selection.selected.length > 0">
+                {{ selection.selected.length }}
+            </div>
+        </div>
+    </div>
+</div>

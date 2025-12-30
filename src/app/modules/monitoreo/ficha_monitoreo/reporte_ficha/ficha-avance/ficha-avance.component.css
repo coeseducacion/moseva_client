@@ -1,0 +1,20 @@
+:host {
+    width: 100%;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a {
+    color: black;
+}
+
+mat-icon {
+    font-size: 28px;
+}
+
+.icon-rigth {
+    position: absolute;
+    right: 10px;
+}

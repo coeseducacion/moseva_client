@@ -1,0 +1,21 @@
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<mat-card style="margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/lista-ficha-monitoreo/{{cformulario}}">Simulacro</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container">
+    <div style="margin-bottom: 5px;">
+        <mat-chip style="margin-right: 5px;">
+            <mat-chip-list>Cerrado</mat-chip-list>
+        </mat-chip>
+        <mat-chip style="background: rgba(38,185,154,0.88);">
+            <mat-chip-list>Abierto</mat-chip-list>
+        </mat-chip>
+    </div>
+    <div class="row">
+    </div>
+</div>

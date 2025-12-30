@@ -1,0 +1,157 @@
+<mat-card style="width:100%;background: white; color: black;margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/actas-dispositivo/{{cformulario}}">Dispositivos</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-sm-1">
+            <mat-form-field class="w-100">
+                <input matInput [matDatepicker]="picker" [formControl]="date" (focus)="picker?.open()" placeholder="Año" style="color: black;">
+                <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c"></mat-datepicker-toggle>
+                <mat-datepicker touchUi #picker startView="multi-year" (yearSelected)="onYearSelected($event, picker)" style="color:#bd081c"></mat-datepicker>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-11">
+            <button mat-mini-fab color="warn" (click)="cargarData(date.value.getFullYear())">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div style="margin-bottom: 5px;">
+            Leyenda:
+            <mat-chip style="background: #c2185b;margin-right: 5px;">
+                <mat-chip-list>Pendiente</mat-chip-list>
+            </mat-chip>
+            <mat-chip style="background: gold;margin-right: 5px;">
+                <mat-chip-list>En Revisión</mat-chip-list>
+            </mat-chip>
+            <mat-chip style="background: #1ABB9C !important;">
+                <mat-chip-list>Verificado</mat-chip-list>
+            </mat-chip>
+        </div>
+        <div class="w-100">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+                <!-- Columna 1: Descarga Acta (Color propio y distintivo) -->
+                <ng-container matColumnDef="opciondonwload">
+                    <th mat-header-cell *matHeaderCellDef style="background: #8898aa;"> Descarga Acta </th>
+                    <td mat-cell *matCellDef="let row">
+                        <button mat-icon-button
+                                class="action-download"
+                                matTooltip="Descargar Acta"
+                                *ngIf="row.tiene_dispo"
+                                (click)="createActaPdf(row)">
+                            <mat-icon>sim_card_download</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <!-- Columna 2: Registro Dispositivo (Paleta de color Acta) -->
+                <ng-container matColumnDef="opcionedit">
+                    <th mat-header-cell *matHeaderCellDef style="background: #8898aa;"> Registro de Dispositivo </th>
+                    <td mat-cell *matCellDef="let row">
+                        <button mat-icon-button
+                                class="action-acta"
+                                [color]="row.cambio_estado == 0 && row.estado != 2 ? 'warn' : null"
+                                *ngIf="row.tiene_dispo"
+                                [matTooltip]="row.estado == 2 ? 'Ver registro' : 'Editar registro'"
+                                (click)="editarActa(row, row.estado == 2 ? 'V' : 'U')">
+                            <mat-icon>{{ row.estado == 2 ? 'visibility' : 'edit_square' }}</mat-icon>
+                        </button>
+
+                        <button mat-icon-button
+                                class="action-acta-comment"
+                                *ngIf="row.estado_archivo == 2 && row.estado != 2"
+                                matTooltip="Ver observación del Dispositivo"
+                                (click)="viewComment(row)">
+                            <mat-icon>mark_unread_chat_alt</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <!-- Columna 3: Registro Plano (Paleta de color Plano) -->
+                <ng-container matColumnDef="opcionplano">
+                    <th mat-header-cell *matHeaderCellDef style="background: #8898aa;"> Registro de Planos </th>
+                    <td mat-cell *matCellDef="let row">
+                        <!-- Botón Principal: Registrar/Editar con color base de Plano -->
+                        <button mat-icon-button
+                                class="action-plano"
+                                *ngIf="row.tiene_plano"
+                                [matTooltip]="row.url_plano ? 'Ver/Editar Plano' : 'Registrar Plano (Pendiente)'"
+                                (click)="editarPlano(row,'U')">
+                            <!-- Icono cambia de color según estado, pero el botón mantiene su color base -->
+                            <mat-icon [ngClass]="{'icon-complete': row.url_plano, 'icon-pending': !row.url_plano}">
+                                data_thresholding
+                            </mat-icon>
+                        </button>
+
+                        <!-- Botón Secundario: Comentario con color degradado de Plano -->
+                        <button mat-icon-button
+                                class="action-plano-comment"
+                                *ngIf="row.estado_archivo_plano == 2 && row.estado_plano != 2"
+                                matTooltip="Ver observación del Plano"
+                                (click)="viewCommentPlano(row)">
+                            <mat-icon>mark_unread_chat_alt</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="estado">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Estado Acta </th>
+                    <td mat-cell *matCellDef="let row">
+                        <button class="semaforo" mat-mini-fab [matTooltip]="row.estado == 2 ? 'Aprobado' : row.cambio_estado == 0 ? 'Pendiente subida' : 'En revisión'" [style]="{'background': (row.estado == 2) ? '#1ABB9C !important' : (row.cambio_estado == 0) ? '#E74C3C !important' : 'gold !important'}">
+                        </button>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="nro">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Nro </th>
+                    <td mat-cell *matCellDef="let row"> {{ row.numero }} </td>
+                </ng-container>
+                <ng-container matColumnDef="institucion">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Institución Educativa </th>
+                    <td mat-cell *matCellDef="let row"> {{ row.nombreie }} </td>
+                </ng-container>
+                <ng-container matColumnDef="dre">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Dre </th>
+                    <td mat-cell *matCellDef="let row"> {{ row.dre }} </td>
+                </ng-container>
+                <ng-container matColumnDef="ugel">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Ugel </th>
+                    <td mat-cell *matCellDef="let row"> {{ row.ugel }} </td>
+                </ng-container>
+                <ng-container matColumnDef="codlocal">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Código Local </th>
+                    <td mat-cell *matCellDef="let row"> {{ row.codlocal }} </td>
+                </ng-container>
+                <ng-container matColumnDef="codmodular">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Código Modular </th>
+                    <td mat-cell *matCellDef="let row"> {{ row.codmodular }} </td>
+                </ng-container>
+                <ng-container matColumnDef="archivo">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> Archivo </th>
+                    <td mat-cell *matCellDef="let row">
+                        <button mat-mini-fab matTooltip="Acta" matTooltipPosition="above" *ngIf="row.tiene_dispo" [style]="{'background': (row.url_archivo != '') ? '#17a2b8' : 'gray'}" (click)="verArchivo(row.nombre_archivo)">
+                            <a [href]="sanitize(row.url_archivo)" class="linkStyle" target="_blank"></a>
+                            <mat-icon>file_present</mat-icon>
+                        </button>
+                        <button mat-mini-fab matTooltip="Foto" matTooltipPosition="above" *ngIf="row.tiene_dispo" [style]="{'background': (row.url_archivo_foto != '') ? '#38ba75' : 'gray'}" (click)="verArchivo(row.nombre_archivo)">
+                            <a [href]="sanitize(row.url_archivo_foto)" class="linkStyle" target="_blank"></a>
+                            <mat-icon>monochrome_photos</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="8">No se encuentra registros</td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+</div>

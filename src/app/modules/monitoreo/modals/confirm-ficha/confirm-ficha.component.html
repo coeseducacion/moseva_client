@@ -1,0 +1,13 @@
+<div class="dialog-wrapper">
+  <h1 mat-dialog-title>{{ data.title }}</h1>
+  
+  <div mat-dialog-content>
+    <p>{{ data.message }}</p>
+  </div>
+  
+  <div mat-dialog-actions>
+    <button mat-button class="cancel-button" (click)="onCancel()">Cancelar</button>
+    <button mat-stroked-button class="discard-button" (click)="onDiscard()">Continuar sin Guardar</button>
+    <button mat-raised-button class="save-button" (click)="onSave()" cdkFocusInitial>Guardar y Continuar</button>
+  </div>
+</div>

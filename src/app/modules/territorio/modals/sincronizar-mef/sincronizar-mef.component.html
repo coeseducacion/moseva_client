@@ -1,0 +1,53 @@
+<div>
+    <h2 mat-dialog-title>Sincronización con MEF</h2>
+</div>
+<mat-dialog-content class="mat-typography" style="width: 800px; height: 400px;">
+    <div class="container mt-2">
+        <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-6">
+                <mat-form-field appearance="fill" style="color: black;">
+                    <mat-label style="color: black;">Periodo</mat-label>
+                    <mat-select [(value)]="selectedAnioSync" (selectionChange)="cargarTrimestre(selectedAnioSync)" style="color: black;">
+                        <mat-option *ngFor="let anio of anios" [value]="anio.periodo" style="color: black !important; background: white;">
+                            {{anio.periodo}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="fill" style="color: black;">
+                    <mat-label style="color: black;">Periodo</mat-label>
+                    <mat-select [(value)]="selectedTipo" style="color: black;">
+                        <mat-option value="DIARIO" style="color: black !important; background: white;">DIARIO</mat-option>
+                        <mat-option value="MENSUAL" style="color: black !important; background: white;">MENSUAL</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-6" *ngIf="selectedTipo!=''">
+                <form [formGroup]="firstFormGroup">
+                    <mat-list>
+                        <div *ngFor="let item of periodos">
+                            <mat-list-item>
+                                <mat-slide-toggle color="warn" [matBadge]="item.estado === 0 ? 'C' : 'A'" style="color:black" [formControlName]="item.descripcion">{{item.descripcion}}</mat-slide-toggle>
+                            </mat-list-item>
+                            <mat-divider></mat-divider>
+                        </div>
+                    </mat-list>
+                </form>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-6">
+                <button mat-flat-button style="background:darkolivegreen" matTooltip="Descargar Excel Consulta Amigable" [disabled]="selectedTipo == ''" (click)="ExportFormacion()">Descargar
+                    <mat-icon>cloud_download</mat-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button class="w-100 h-100" style="background: #0B737D;" (click)="saveSync()" cdkFocusInitial><mat-icon>sync</mat-icon>Sincronizar</button>
+    </div>
+    <div class="col-sm-6 col-md-6 col-lg-6">
+        <button mat-button [mat-dialog-close]="[]" class="w-100 h-100" style="background: #A01D1E;"><mat-icon>cancel</mat-icon>Cancelar</button>
+    </div>
+</mat-dialog-actions>

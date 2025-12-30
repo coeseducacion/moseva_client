@@ -1,0 +1,71 @@
+:host {
+    width: 100%;
+}
+
+.grayCenterTD {
+    background: #c9cec4;
+    text-align: center;
+}
+
+.redLeftTD {
+    background: rgb(185, 8, 8);
+    text-align: left;
+    color: white;
+}
+
+.grayBoldCab {
+    background: rgb(98, 96, 96);
+    text-align: center;
+    color: white;
+}
+
+.grayTDRpta {
+    background: #dad9d3;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.mat-stepper-horizontal {
+    margin-top: 8px;
+}
+
+.mat-mdc-form-field {
+    margin-top: 16px;
+}
+
+.button-flotante {
+    font-size: 16px;
+    /* Cambiar el tamaño de la tipografia */
+    text-transform: uppercase;
+    /* Texto en mayusculas */
+    font-weight: bold;
+    /* Fuente en negrita o bold */
+    color: #ffffff;
+    /* Color del texto */
+    border-radius: 5px;
+    /* Borde del boton */
+    letter-spacing: 2px;
+    /* Color de fondo */
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    transition: all 300ms ease 0ms;
+    z-index: 99;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a {
+    color: black;
+}
+
+.error-msg {
+    color: #f44336;
+}
+
+.titleFicha {
+    font-size: 14px;
+    font-weight: bold;
+}

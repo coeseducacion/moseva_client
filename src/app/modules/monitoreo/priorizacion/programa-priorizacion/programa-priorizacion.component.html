@@ -1,0 +1,296 @@
+<mat-card class="mb-2" style="width:100%;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/programa-priorizacion/{{formularioId}}">Programacion</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-sm-2">
+            <mat-form-field appearance="fill" style="color: black;">
+                <mat-label style="color: black;">Periodo</mat-label>
+                <mat-select style="color: black;" [(ngModel)]="selectedPriorizacion" (selectionChange)="cargarDetail(selectedPriorizacion)">
+                    <mat-option [value]="item.cpriorizacion" style="color: black !important; background: white;" *ngFor="let item of listPriorizacion">{{item.titulo}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-2" style="display: none;">
+            <mat-form-field appearance="fill" style="color: black;">
+                <mat-label style="color: black;">Periodo</mat-label>
+                <mat-select [(value)]="selectedAnio" style="color: black;">
+                    <mat-option *ngFor="let anio of anioList" [value]="anio.cperiodo_anio" style="color: black !important; background: white;">
+                        {{anio.periodo}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="col-lg-1 col-md-1 col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="cargarDetail(selectedPriorizacion)">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="container" *ngIf="selectedPriorizacion != 0">
+    <div class="row mb-4">
+        <div style="display: flex;">
+            <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                <mat-card class="card-resumen mat-elevation-z8" style="background: mediumpurple;">
+                    <mat-card-header>
+                        <mat-card-title-group>
+                            <mat-card-title>
+                                <div [innerHtml]="countdirector()"></div>
+                            </mat-card-title>
+                            <mat-card-subtitle>Directores</mat-card-subtitle>
+                        </mat-card-title-group>
+                        <div class="img-mat-card">
+                            <img src="../../../../../assets/images/director.png" />
+                        </div>
+                    </mat-card-header>
+                    <mat-card-content>
+                        Cantidad de directores a capacitar
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                <mat-card class="card-resumen mat-elevation-z8" style="background: darkseagreen;">
+                    <mat-card-header>
+                        <mat-card-title-group>
+                            <mat-card-title>
+                                <div [innerHtml]="countcapacitados()"></div>
+                            </mat-card-title>
+                            <mat-card-subtitle>Docentes</mat-card-subtitle>
+                        </mat-card-title-group>
+                        <div class="img-mat-card">
+                            <img src="../../../../../assets/images/director3.png" />
+                        </div>
+                    </mat-card-header>
+                    <mat-card-content>
+                        Cantidad de docentes a capacitar
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                <mat-card class="card-resumen mat-elevation-z8" style="background: cadetblue;">
+                    <mat-card-header>
+                        <mat-card-title-group>
+                            <mat-card-title>
+                                <div [innerHtml]="countDispositivos()"></div>
+                            </mat-card-title>
+                            <mat-card-subtitle>Dispositivos de Seguridad</mat-card-subtitle>
+                        </mat-card-title-group>
+                        <div class="img-mat-card">
+                            <img src="../../../../../assets/images/odenaged.png" />
+                        </div>
+                    </mat-card-header>
+                    <mat-card-content>
+                        Cantidad de dispositivos de Seguridad
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+        <div style="display: flex;">
+            <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                <mat-card class="card-resumen mat-elevation-z8" style="background: #16569e;">
+                    <mat-card-header>
+                        <mat-card-title-group>
+                            <mat-card-title>
+                                <div [innerHtml]="countPlanos()"></div>
+                            </mat-card-title>
+                            <mat-card-subtitle>Planos de Seguridad</mat-card-subtitle>
+                        </mat-card-title-group>
+                        <div class="img-mat-card">
+                            <img src="../../../../../assets/images/odenaged.png" />
+                        </div>
+                    </mat-card-header>
+                    <mat-card-content>
+                        Cantidad de planos de Seguridad
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div style="display: flex;">
+            <div class="col-lg-4 col-md-0 col-sm-0"></div>
+            <div class="col-lg-1 col-md-5 col-sm-12">
+                <button mat-raised-button [matTooltip]="blockdispo === 1 ? 'Finalizado' : 'Finalizar Programación'" color="primary" (click)="finalizarPrio()" [disabled]="validateProgramacion()">
+                    <mat-icon>{{ blockdispo === 1 ? 'lock' : 'lock_open_right'}}</mat-icon> {{ blockdispo === 1 ? finalizado === 0 ? 'Cerrado' : 'Finalizado' : 'Finalizar'}}
+                </button>
+            </div>
+            <div class="col-lg-1 col-md-0 col-sm-0"></div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <mat-spinner class="spinner" *ngIf="loadingServidor" diameter="60" style="z-index: 999;"></mat-spinner>
+                <mat-grid-list cols="4" *ngIf="!loadingServidor" class="servidor-block mat-elevation-z8" [ngStyle]="{'background': blockServidor === 1 ? 'lightgray' : 'darkorange'}" rowHeight="100px">
+                    <mat-grid-tile colspan="2">
+                        <div _ngcontent-lof-c357="" class="img-mat-card"><img _ngcontent-lof-c357="" src="../../../../../assets/images/director2.png"></div>
+                        SERVIDORES A CAPACITAR {{listServidores.mensaje}}
+                    </mat-grid-tile>
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Cantidad</mat-label>
+                            <input matInput value="0" [(ngModel)]="cantidad_docente" placeholder="Cantidad" style="color: black;" [disabled]="editServidor === 0" (keypress)="onKeyPress($event)" (paste)="onPaste($event)" required>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile *ngIf="blockServidor === 0">
+                        <button mat-mini-fab *ngIf="editServidor === 0" style="background: cornflowerblue;" (click)="editServidorCapacitacion(1)">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-mini-fab *ngIf="editServidor === 1" style="background: darkseagreen;" (click)="editServidorCapacitacion(0)">
+                            <mat-icon>done_outline</mat-icon>
+                        </button>
+                    </mat-grid-tile>
+                </mat-grid-list>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div style="display: flex;">
+            <div class="col-lg-12 col-sm-12">
+                <mat-divider></mat-divider>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div style="display: flex;">
+            <div class="col-lg-12 col-sm-12">
+                <mat-divider></mat-divider>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label style="color: black;">Buscar</mat-label>
+                <input matInput (keyup)="applyFilter($event)" placeholder="Buscar" autocomplete="off" #input>
+            </mat-form-field>
+            <mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+            <div class="w-100" style="overflow: auto;" *ngIf="!loading">
+                <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+                    <ng-container matColumnDef="numero">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> NÚMERO </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.numero }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="codmod">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> CODIGO MODULAR </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.codmodulo }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="codlocal">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> CODIGO LOCAL </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.codlocal }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="nombreie">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> NOMBRE IE </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.nombreie }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="modalidad">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> CARACTERISTICA </th>
+                        <td mat-cell *matCellDef="let row">
+                            <mat-form-field>
+                                <mat-label>Caracteristica</mat-label>
+                                <mat-select [(value)]="row.ccaracteristica" (onchange)="validateDocente($event)">
+                                    <mat-option [value]="item.codigo" [disabled]="" *ngFor="let item of listCaracteristica">{{ item.descripcion }}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="director">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: mediumpurple;"> DIRECTOR PARA CAPACITAR</th>
+                        <td mat-cell *matCellDef="let row">
+                            <div matBadge="C" *ngIf="blockdispo === 1 && row.director_capacitado">
+                                {{ fullnameDir(row.director) }}
+                            </div>
+                            <div *ngIf="blockdispo !== 1 || (blockdispo === 1 && !row.director_capacitado)">
+                                {{ fullnameDir(row.director) }}
+                            </div>
+                            <button mat-flat-button *ngIf="!row.director_capacitado && blockdispo !== 1" style="background: cornflowerblue;" (click)="updateCapaDirector(row, '1')">
+                                A CAPACITAR
+                            </button>
+                            <button mat-flat-button *ngIf="row.director_capacitado && blockdispo !== 1" style="background: brown;" (click)="updateCapaDirector(row, '0')">
+                                NO CAPACITAR
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="tdocente">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> DOCENTES </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.tdocente }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="dni_dir">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #8898aa;"> DNI DIRECTOR </th>
+                        <td mat-cell *matCellDef="let row">
+                            {{ row.dni_director }}
+                            <button mat-mini-fab style="background: cornflowerblue;" *ngIf="blockdispo !== 1" (click)="searchDNI(row)">
+                                <mat-icon>search</mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="docente">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: darkseagreen;"> CANTIDAD DE DOCENTES PARA CAPACITAR </th>
+                        <td mat-cell *matCellDef="let row">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Cantidad</mat-label>
+                                <input matInput [value]="row.cantidad_docentes" [disabled]="blockdispo === 1 || validateBlockCaract(row)" placeholder="Cantidad" (change)="updateDocentes(row, $event)" (keypress)="onKeyPress($event)" (paste)="onPaste($event)" required>
+                            </mat-form-field>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="prio_dispo">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: cadetblue;"> DISPOSITIVOS A ENTREGAR</th>
+                        <td mat-cell *matCellDef="let row" style="text-align: center;">
+                            <button mat-mini-fab *ngIf="blockdispo === 1 && row.prio_dispositivo == 'SI'" style="background: cadetblue;" color="warn">
+                                <mat-icon>done_outline</mat-icon>
+                            </button>
+                            <button mat-raised-button color="primary" style="background: cornflowerblue;" (click)="selectPrioDispo(row, 'SI')" matTooltipPosition="above" *ngIf="row.prio_dispositivo == 'NO' && blockdispo !== 1">
+                                PRIORIZAR
+                            </button>
+                            <button mat-raised-button style="background: brown;" (click)="selectPrioDispo(row, 'NO')" matTooltipPosition="above" *ngIf="row.prio_dispositivo == 'SI' && blockdispo !== 1">
+                                DESPRIORIZAR
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="prio_plano">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="background: #16569e;"> PLANOS A ENTREGAR</th>
+                        <td mat-cell *matCellDef="let row" style="text-align: center;">
+                            <button mat-mini-fab *ngIf="blockdispo === 1 && row.tiene_plano" style="background: cadetblue;" color="warn">
+                                <mat-icon>done_outline</mat-icon>
+                            </button>
+                            <button mat-raised-button color="primary" style="background: cornflowerblue;" (click)="selectPlano(row, true)" matTooltipPosition="above" *ngIf="!row.tiene_plano && blockdispo !== 1">
+                                ASIGNAR
+                            </button>
+                            <button mat-raised-button style="background: brown;" (click)="selectPlano(row, false)" matTooltipPosition="above" *ngIf="row.tiene_plano && blockdispo !== 1">
+                                NO ASIGNAR
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                    <!-- Row shown when there is no matching data. -->
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="12">No hay data "{{input.value}}"</td>
+                    </tr>
+                </table>
+
+                <!-- <mat-paginator [length]="totalSize" (page)="handlePage($event)" [pageSize]="pageSize" [pageSizeOptions]="[50, 70, 100]" aria-label="Seleccione pagina" showFirstLastButtons></mat-paginator> -->
+                <div class="button-flotante" *ngIf="blockmeta === 0">
+                    <button mat-fab color="warn" [disabled]="validateUpdatePrio()" *ngIf="!validateUpdatePrio()" (click)="saveListPriorizacion()">
+                    <mat-icon>save_as</mat-icon>
+                </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

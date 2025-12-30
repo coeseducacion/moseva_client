@@ -1,0 +1,94 @@
+/* Estilo para el contenedor principal dentro del componente */
+.dialog-wrapper {
+  padding: 24px;
+}
+
+/* Título del diálogo */
+[mat-dialog-title] {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding: 0 0 16px 0;
+  margin: 0 0 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Contenido/Mensaje del diálogo */
+[mat-dialog-content] {
+  padding: 0;
+}
+
+[mat-dialog-content] p {
+  color: #d1cce8; /* Un lila pálido, muy legible sobre el fondo oscuro */
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Contenedor de los botones de acción */
+[mat-dialog-actions] {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 24px 0 0 0;
+  margin: 0;
+}
+
+/* Estilo base para todos los botones */
+.mat-button-base {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Botón "Guardar y Continuar" (Acción Primaria) */
+.save-button.mat-raised-button {
+  background-color: #8e44ad; /* Un púrpura vibrante para la acción principal */
+  color: #ffffff;
+  box-shadow: none;
+}
+.save-button.mat-raised-button:hover {
+  background-color: #9b59b6; /* Un tono ligeramente más claro en hover */
+}
+
+/* Botón "Continuar sin Guardar" (Acción Secundaria) */
+.discard-button.mat-stroked-button {
+  border: 1px solid #7f7b99; /* Un morado grisáceo para el borde */
+  color: #d1cce8;
+}
+.discard-button.mat-stroked-button:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #a39fc4;
+  color: #ffffff;
+}
+
+/* Botón "Cancelar" (Acción Terciaria) */
+.cancel-button {
+  color: #8a85a1; /* Un tono morado pálido y sutil */
+}
+.cancel-button:hover {
+  color: #ffffff;
+  background-color: transparent;
+}
+/* Agrega esto a tu archivo de estilos global (styles.css o styles.scss) */
+
+.custom-dialog-backdrop {
+  backdrop-filter: blur(5px);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* 
+  ESTILO DEFINITIVO PARA EL CONTENEDOR DEL DIÁLOGO
+  Usamos ::ng-deep para garantizar que estos estilos anulen los de Angular Material.
+*/
+.custom-save-dialog-container {
+  ::ng-deep .mat-dialog-container {
+    background: #302d40; /* <-- Un morado/índigo profundo y elegante */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+}
+

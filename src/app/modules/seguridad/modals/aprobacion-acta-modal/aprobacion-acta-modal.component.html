@@ -1,0 +1,55 @@
+<h2 mat-dialog-title>APROBACIÓN DE ACTA</h2>
+
+<!-- mat-dialog-content se convierte en un contenedor flex -->
+<mat-dialog-content class="dialog-content">
+
+  <!-- Campo de selección para el Estado -->
+  <mat-form-field appearance="outline">
+    <mat-label>Estado de la Aprobación</mat-label>
+    <mat-select [formControl]="estadoComentario" style="color: black;">
+      <mat-option value="A" style="color: black !important; background: white;">Verificar</mat-option>
+      <mat-option value="O" style="color: black !important; background: white;">Observar</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Contenedor para la observación que aparece y desaparece con una animación -->
+  <div *ngIf="estadoComentario.value === 'O'" @fadeInOut class="observation-container">
+    <mat-form-field appearance="outline">
+      <mat-label>Observación</mat-label>
+      <textarea matInput
+                [(ngModel)]="observacion"
+                name="observacion"
+                rows="6"
+                placeholder="Detalle los puntos a corregir en el acta."></textarea>
+      <mat-hint style="color: black;" align="end">{{observacion?.length || 0}} / 500</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="estadoComentario.value === 'A'" style="margin-top: 15px; margin-bottom: 5px; font-size: 0.9em; color: rgba(0, 0, 0, 0.6);">
+    <span>El ultimo documento subido tiene fecha: <strong>{{ data.mes_ejecucion }}</strong>.</span>
+  </div>
+
+    <mat-form-field *ngIf="estadoComentario.value === 'A'" appearance="outline" style="color: black;">
+        <mat-label style="color: black;">Trimestre</mat-label>
+        <mat-select [(value)]="selectedPeriodo" name="food">
+            <mat-option *ngFor="let periodo of periodos" [disabled]="data.secuencia_permitido > periodo.secuencia" [value]="periodo.descripcion" >
+                {{periodo.descripcion}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <!-- Botón de cancelar con estilo sutil -->
+  <button mat-button mat-dialog-close>Cancelar</button>
+  
+  <!-- Botón de guardar, como acción principal -->
+  <button mat-raised-button color="primary" 
+          (click)="saveAprobacionActa()" 
+          [disabled]="estadoComentario.value === 'O' && !observacion"
+          cdkFocusInitial>
+    <mat-icon>task_alt</mat-icon>
+    <span>Guardar</span>
+  </button>
+</mat-dialog-actions>

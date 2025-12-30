@@ -1,0 +1,61 @@
+<mat-card style="margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="/kits-ugel/{{cformulario}}">Distribución Kits en UGEL</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-1">
+            <mat-form-field class="w-100">
+                <input matInput [matDatepicker]="picker" [formControl]="date" (focus)="picker?.open()" placeholder="Año" style="color: black;">
+                <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c"></mat-datepicker-toggle>
+                <mat-datepicker touchUi #picker startView="multi-year" (yearSelected)="onYearSelected($event, picker)" style="color:#bd081c"></mat-datepicker>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="cargarData()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="table-container mat-elevation-z8">
+        <table mat-table [dataSource]="dataUgel" class="mat-elevation-z8">
+            <ng-container matColumnDef="region">
+                <th mat-header-cell *matHeaderCellDef class="header-style"> Region </th>
+                <td mat-cell *matCellDef="let datos" class="action-cell"> {{datos.region}} </td>
+                <td mat-footer-cell *matFooterCellDef></td>
+            </ng-container>
+
+            <ng-container matColumnDef="ugel">
+                <th mat-header-cell *matHeaderCellDef class="header-style"> Ugel </th>
+                <td mat-cell *matCellDef="let datos" class="action-cell"> {{datos.ugel}} </td>
+                <td mat-footer-cell *matFooterCellDef>Total</td>
+            </ng-container>
+
+            <ng-container matColumnDef="meta">
+                <th mat-header-cell *matHeaderCellDef class="header-style"> Meta </th>
+                <td mat-cell *matCellDef="let datos" class="action-cell"> {{datos.cantidad_kits}} </td>
+                <td mat-footer-cell *matFooterCellDef> {{getTotalMeta()}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="avance">
+                <th mat-header-cell *matHeaderCellDef class="header-style"> Avance </th>
+                <td mat-cell *matCellDef="let datos" class="action-cell"> {{datos.fecha_entrega !== null ? datos.cantidad_kits : 0}} </td>
+                <td mat-footer-cell *matFooterCellDef> {{getTotalAvance()}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="porcentaje">
+                <th mat-header-cell *matHeaderCellDef class="header-style"> Avance </th>
+                <td mat-cell *matCellDef="let datos" class="action-cell"> {{datos.fecha_entrega === null ? 0 : ((datos.nro_kits_enviados*100)/datos.cantidad_kits) }} %</td>
+                <td mat-footer-cell *matFooterCellDef>{{getTotalPorcentaje()}} %</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            <tr mat-footer-row *matFooterRowDef="displayedColumns" style="background: brown;"></tr>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+<!-- La vista se decide aquí: si NO es modo advertencia, muestra tu formulario. Si SÍ lo es, muestra el template de advertencia -->
+<ng-container *ngIf="!isWarningMode; else warningTemplate">
+
+  <!-- ========================================================= -->
+  <!-- VISTA 1: FORMULARIO DE RE-LOGIN -->
+  <!-- ========================================================= -->
+  <h2 mat-dialog-title>Sesión Expirada</h2>
+  <mat-dialog-content class="mat-typography">
+    <form [formGroup]="form" (keyup.enter)="sessionActive()">
+      <div class="container">
+        <p class="relogin-prompt">Por favor, vuelve a iniciar sesión para continuar.</p>
+
+        <mat-form-field class="w-100" appearance="outline">
+          <mat-label>Usuario</mat-label>
+          <input matInput formControlName="user" autocomplete="off" required>
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="w-100" appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="hide ? 'password' : 'text'" (keypress)="stopPropagation($event)" formControlName="password" required>
+          <button mat-icon-button matSuffix (click)="hide = !hide" type="button">
+            <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <div class="perfil-section" *ngIf="loadperfil">
+          <label class="perfil-label">Selecciona un perfil:</label>
+          <mat-radio-group formControlName="cperfil" class="perfil-radio-group">
+            <mat-radio-button class="perfil-radio-button" *ngFor="let item of comboPerfil" (change)="Login($event)" [value]="item.value">{{item.label}}</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <div class="spinner-container" *ngIf="login">
+          <mat-spinner diameter="50"></mat-spinner>
+        </div>
+        
+        <mat-label class="error-msg" *ngIf="!validateSession">Usuario o contraseña incorrectos</mat-label>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions align="stretch">
+    <button mat-flat-button class="action-button logout-button" [mat-dialog-close]="false">
+      <mat-icon>logout</mat-icon>
+      <span>Salir</span>
+    </button>
+    <button mat-flat-button class="action-button login-button" (click)="sessionActive()" [disabled]="!form.valid || login" cdkFocusInitial>
+      <mat-icon>login</mat-icon>
+      <span>Iniciar Sesión</span>
+    </button>
+  </mat-dialog-actions>
+
+</ng-container>
+
+<!-- ============================================= -->
+<!-- VISTA 2: ADVERTENCIA DE INACTIVIDAD (Actualizado) -->
+<!-- ============================================= -->
+<ng-template #warningTemplate>
+  <div class="warning-wrapper">
+    <h2 mat-dialog-title>¿Sigues ahí?</h2>
+    
+    <mat-dialog-content class="mat-typography">
+      <p class="warning-prompt">Tu sesión está a punto de expirar por inactividad.</p>
+      <p class="countdown-text">
+        Se cerrará automáticamente en <strong>{{ countdown }} segundos</strong>.
+      </p>
+      
+      <div *ngIf="!canRefresh" class="security-warning">
+        <mat-icon color="warn">warning</mat-icon>
+        <span>Por seguridad, deberás volver a iniciar sesión.</span>
+      </div>
+    </mat-dialog-content>
+    
+    <mat-dialog-actions align="end">
+      <button mat-button class="logout-button-warning" (click)="doLogout()">Cerrar Sesión</button>
+      
+      <button *ngIf="canRefresh" mat-raised-button class="stay-button" (click)="stay()" cdkFocusInitial>
+        Mantener Sesión
+      </button>
+      <button *ngIf="!canRefresh" mat-raised-button color="primary" (click)="stay()" cdkFocusInitial>
+        Volver a Login
+      </button>
+    </mat-dialog-actions>
+  </div>
+</ng-template>

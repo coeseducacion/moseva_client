@@ -1,0 +1,311 @@
+<mat-card class="mb-2" style="width:100%;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="#/lista-ficha-monitoreo/{{formularioId}}">Registro Ficha</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">dataset_linked</mat-icon>
+        <div>
+            <a href="#/lista-ficha-monitoreo/{{formularioId}}/modulo-ficha-monitoreo/{{fichaId}}">Modulo</a>
+        </div>
+        <mat-icon style="margin-right:5px ;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ;">bookmarks</mat-icon>
+        <div>
+            <a href="#/lista-ficha-monitoreo/{{formularioId}}/documentos-ficha-monitoreo/{{fichaId}}">Documentacion</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container">
+    <div class="row">
+        <div style="margin-bottom: 5px;">
+            <button style="float: right;" mat-raised-button color="warn" (click)="backForm()"><mat-icon>first_page</mat-icon> Atras</button>
+        </div>
+    </div>
+</div>
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+<div class="container" *ngIf="!loading">
+    <div class="row">
+        <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: #F3F353;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>
+                            <div [innerHtml]="countPlanes()"></div>
+                        </mat-card-title>
+                        <mat-card-subtitle class="subtitle-bold">PLAN GESTION DE RIESGOS DE DESASTRES</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/plan.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-actions>
+                    <div class="btn-link-onedrive">
+                        <a mat-fab color="warn" extended [href]="url_plan" target="_blank">
+                            <mat-icon>dataset_linked</mat-icon>
+                        </a>
+                    </div>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: #F24040;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>
+                            <div [innerHtml]="countPlanes()"></div>
+                        </mat-card-title>
+                        <mat-card-subtitle class="subtitle-bold">RESULUCION DIRECTORAL</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/odenaged.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-actions>
+                    <div class="btn-link-onedrive">
+                        <a mat-fab color="warn" extended [href]="url_rd" target="_blank">
+                            <mat-icon>dataset_linked</mat-icon>
+                        </a>
+                    </div>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: #DAEDA4;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>
+                            <div [innerHtml]="countAccion()"></div>
+                        </mat-card-title>
+                        <mat-card-subtitle class="subtitle-bold">ACCION DE CONTINGENCIA</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/accion.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-actions>
+                    <div class="btn-link-onedrive">
+                        <a mat-fab color="warn" extended [href]="url_accion" target="_blank">
+                            <mat-icon>dataset_linked</mat-icon>
+                        </a>
+                    </div>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: #B4EFFA;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>
+                            <div [innerHtml]="countPlano()"></div>
+                        </mat-card-title>
+                        <mat-card-subtitle class="subtitle-bold">PLANOS DE EVACUACIÓN</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/plano.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-actions>
+                    <div class="btn-link-onedrive">
+                        <a mat-fab color="warn" extended [href]="url_plano" target="_blank">
+                            <mat-icon>dataset_linked</mat-icon>
+                        </a>
+                    </div>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+            <mat-card class="card-resumen" style="background: #0EB087;">
+                <mat-card-header>
+                    <mat-card-title-group>
+                        <mat-card-title>
+                            <div [innerHtml]="countCroquis()"></div>
+                        </mat-card-title>
+                        <mat-card-subtitle class="subtitle-bold">CROQUIS</mat-card-subtitle>
+                    </mat-card-title-group>
+                    <div class="img-mat-card">
+                        <img src="../../../../../assets/images/croquis.png" />
+                    </div>
+                </mat-card-header>
+                <mat-card-actions>
+                    <div class="btn-link-onedrive">
+                        <a mat-fab color="warn" extended [href]="url_croquis" target="_blank">
+                            <mat-icon>dataset_linked</mat-icon>
+                        </a>
+                    </div>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+    <div class="row">
+        <div class="w-100">
+            <section class="mat-elevation-z8" tabindex="0">
+                <table style="height: 50px;width: 1432px;">
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th style="background: #8898aa;text-align: center;color: white;padding: 0px 24px;border: 1px white solid;" colspan="4">PLAN DE GESTION DEL RIESGO DE DESASTRES</th>
+                        <th style="background: #8898aa;text-align: center;color: white;padding: 0px 24px;border: 1px white solid;" colSpan="2">ACCIONES DE CONTINGENCIA</th>
+                        <th style="background: #8898aa;text-align: center;color: white;padding: 0px 24px;border: 1px white solid;" colspan="2">PLANOS DE EVACUACIÓN</th>
+                        <th style="background: #8898aa;text-align: center;color: white;padding: 0px 24px;border: 1px white solid;" colspan="2">CROQUIS</th>
+                    </tr>
+                    <tbody>
+                        <tr>
+                            <td style="width: 58.47px;padding: 0px 24px"></td>
+                            <td style="width: 89.8px;padding: 0px 24px"></td>
+                            <td style="width: 190px;padding: 0px 24px"></td>
+                            <td style="width: 98px;padding: 0px 24px"></td>
+                            <td style="width: 121px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                            <td style="width: 115px;padding: 0px 24px"></td>
+                            <td style="width: 130px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                            <td style="width: 73px;padding: 0px 24px"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <form [formGroup]="documentGroup">
+                    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+                        <ng-container sticky="true" matColumnDef="numero">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">N°</th>
+                            <td mat-cell *matCellDef="let row; let i = index">{{i+1}}</td>
+                        </ng-container>
+
+                        <ng-container sticky="true" matColumnDef="codlocal">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">CÓDIGO LOCAL</th>
+                            <td mat-cell *matCellDef="let row;">{{row.codlocal}}</td>
+                        </ng-container>
+
+                        <ng-container sticky="true" matColumnDef="nivel">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">NIVEL EDUCATIVO</th>
+                            <td mat-cell *matCellDef="let row;">{{row.niveles}}</td>
+                        </ng-container>
+
+                        <ng-container sticky="true" matColumnDef="dni">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">DNI</th>
+                            <td mat-cell *matCellDef="let row;">{{row.dni_director}}</td>
+                        </ng-container>
+
+                        <ng-container sticky="true" matColumnDef="director">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">DIRECTOR (A) IE</th>
+                            <td mat-cell *matCellDef="let row;">{{row.director}}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="pgrd_si">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">SI</th>
+                            <td mat-cell *matCellDef="let row;">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_pgrd'" [formControlName]="row.dni_director+'-'+row.codlocal+'_pgrd'" (change)="opcionpgrd(row.dni_director, row.codlocal, true)">
+                                    <mat-radio-button value="1" color="warn" [checked]="documentGroup.get(row.dni_director+'-'+row.codlocal+'_pgrd').value"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="pgrd_no">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">NO</th>
+                            <td mat-cell *matCellDef="let row;">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_pgrd'" [formControlName]="row.dni_director+'-'+row.codlocal+'_pgrd'" (change)="opcionpgrd(row.dni_director, row.codlocal, false)">
+                                    <mat-radio-button value="0" color="warn" [checked]="!documentGroup.get(row.dni_director+'-'+row.codlocal+'_pgrd').value"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="nro_rd">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">N° RD</th>
+                            <td mat-cell *matCellDef="let row;">
+                                <mat-form-field appearance="fill" style="width: 70px;">
+                                    <mat-label style="color: #bd081c;">N° RD</mat-label>
+                                    <input matInput class="text-center" [formControlName]="row.dni_director+'-'+row.codlocal+'_rdpgrd'" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)">
+                                </mat-form-field>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="anio_pgrd">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">AÑO VIGENCIA PLAN</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <mat-form-field style="width: 85px;">
+                                    <input matInput [matDatepicker]="ii" readonly="true" (click)="ii?.open()" [formControlName]="row.dni_director+'-'+row.codlocal+'_fechapgrd'" [value]="row.pgrdaniovigencia" placeholder="Fecha Inicio" style="color: black;">
+                                    <mat-datepicker-toggle matSuffix [for]="ii" style="color:#bd081c"></mat-datepicker-toggle>
+                                    <mat-datepicker touchUi #ii style="color:#bd081c"></mat-datepicker>
+                                </mat-form-field>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="si_accion_contingencia">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">SI</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_accion'" [formControlName]="row.dni_director+'-'+row.codlocal+'_accion'">
+                                    <mat-radio-button [value]="1" color="warn" [checked]="row.pgrdaccion"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="no_accion_contingencia">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">NO</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_accion'" [formControlName]="row.dni_director+'-'+row.codlocal+'_accion'">
+                                    <mat-radio-button [value]="0" color="warn" [checked]="!row.pgrdaccion"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="si_plano">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">SI</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_plano'" [formControlName]="row.dni_director+'-'+row.codlocal+'_plano'" (change)="opcionplano(row.dni_director, row.codlocal, true)">
+                                    <mat-radio-button [value]="1" color="warn" [checked]="row.tieneplano"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="no_plano">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">NO</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_plano'" [formControlName]="row.dni_director+'-'+row.codlocal+'_plano'" (change)="opcionplano(row.dni_director, row.codlocal, false)">
+                                    <mat-radio-button [value]="0" color="warn" [checked]="!row.tieneplano"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="si_croquis">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">SI</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_croquis'" [formControlName]="row.dni_director+'-'+row.codlocal+'_croquis'" (change)="opcioncroquis(row.dni_director, row.codlocal, true)">
+                                    <mat-radio-button [value]="true" color="warn" [checked]="row.tienecroquis"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="no_croquis">
+                            <th mat-header-cell *matHeaderCellDef style="background: #8898aa;">NO</th>
+                            <td mat-cell *matCellDef="let row; let i = index">
+                                <mat-radio-group [name]="row.director+'-'+row.codlocal+'_croquis'" [formControlName]="row.dni_director+'-'+row.codlocal+'_croquis'" (change)="opcioncroquis(row.dni_director, row.codlocal, false)">
+                                    <mat-radio-button [value]="false" color="warn" [checked]="!row.tienecroquis"></mat-radio-button>
+                                </mat-radio-group>
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                        <!-- Row shown when there is no matching data. -->
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" colspan="11">No hay data</td>
+                        </tr>
+                    </table>
+                </form>
+                <div class="button-flotante">
+                    <button mat-fab color="warn" aria-label="Guardar" (click)="SaveDatosGenerales()">
+                        <mat-icon>save_as</mat-icon>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

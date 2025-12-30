@@ -1,0 +1,188 @@
+<mat-card style="margin-bottom: 5px;">
+    <mat-card-content style="font-size: 10px;display: flex;">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <div>
+            <a href="/distribucion-kits/{{cformulario}}">Distribución Kits en IE</a>
+        </div>
+    </mat-card-content>
+</mat-card>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-1">
+            <mat-form-field class="w-100">
+                <input matInput [matDatepicker]="picker" [formControl]="date" (focus)="picker?.open()" placeholder="Año" style="color: black;">
+                <mat-datepicker-toggle matSuffix [for]="picker" style="color:#bd081c"></mat-datepicker-toggle>
+                <mat-datepicker touchUi #picker startView="multi-year" (yearSelected)="onYearSelected($event, picker)" style="color:#bd081c"></mat-datepicker>
+            </mat-form-field>
+        </div>
+        <div class="col-sm-1" style="text-align: right;">
+            <button mat-mini-fab color="warn" (click)="cargarData()">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4">
+            <mat-accordion multi>
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            Avance
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            Porcentaje de Distribución
+                            <mat-icon>move_up</mat-icon>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <canvas id="KitsPorcentaje">{{ porcentajeKits }}</canvas>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+        <div class="col-sm-12 col-md-4">
+            <mat-accordion multi>
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            Estado de Actas
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            Kits
+                            <mat-icon>inventory_2</mat-icon>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <table>
+                        <tr>
+                            <th style="width:37%;">
+                                <p>Actas</p>
+                            </th>
+                            <th>
+                                <div class="col-lg-7 col-md-7 col-sm-7 ">
+                                    <p class="">Leyenda</p>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="col-lg-5 col-md-5 col-sm-5 ">
+                                    <p class="">Cant. IE</p>
+                                </div>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="chart-container">
+                                    <canvas height="140" width="140" id="MyChart">{{ chart }}</canvas>
+                                </div>
+                            </td>
+                            <td colspan="2">
+                                <table>
+                                    <tr *ngFor="let item of dataActasIE">
+                                        <td>
+                                            <p><i class="fa fa-square blue"></i>Subidas </p>
+                                        </td>
+                                        <td>{{item.columna2}}</td>
+                                    </tr>
+                                    <tr *ngFor="let item of dataActasIE">
+                                        <td>
+                                            <p><i class="fa fa-square blue"></i>Observadas </p>
+                                        </td>
+                                        <td>{{item.columna4}}</td>
+                                    </tr>
+                                    <tr *ngFor="let item of dataActasIE">
+                                        <td>
+                                            <p><i class="fa fa-square blue"></i>Sin subir </p>
+                                        </td>
+                                        <td>{{item.columna6}}</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                    <mat-divider></mat-divider>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6 tile_stats_count">
+                            <mat-icon>inventory_2</mat-icon> Kits
+                            <div class="count green">{{totalKits}}</div>
+                            <span><i class="green">{{totalKitsRep}} </i> repartidos</span>
+                        </div>
+                        <div class="col-md-6 col-sm-6 tile_stats_count">
+                            <mat-icon>account_balance</mat-icon> Instituciones Educativas
+                            <div class="count green">{{totalInsti}}</div>
+                            <span><i class="green">{{totalInstiRep}} </i> I.E. repartidas</span>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+        <div class="col-sm-12 col-md-4">
+            <mat-accordion multi>
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            Regiones
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            Cantidad de Actas
+                            <mat-icon>account_circle</mat-icon>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    Region
+                                </th>
+                                <th>
+                                    Avance
+                                </th>
+                                <th>
+                                    Cantidad
+                                </th>
+                            </tr>
+                        </thead>
+                    </table>
+                    <canvas id="AvanceRegion" height="100vh" width="80vw">{{ avanceregion }}</canvas>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+    <div class="row">
+        <mat-accordion multi>
+            <mat-expansion-panel expanded="true">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Distribución por UGEL
+                    </mat-panel-title>
+                    <mat-panel-description>
+                        Kits
+                        <mat-icon>move_up</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <table>
+                    <thead>
+                        <th>Nro</th>
+                        <th>DRE</th>
+                        <th>UGEL</th>
+                        <th>Meta</th>
+                        <th>Avance</th>
+                        <th>Porcentaje</th>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of listUGEL; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{item.columna11}}</td>
+                            <td>{{item.columna12}}</td>
+                            <td class="text-center">{{item.columna2}}</td>
+                            <td class="text-center">{{item.columna6}}</td>
+                            <td class="text-center" [ngStyle]="{ 'background': item.columna7 <= 30 ? 'crimson' : (item.columna7 > 30 && item.columna7 <= 70) ? 'rgb(239, 166, 57)' : 'lightgreen'}">{{item.columna7 | number:'1.2-2'}} %</td>
+                        </tr>
+                        <!-- <tr>
+                            <td colspan="3" style="font-weight:bold;">TOTAL</td>
+                            <td style="font-weight:bold;text-align:center">@total</td>
+                            <td style="font-weight:bold;text-align:center">@avance</td>
+                            <td style="font-weight:bold;text-align:center">@(String.Format("{0:0.00}", porc_avance))</td>
+                        </tr> -->
+                    </tbody>
+                </table>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+</div>

@@ -1,0 +1,453 @@
+<mat-card class="top-breadcrumb-card mb-2" style="width:100%;">
+    <mat-card-content class="breadcrumb-content">
+        <mat-icon style="margin-right:5px ;">home</mat-icon>
+        <a href="/lista-ficha-monitoreo/{{formularioId}}">Registro Ficha</a>
+        <mat-icon style="margin-right:5px ; font-size: 16px;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ; font-size: 16px;">manage_search</mat-icon>
+        <a href="/lista-ficha-monitoreo/{{formularioId}}/lista-institucion/{{fichaEdit.fichaid}}">Lista Institución</a>
+        <mat-icon style="margin-right:5px ; font-size: 16px;">chevron_right</mat-icon>
+        <mat-icon style="margin-right:5px ; font-size: 16px;">speaker_notes</mat-icon>
+        <a class="active-link" href="/lista-ficha-monitoreo/{{formularioId}}/ficha-encuesta/{{fichaEdit.institucionid}}">Ficha Monitoreo</a>
+    </mat-card-content>
+</mat-card>
+
+<mat-spinner class="spinner" *ngIf="loading" diameter="150" style="z-index: 999;"></mat-spinner>
+
+<div class="ficha-container" *ngIf="!loading">
+    <!-- Botones de Acción arriba y a la derecha -->
+    <div class="action-buttons-top">
+        <button mat-raised-button class="back-button" (click)="backForm()"><mat-icon>keyboard_arrow_left</mat-icon> Atras</button>
+        <button class="finalize-button-green" mat-raised-button (click)="finalizarEncuesta()" *ngIf="fichaEdit.mantenimiento !== 'V'"><mat-icon>check_circle_outline</mat-icon> Finalizar</button>
+    </div>
+
+    <!-- Sección del Encabezado (MINEDU / Título) -->
+    <mat-card class="form-header-card mat-elevation-z1">
+        <div class="header-banner-new">
+            <div class="logo-area-new">
+                <img src="/assets/images/minedu_ficha.png" alt="Logo MINEDU Perú" class="minedu-logo">
+            </div>
+        </div>
+        
+        <div class="header-content-new">
+            <h1 class="header-title-new">Ficha Institución Educativa priorizada 2025</h1>
+            <p class="intro-text-new">La aplicación de la Ficha será reconocido como finalizado, siempre que se haya completado el Módulo I y Módulo II, Posteriormente, el director de la IE recibirá un correo para su aprobación si está conforme, o lo observa en caso de tenerlas. Los registros de la Ficha serán sistematizados en la plataforma MOSEVA.</p>
+        </div>
+    </mat-card>
+
+    <!-- I. SECCIÓN INTRODUCTORIA -->
+    <mat-card class="form-section introductory-card-new mat-elevation-z1">
+        
+        <div class="module-title-wrapper" *ngIf="bodyTitulo.length > 0">
+            <h3 class="module-title-banner">I. Sección Introductoria</h3>
+        </div>
+        
+        <mat-card-content class="intro-content-new">
+            <form [formGroup]="datosGeneralesFormGroup">
+                <div class="introductory-grid-new">
+                    
+                    <div class="column-input-new">
+                        <div class="data-field-group-new">
+                            <label>1. Número de DNI:</label>
+                            <div class="data-display-new readonly-input">{{datosGenerales.dni_dir || ''}}</div>
+                        </div>
+                        <div class="data-field-group-new">
+                            <label>2. Nombre del director:</label>
+                            <div class="data-display-new readonly-input">{{datosGenerales.director || ''}}</div>
+                        </div>
+                        <div class="form-field-group-new">
+                            <label>3. Correo electrónico:</label>
+                            <mat-form-field appearance="outline" class="data-display-new">
+                                <input matInput formControlName="correo_dir" required>
+                            </mat-form-field>
+                        </div>
+                        <div class="form-field-group-new">
+                            <label>4. Número de celular:</label>
+                            <mat-form-field appearance="outline" class="data-display-new">
+                                <input matInput formControlName="celular_dir" (keypress)="!isNumberKey($event) ? $event.preventDefault() : null">
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="column-data-new middle-col">
+                        <div class="data-field-group-new">
+                            <label>5. Código del local educativo:</label>
+                            <div class="data-display-new readonly-input">{{datosGenerales.codlocal || ''}}</div>
+                        </div>
+                        <div class="data-field-group-new">
+                            <label>6. Código modular:</label>
+                            <div class="data-display-new readonly-input">{{datosGenerales.cod_mod || ''}}</div>
+                        </div>
+                        <div class="data-field-group-new">
+                            <label>7. N° y/o Nombre de la IE:</label>
+                            <div class="data-display-new readonly-input">{{datosGenerales.nombre_ie || 'N/A'}}</div>
+                        </div>
+                        <div class="spacer-new"></div>
+                    </div>
+
+                    <div class="column-data-new right-col">
+                        <div class="data-field-group-new">
+                            <label>8. UGEL:</label>
+                            <div class="data-display-new readonly-input">{{datosGenerales.ugel || ''}}</div>
+                        </div>
+                        <div class="data-field-group-new">
+                            <label>9. DRE:</label>
+                            <div class="data-display-new readonly-input">{{datosGenerales.dre || ''}}</div>
+                        </div>
+                        <div class="data-field-group-new">
+                            <label>10. Total de personal de la IE:</label>
+                            <div class="data-display-new readonly-input">{{ totalPersonal }}</div>
+                        </div>
+                        <div class="data-field-group-new">
+                            <label>a. Total docentes:</label>
+                            <mat-form-field appearance="outline" class="data-display-new">
+                                <input matInput
+                                    formControlName="cant_profesores"
+                                    type="text"
+                                    min="0"
+                                    placeholder="Ingrese cantidad de docentes"
+                                    [readonly]="!edicion"
+                                    (keypress)="!isNumberKey($event) ? $event.preventDefault() : null" />
+                            </mat-form-field>
+                        </div>
+                        <div class="data-field-group-new">
+                            <label>b. Total Otros (Personal admin.):</label>
+                            <mat-form-field appearance="outline" class="data-display-new">
+                                <input matInput
+                                    formControlName="total_otros"
+                                    type="text"
+                                    min="0"
+                                    placeholder="Ingrese cantidad de personal administrativo"
+                                    [readonly]="!edicion"
+                                    (keypress)="!isNumberKey($event) ? $event.preventDefault() : null" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Navigation Controls (Top) -->
+    <div class="block-navigation-controls" *ngIf="lstbloque.length > 0">
+        <button mat-raised-button color="default" (click)="prevBlock()" [disabled]="isFirstBlock()">
+            <mat-icon>navigate_before</mat-icon> Anterior Bloque
+        </button>
+        <span class="block-status">Bloque {{ currentBlockIndex + 1 }} de {{ lstbloque.length }}</span>
+        <button mat-raised-button color="primary" (click)="nextBlock()" [disabled]="isLastBlock()">
+            Siguiente Bloque <mat-icon>navigate_next</mat-icon>
+        </button>
+    </div>
+
+    <!-- DYNAMIC FORM CONTENT -->
+    <div class="dynamic-form-wrapper">
+        <ng-container *ngFor="let blockId of lstbloque; let i = index">
+            <div *ngIf="i === currentBlockIndex" [@blockTransition]>
+                <ng-container *ngFor="let blockHeader of bodyTitulo">
+                    <ng-container *ngIf="blockHeader.bloque === blockId">
+                        
+                        <div class="module-title-wrapper">
+                            <h3 class="module-title-banner">{{ blockHeader.jerarquia + '. ' + blockHeader.pregunta }}</h3>
+                        </div>
+                        
+                        <form *ngIf="respuestaFormGroup && respuestaFormGroup.controls" [formGroup]="respuestaFormGroup">
+                            <mat-card class="question-module-card mat-elevation-z2">
+                                <mat-card-content>
+                                    <div class="row">
+                                        <div class="col-12" *ngFor="let cabecal of listDetail(blockHeader)">
+                                            <div class="row question-container">
+                                                
+                                                <!-- Case 1: Single Column Question & New Nested Structure -->
+                                                <div class="col-12 question-block" 
+                                                [class.tipo-2]="cabecal.tipo === 2" 
+                                                [class.tipo-3]="cabecal.tipo === 3"
+                                                *ngIf="(cabecal.tipo === 2 || cabecal.tipo === 3) && !cabecal.columna_compartida">
+                                                    
+                                                    <!-- Renderizado de la pregunta principal (Nivel 1) -->
+                                                    <div class="question-text">
+                                                        <div *ngIf="cabecal.condicion != ''" class="question-condition">{{ cabecal.condicion }}</div>
+                                                        <div class="question-label">{{ cabecal.nro + '. ' + cabecal.pregunta }}</div>
+                                                    </div>
+
+                                                    <!-- CASO A: La pregunta NO tiene hijos de Tipo 5 (comportamiento normal) -->
+                                                    <div *ngIf="listChildHeaders(cabecal).length === 0" class="row alternatives-row">
+                                                        <div class="col-12 alternative-item" *ngFor="let alternativa of cabecal.lstAlternativa">
+                                                            <mat-radio-group 
+                                                            [name]="alternativa.cpregunta" 
+                                                            [formControlName]="alternativa.cpregunta.toString()+'_radio'" 
+                                                            *ngIf="alternativa.tipo_alt === 'radio'" 
+                                                            [required]="alternativa.campo_requerido" 
+                                                            class="radio-group-vertical"
+                                                            (change)="onRadioChange(alternativa.cpregunta, alternativa.cficha_alt, $event)">
+                                                                <mat-radio-button [value]="alternativa.cficha_alt" color="primary">{{alternativa.alternativa}}</mat-radio-button>
+                                                            </mat-radio-group>
+                                                            <section *ngIf="alternativa.tipo_alt === 'checkbox'">
+                                                                <mat-checkbox 
+                                                                [formControlName]="alternativa.cficha_alt.toString()+'_checkbox'"
+                                                                (change)="onCheckboxChange(alternativa.cficha_alt, $event)">{{alternativa.alternativa}}
+                                                                <span *ngIf="alternativa.depen_respuesta_ant" class="dependence-indicator" 
+                                                                [title]="'Esta opción bloquea otras preguntas'"> ⚠</span>
+                                                            </mat-checkbox>
+                                                            </section>
+                                                            <div class="extra-input-wrapper" *ngIf="alternativa.tiene_alt_extra === 'S' && ((alternativa.tipo_alt === 'checkbox' && respuestaFormGroup.get(alternativa.cficha_alt + '_checkbox')?.value) || (alternativa.tipo_alt === 'radio' && respuestaFormGroup.get(alternativa.cpregunta + '_radio')?.value === alternativa.cficha_alt))" [@blockTransition]>
+                                                                <div *ngFor="let tipo of getTipos(alternativa.tipo_alt_extra); let i = index">
+                                                                    <div *ngIf="tipo === 'text'">
+                                                                        <mat-form-field appearance="outline" class="full-width-input-extra">
+                                                                            <mat-label>{{ getDescripcionExtra(alternativa, i) || 'Especifique' }}</mat-label>
+                                                                            <input matInput 
+                                                                                [formControlName]="getExtraControlName(alternativa, 'text', i)"
+                                                                                [attr.type]="alternativa.validar_entero === 1 ? 'text' : 'text'" 
+                                                                                [attr.inputmode]="alternativa.validar_entero === 1 ? 'numeric' : null" 
+                                                                                (keypress)="alternativa.validar_entero === 1 && !isNumberKey($event) ? $event.preventDefault() : null" 
+                                                                                [placeholder]="alternativa.placeholder_extra">
+                                                                        </mat-form-field>
+                                                                    </div>
+                                                                    <div *ngIf="tipo === 'file'" class="file-upload-container">
+                                                                        <div class="file-upload-controls">
+                                                                            <mat-form-field appearance="outline" class="file-display-field">
+                                                                                <mat-label>{{getDescripcionExtra(alternativa, i)}}</mat-label>
+                                                                                <input matInput readonly 
+                                                                                    [value]="fileNames[getFileKey(alternativa.cficha_alt, i)] || 
+                                                                                            (getFileFromExtra(alternativa, i) ? 'Evidencia cargada' : 'Ningún archivo seleccionado')">
+                                                                                <mat-icon matSuffix color="primary">attach_file</mat-icon>
+                                                                            </mat-form-field>
+                                                                            <input #fileInput hidden type="file" accept=".pdf" 
+                                                                                (change)="onFileSelected($event, alternativa, i)" />
+                                                                            <button mat-raised-button color="accent" type="button" 
+                                                                                    (click)="fileInput.click()">
+                                                                                <mat-icon>upload_file</mat-icon> Seleccionar
+                                                                            </button>
+                                                                            <a *ngIf="getFileFromExtra(alternativa, i)" 
+                                                                            mat-stroked-button color="primary" 
+                                                                            [href]="getFileFromExtra(alternativa, i)" 
+                                                                            target="_blank" class="view-evidence-button">
+                                                                                <mat-icon>visibility</mat-icon> Ver Evidencia
+                                                                            </a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- CASO B: La pregunta SÍ tiene hijos de Tipo 5 (NUEVA ESTRUCTURA DE TABLA) -->
+                                                    <div *ngIf="listChildHeaders(cabecal).length > 0" class="table-like-structure">
+                                                        <div *ngFor="let childHeader of listChildHeaders(cabecal)" class="table-row-group">
+                                                            <div class="table-header-row" [ngClass]="getHeaderColorClass(childHeader)">{{ childHeader.pregunta }}</div>
+                                                            <div class="table-body-row">
+                                                                <div *ngFor="let subQuestion of listQuestionsForHeader(childHeader)" class="table-cell">
+                                                                    <div *ngIf="subQuestion.condicion != ''" class="question-condition sub-question-condition">
+                                                                        {{ subQuestion.condicion }}
+                                                                    </div>
+                                                                    <div class="question-label sub-question-label">{{ subQuestion.pregunta }}</div>
+                                                                        <div *ngFor="let alternativa of subQuestion.lstAlternativa" class="alternative-item-vertical">
+
+                                                                            <!-- ***** INICIO DE LA CORRECCIÓN: AÑADIR LÓGICA PARA RADIOS ***** -->
+                                                                            <mat-radio-group *ngIf="alternativa.tipo_alt === 'radio'"
+                                                                                [formControlName]="subQuestion.cpregunta.toString() + '_radio'"
+                                                                                [name]="subQuestion.cpregunta"
+                                                                                class="radio-group-vertical"
+                                                                                (change)="onRadioChange(alternativa.cpregunta, alternativa.cficha_alt, $event)">
+                                                                                
+                                                                                <!-- NOTA: El bucle exterior ya itera por alternativa, así que solo necesitamos un radio button aquí -->
+                                                                                <mat-radio-button [value]="alternativa.cficha_alt" color="primary">
+                                                                                    {{ alternativa.alternativa }}
+                                                                                </mat-radio-button>
+
+                                                                            </mat-radio-group>
+                                                                            <!-- ***** FIN DE LA CORRECCIÓN ***** -->
+                                                                            
+                                                                            <!-- Checkbox (Si/No) - Esta parte ya la tenías -->
+                                                                            <section *ngIf="alternativa.tipo_alt === 'checkbox'">
+                                                                                <mat-checkbox 
+                                                                                [formControlName]="alternativa.cficha_alt.toString()+'_checkbox'"
+                                                                                (change)="onCheckboxChange(alternativa.cficha_alt, $event)">
+                                                                                    {{ alternativa.alternativa }}
+                                                                                    <span *ngIf="alternativa.depen_respuesta_ant" class="dependence-indicator" 
+                                                                                    [title]="'Esta opción bloquea otras preguntas'"> ⚠</span>
+                                                                                </mat-checkbox>
+                                                                            </section>
+                                                                            
+                                                                            <!-- Campos Extra (asociados a un radio o checkbox) - Esta parte ya la tenías -->
+                                                                            <div class="extra-input-wrapper"
+                                                                                *ngIf="alternativa.tiene_alt_extra === 'S' && 
+                                                                                    (
+                                                                                        (respuestaFormGroup.get(subQuestion.cpregunta.toString() + '_radio')?.value === alternativa.cficha_alt) ||
+                                                                                        (respuestaFormGroup.get(alternativa.cficha_alt.toString() + '_checkbox')?.value)
+                                                                                    )
+                                                                                "
+                                                                                [@blockTransition]>
+                                                                                
+                                                                                <div *ngFor="let tipo of getTipos(alternativa.tipo_alt_extra); let i = index">
+                                                                                    <!-- Input de texto/número -->
+                                                                                    <div *ngIf="tipo === 'text'">
+                                                                                        <mat-form-field appearance="outline" class="full-width-input-extra">
+                                                                                            <mat-label>{{ getDescripcionExtra(alternativa, i) || 'Especifique' }}</mat-label>
+                                                                                            <input matInput 
+                                                                                                [formControlName]="getExtraControlName(alternativa, 'text', i)"
+                                                                                                [attr.type]="alternativa.validar_entero === 1 ? 'text' : 'text'" 
+                                                                                                [attr.inputmode]="alternativa.validar_entero === 1 ? 'numeric' : null" 
+                                                                                                (keypress)="alternativa.validar_entero === 1 && !isNumberKey($event) ? $event.preventDefault() : null" 
+                                                                                                [placeholder]="alternativa.placeholder_extra">
+                                                                                        </mat-form-field>
+                                                                                    </div>
+
+                                                                                    <!-- Input de archivo -->
+                                                                                    <div *ngIf="tipo === 'file'" class="file-upload-container">
+                                                                                        <div class="file-upload-controls">
+                                                                                            <mat-form-field appearance="outline" class="file-display-field">
+                                                                                                <mat-label>{{getFileLabel(alternativa, i)}}</mat-label>
+                                                                                                <input matInput readonly 
+                                                                                                    [value]="fileNames[getFileKey(alternativa.cficha_alt, i)] || 
+                                                                                                            (getFileFromExtra(alternativa, i) ? 'Evidencia cargada' : 'Ningún archivo seleccionado')">
+                                                                                                <mat-icon matSuffix color="primary">attach_file</mat-icon>
+                                                                                            </mat-form-field>
+                                                                                            <input #fileInput hidden type="file" accept=".pdf" 
+                                                                                                (change)="onFileSelected($event, alternativa, i)" />
+                                                                                            <button mat-raised-button color="accent" type="button" 
+                                                                                                    (click)="fileInput.click()">
+                                                                                                <mat-icon>upload_file</mat-icon> Seleccionar
+                                                                                            </button>
+                                                                                            <a *ngIf="getFileFromExtra(alternativa, i)" 
+                                                                                            mat-stroked-button color="primary" 
+                                                                                            [href]="getFileFromExtra(alternativa, i)" 
+                                                                                            target="_blank" class="view-evidence-button">
+                                                                                                <mat-icon>visibility</mat-icon> Ver Evidencia
+                                                                                            </a>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Case 2 & 3: Multi-Column Questions -->
+                                                <ng-container *ngIf="(cabecal.tipo === 2 || cabecal.tipo === 3) && cabecal.columna_compartida">
+                                                    <div [ngClass]="{'col-6 col-md-6 col-sm-12': cabecal.cantidad_columnas === 2 || cabecal.cantidad_columnas === 3}" class="question-block-multi" *ngFor="let detail of listJerarquia(cabecal, blockHeader)">
+                                                        <div class="question-text">
+                                                            <div *ngIf="detail.condicion != ''" class="question-condition">{{ detail.condicion }}</div>
+                                                            <div class="question-label">{{ detail.nro + '. ' + detail.pregunta }}</div>
+                                                        </div>
+                                                        <div class="row alternatives-row">
+                                                            <div [ngClass]="{'col-6': detail.lstAlternativa.length === 2, 'col-4': detail.lstAlternativa.length === 3, 'col-12': detail.lstAlternativa.length > 3}" *ngFor="let alternativa of detail.lstAlternativa" class="alternative-item">
+                                                                <mat-radio-group 
+                                                                [name]="alternativa.cpregunta" 
+                                                                [formControlName]="alternativa.cpregunta.toString()+'_radio'" 
+                                                                [required]="alternativa.campo_requerido" 
+                                                                [class.radio-group-vertical]="detail.lstAlternativa.length > 3" 
+                                                                *ngIf="alternativa.tipo_alt === 'radio'"
+                                                                (change)="onRadioChange(alternativa.cpregunta, alternativa.cficha_alt, $event)">
+                                                                    <mat-radio-button [value]="alternativa.cficha_alt" color="primary">{{alternativa.alternativa}}</mat-radio-button>
+                                                                </mat-radio-group>
+                                                                <section *ngIf="alternativa.tipo_alt === 'checkbox'">
+                                                                    <mat-checkbox
+                                                                    [formControlName]="alternativa.cficha_alt.toString()+'_checkbox'"
+                                                                    (change)="onCheckboxChange(alternativa.cficha_alt, $event)">{{alternativa.alternativa}}
+                                                                    <span *ngIf="alternativa.depen_respuesta_ant" class="dependence-indicator" 
+                                                                    [title]="'Esta opción bloquea otras preguntas'"> ⚠</span></mat-checkbox>
+                                                                </section>
+                                                                <div class="extra-input-wrapper" *ngIf="alternativa.tiene_alt_extra === 'S' && ((alternativa.tipo_alt === 'checkbox' && respuestaFormGroup.get(alternativa.cficha_alt + '_checkbox')?.value) || (alternativa.tipo_alt === 'radio' && respuestaFormGroup.get(alternativa.cpregunta + '_radio')?.value === alternativa.cficha_alt))" [@blockTransition]>
+                                                                    <div *ngFor="let tipo of getTipos(alternativa.tipo_alt_extra); let i = index">
+                                                                        <div *ngIf="tipo === 'text'">
+                                                                            <mat-form-field appearance="outline" class="full-width-input-extra">
+                                                                                <mat-label>{{ getDescripcionExtra(alternativa, i) || 'Especifique' }}</mat-label>
+                                                                                <input matInput 
+                                                                                    [formControlName]="getExtraControlName(alternativa, 'text', i)"
+                                                                                    [attr.type]="alternativa.validar_entero === 1 ? 'text' : 'text'" 
+                                                                                    [attr.inputmode]="alternativa.validar_entero === 1 ? 'numeric' : null" 
+                                                                                    (keypress)="alternativa.validar_entero === 1 && !isNumberKey($event) ? $event.preventDefault() : null" 
+                                                                                    [placeholder]="alternativa.placeholder_extra">
+                                                                            </mat-form-field>
+                                                                        </div>
+                                                                        <div *ngIf="tipo === 'file'" class="file-upload-container">
+                                                                            <div class="file-upload-controls">
+                                                                                <mat-form-field appearance="outline" class="file-display-field">
+                                                                                    <mat-label>{{getFileLabel(alternativa, i)}}</mat-label>
+                                                                                    <input matInput readonly 
+                                                                                        [value]="fileNames[getFileKey(alternativa.cficha_alt, i)] || 
+                                                                                                (getFileFromExtra(alternativa, i) ? 'Evidencia cargada' : 'Ningún archivo seleccionado')">
+                                                                                    <mat-icon matSuffix color="primary">attach_file</mat-icon>
+                                                                                </mat-form-field>
+                                                                                <input #fileInput hidden type="file" accept=".pdf" 
+                                                                                    (change)="onFileSelected($event, alternativa, i)" />
+                                                                                <button mat-raised-button color="accent" type="button" 
+                                                                                        (click)="fileInput.click()">
+                                                                                    <mat-icon>upload_file</mat-icon> Seleccionar
+                                                                                </button>
+                                                                                <a *ngIf="getFileFromExtra(alternativa, i)" 
+                                                                                mat-stroked-button color="primary" 
+                                                                                [href]="getFileFromExtra(alternativa, i)" 
+                                                                                target="_blank" class="view-evidence-button">
+                                                                                    <mat-icon>visibility</mat-icon> Ver Evidencia
+                                                                                </a>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <ng-container *ngFor="let subpreguntas of listSubPregunta(detail, cabecal)">
+                                                                <div [ngClass]="{'col-6': subpreguntas.cantidad_columnas === 2, 'col-4': subpreguntas.cantidad_columnas === 3}" class="sub-question-block">
+                                                                    <div *ngIf="subpreguntas.condicion != ''" class="question-condition sub-question-condition">
+                                                                        {{ subpreguntas.condicion }}
+                                                                    </div>
+                                                                    <div class="question-label">{{subpreguntas.nro + '. ' + subpreguntas.pregunta}}</div>
+                                                                    <div class="row alternatives-row">
+                                                                        <div [ngClass]="{'col-6': subpreguntas.lstAlternativa.length === 2, 'col-4': subpreguntas.lstAlternativa.length === 3, 'col-12': subpreguntas.lstAlternativa.length > 3}" *ngFor="let alternativa of subpreguntas.lstAlternativa" class="alternative-item">
+                                                                            <mat-radio-group 
+                                                                            [name]="alternativa.cpregunta" 
+                                                                            [formControlName]="alternativa.cpregunta.toString()+'_radio'" 
+                                                                            [required]="alternativa.campo_requerido" 
+                                                                            [class.radio-group-vertical]="subpreguntas.lstAlternativa.length > 3" 
+                                                                            *ngIf="alternativa.tipo_alt === 'radio'"
+                                                                            (change)="onRadioChange(alternativa.cpregunta, alternativa.cficha_alt, $event)">
+                                                                                <mat-radio-button [value]="alternativa.cficha_alt" color="primary">{{alternativa.alternativa}}</mat-radio-button>
+                                                                            </mat-radio-group>
+                                                                            <section *ngIf="alternativa.tipo_alt === 'checkbox'">
+                                                                                <mat-checkbox 
+                                                                                [formControlName]="alternativa.cficha_alt.toString()+'_checkbox'"
+                                                                                (change)="onCheckboxChange(alternativa.cficha_alt, $event)">{{alternativa.alternativa}}
+                                                                                <span *ngIf="alternativa.depen_respuesta_ant" class="dependence-indicator" 
+                                                                                [title]="'Esta opción bloquea otras preguntas'"> ⚠</span>
+                                                                                </mat-checkbox>
+                                                                            </section>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </ng-container>
+                                                        </div>
+                                                    </div>
+                                                </ng-container>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </mat-card-content>
+                            </mat-card>
+                        </form>
+                        
+                    </ng-container>
+                </ng-container>
+            </div>
+        </ng-container>
+    </div>
+
+    <!-- Navigation Controls (Bottom) -->
+    <div class="block-navigation-controls" *ngIf="lstbloque.length > 0">
+        <button mat-raised-button color="default" (click)="prevBlock()" [disabled]="isFirstBlock()">
+            <mat-icon>navigate_before</mat-icon> Anterior Bloque
+        </button>
+        <span class="block-status">Bloque {{ currentBlockIndex + 1 }} de {{ lstbloque.length }}</span>
+        <button mat-raised-button color="primary" (click)="nextBlock()" [disabled]="isLastBlock()">
+            Siguiente Bloque <mat-icon>navigate_next</mat-icon>
+        </button>
+    </div>
+
+    <div class="button-flotante" *ngIf="fichaEdit.mantenimiento !== 'V'">
+        <button mat-fab color="warn" aria-label="Guardar" (click)="SaveDatos()">
+            <mat-icon>save_as</mat-icon>
+        </button>
+    </div>
+</div>

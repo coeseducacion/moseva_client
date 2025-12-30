@@ -1,0 +1,212 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="title-icon">attach_file</mat-icon>
+  ADJUNTAR EVIDENCIA
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <div class="dialog-content">
+    <!-- Información del documento -->
+    <mat-card class="info-card">
+      <mat-card-content class="info-content">
+        <div class="info-row">
+          <div class="info-left">
+            <h5 class="document-title">
+              <mat-icon class="mr-2">description</mat-icon>
+              {{data.nombre_doc || 'Documento'}}
+            </h5>
+            <div class="document-info">
+              <p class="info-item">
+                <mat-icon class="info-icon">location_on</mat-icon>
+                <strong>Local:</strong> {{data.codlocal}}
+              </p>
+              <p class="info-item" *ngIf="data.estado > 3">
+                <mat-icon class="info-icon">flag</mat-icon>
+                <strong>Estado Region: </strong> 
+                <span class="status-closed">
+                  Validado
+                </span>
+              </p>
+              <p class="info-item">
+                <mat-icon class="info-icon">flag</mat-icon>
+                <strong>Estado {{data.estado > 3 ? ' Odenaged' : ' Region'}}:</strong> 
+                <span [ngClass]="{
+                  'status-closed': data.mantenimiento === 'C',
+                  'status-pending': data.mantenimiento === 'U'
+                }">
+                  {{data.mantenimiento === 'C' ? ' Cerrado' : ' Por Validar'}}
+                </span>
+              </p>
+            </div>
+          </div>
+          <div class="info-right">
+            <div class="archivos-count">
+              <mat-icon class="count-icon">folder_open</mat-icon>
+              <div class="count-text">
+                <span class="count-number">{{archivosConNombre}}</span>
+                <span class="count-total">/{{maxArchivos}} archivos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección de archivos adjuntos -->
+    <div class="section-header">
+      <h6 class="section-title">
+        <mat-icon>cloud_upload</mat-icon>
+        Archivos adjuntos
+      </h6>
+    </div>
+
+    <!-- Contenedor de archivos -->
+    <div class="archivos-container">
+      <div *ngFor="let archivo of archivos; let i = index" class="archivo-slot">
+        <div class="slot-header">
+          <div class="slot-title">
+            <mat-icon class="slot-icon">insert_drive_file</mat-icon>
+            <span class="slot-label">Archivo {{i + 1}}</span>
+          </div>
+          <div class="slot-actions">
+            <button *ngIf="archivo.opc === 'E' && archivo.url" 
+                    mat-icon-button 
+                    color="primary"
+                    (click)="verArchivoExistente(archivo.url)"
+                    matTooltip="Ver archivo">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            
+            <button mat-icon-button 
+                    color="warn"
+                    (click)="eliminarArchivo(i)"
+                    [disabled]="data.mantenimiento !== 'U'"
+                    matTooltip="Eliminar archivo">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropzone -->
+        <div class="dropzone-wrapper">
+          <ngx-file-drop 
+            [dropZoneLabel]="archivo.name ? 'Arrastra para reemplazar' : 'Arrastra el archivo aquí'"
+            (onFileDrop)="dropped($event, i)"
+            (onFileOver)="fileOver($event)"
+            (onFileLeave)="fileLeave($event)">
+            
+            <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+              <div class="dropzone-content" (click)="openFileSelectorForSlot(i, openFileSelector)">
+                
+                <div *ngIf="archivo.name; else emptySlot" class="file-preview">
+                  <mat-icon class="file-icon">description</mat-icon>
+                  <div class="file-details">
+                    <strong class="file-name">{{archivo.name}}</strong>
+                    <div class="file-meta">
+                      <span class="badge" 
+                            [ngClass]="{
+                              'badge-info': archivo.opc === 'E',
+                              'badge-success': archivo.opc === 'N',
+                              'badge-danger': archivo.opc === 'D'
+                            }">
+                        {{archivo.opc === 'E' ? 'EXISTENTE' : 
+                          archivo.opc === 'N' ? 'NUEVO' : 
+                          'ELIMINAR'}}
+                      </span>
+                      <small *ngIf="archivo.opc === 'E'" class="file-hint">
+                        Click o arrastra para reemplazar
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+                <ng-template #emptySlot>
+                  <div class="empty-dropzone">
+                    <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                    <p class="dropzone-text">Arrastra archivo PDF aquí</p>
+                    <p class="dropzone-subtext">o</p>
+                    <button *ngIf="data.mantenimiento === 'U'"
+                            mat-stroked-button 
+                            color="primary"
+                            class="select-btn"
+                            (click)="openFileSelectorForSlot(i, openFileSelector); $event.stopPropagation()">
+                      <mat-icon>attachment</mat-icon>
+                      Seleccionar archivo
+                    </button>
+                  </div>
+                </ng-template>
+
+              </div>
+            </ng-template>
+          </ngx-file-drop>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón para agregar más slots -->
+    <div class="add-slot-container" *ngIf="data.mantenimiento === 'U' && archivos.length < maxArchivos">
+      <button mat-stroked-button 
+              color="primary" 
+              (click)="agregarNuevoSlot()">
+        <mat-icon>add</mat-icon>
+        Agregar otro archivo
+      </button>
+    </div>
+
+    <!-- Resumen -->
+    <mat-card class="summary-card">
+      <mat-card-header class="summary-header">
+        <mat-card-title class="summary-title">
+          <mat-icon>summarize</mat-icon>
+          Resumen de archivos
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="summary-content">
+          <div *ngFor="let archivo of archivos; let i = index" class="summary-item">
+            <mat-icon class="summary-icon"
+                      [ngClass]="{
+                        'icon-existing': archivo.opc === 'E',
+                        'icon-new': archivo.opc === 'N',
+                        'icon-delete': archivo.opc === 'D',
+                        'icon-empty': !archivo.name
+                      }">
+              {{ !archivo.name ? 'radio_button_unchecked' : 
+                 archivo.opc === 'D' ? 'delete_forever' : 'check_circle' }}
+            </mat-icon>
+            <div class="summary-details">
+              <span class="summary-index">Archivo {{i + 1}}:</span>
+              <strong class="summary-name">{{archivo.name || 'Sin archivo seleccionado'}}</strong>
+              <span class="summary-status" [ngClass]="{
+                'status-existing': archivo.opc === 'E',
+                'status-new': archivo.opc === 'N',
+                'status-delete': archivo.opc === 'D'
+              }">
+                {{archivo.opc === 'E' ? '(Archivo existente)' : 
+                  archivo.opc === 'N' ? '(Nuevo archivo)' : 
+                  archivo.opc === 'D' ? '(Se eliminará)' : '(Vacío)'}}
+              </span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button 
+          mat-dialog-close 
+          class="cancel-btn">
+    <mat-icon>close</mat-icon>
+    Cancelar
+  </button>
+  <button mat-raised-button 
+          color="primary" 
+          class="save-btn"
+          (click)="uploadFile()" 
+          [disabled]="!puedeGuardar">
+    <mat-icon>save</mat-icon>
+    Guardar ({{archivosNuevosCount}})
+  </button>
+</mat-dialog-actions>

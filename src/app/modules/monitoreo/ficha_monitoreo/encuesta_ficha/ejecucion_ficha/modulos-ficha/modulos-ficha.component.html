@@ -1,0 +1,74 @@
+<!-- 1. Breadcrumb Mejorado (Migas de Pan) -->
+<mat-card class="breadcrumb-container">
+    <mat-card-content class="breadcrumb-content">
+        <!-- Home (Registro Ficha) -->
+        <div class="breadcrumb-item">
+            <mat-icon>home</mat-icon>
+            <a [href]="'#/lista-ficha-monitoreo/' + formularioId">Registro Ficha</a>
+        </div>
+        
+        <mat-icon class="separator">chevron_right</mat-icon>
+        
+        <!-- Módulo Actual (sin enlace si estamos en la página del módulo) -->
+        <div class="breadcrumb-item active">
+            <mat-icon>dataset_linked</mat-icon>
+            <span>Selección de Módulos</span>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<div class="container module-page">
+    
+    <!-- Fila superior: Botón Atrás y Spinner -->
+    <div class="row header-actions">
+        <!-- Botón Atras -->
+        <button mat-raised-button class="back-button" (click)="backForm()">
+            <mat-icon>first_page</mat-icon> Atrás
+        </button>
+        
+        <!-- Spinner (Centrado en el contenedor de acción si es necesario, o en el centro de la página) -->
+        <div class="spinner-wrapper" *ngIf="loading">
+            <mat-spinner diameter="50" color="primary"></mat-spinner>
+        </div>
+    </div>
+    
+    <!-- 2. Contenedor de Módulos (Grid) -->
+    <div class="row module-grid" *ngIf="!loading">
+        <!-- Usamos col-lg-6 para que las dos tarjetas ocupen el 50% cada una en escritorio -->
+        
+        <!-- MÓDULO I -->
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <mat-card class="module-card module-1 mat-elevation-z4" 
+                      matRipple 
+                      matRippleColor="#1976D2" 
+                      (click)="openListInstituciones()">
+                
+                <div class="module-icon-area">
+                    <img class="module-img" src="../../../../assets/images/modulo_ficha.png" alt="Icono Ficha">
+                </div>
+                
+                <div class="module-label">
+                    MODULO I - ENCUESTA FICHA
+                </div>
+            </mat-card>
+        </div>
+
+        <!-- MÓDULO II -->
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <mat-card class="module-card module-2 mat-elevation-z4" 
+                      matRipple 
+                      matRippleColor="#00bfa5" 
+                      (click)="openListPlanes()">
+                
+                <div class="module-icon-area">
+                    <img class="module-img" src="../../../../assets/images/img_proyeccion.jpg" alt="Icono Planes">
+                </div>
+                
+                <div class="module-label">
+                    MODULO II - PLANES PGRD
+                </div>
+            </mat-card>
+        </div>
+        
+    </div>
+</div>
